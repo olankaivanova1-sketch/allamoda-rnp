@@ -407,6 +407,12 @@ skus = [s for s in skus if not s['archived'] or s['fbo'] or sum(s['grid']['order
 other_rate, other_total = margin_extra.apply(skus, days, BAL)
 log(f'прочие расходы Ozon за {margin_extra.DAYS} дн: {other_total} ₽ = {other_rate} ₽ на выкуп (учтены в марже)')
 
+# её просьба 30.11: показываем только артикулы из settings.json «only» (после прочих расходов, они делятся по всему кабинету)
+ONLY = {a.strip().lower() for a in SET.get('only') or []}
+if ONLY:
+    skus = [s for s in skus if s['offer'].strip().lower() in ONLY]
+    log('по списку из настроек оставлено артикулов', len(skus), 'из', len(ONLY))
+
 # ---------- кабинет ----------
 def col(k): return [sum((s['grid'][k][i] or 0) for s in skus) for i in range(NDAYS)]
 def colnull(k): return [None if REAL[days[i]] is None else sum((s['grid'][k][i] or 0) for s in skus) for i in range(NDAYS)]

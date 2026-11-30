@@ -10,7 +10,7 @@ env = {k: os.environ[k].strip() for k in NEED}
 # защита: собираем только кабинет ALLAMODA (сверяем номер кабинета), с ключами другого кабинета сборка не пойдёт
 if hashlib.sha256(env['OZON_CLIENT_ID'].encode()).hexdigest() != 'd8b5a46cde3efb73fdc367b5dceff98a97360e27c61e09d90c315956907e7fab':
     sys.exit('Это ключи не от кабинета ALLAMODA. Проверьте секрет OZON_CLIENT_ID.')
-for d in ('keys', 'cache', 'journal', 'state', 'site/ozon', 'publish'): (H / d).mkdir(parents=True, exist_ok=True)
+for d in ('keys', 'cache', 'journal', 'state', 'site/ozon', 'publish', 'template'): (H / d).mkdir(parents=True, exist_ok=True)
 # в репозитории файлы лежат в одной папке, раскладываем по местам
 for name, d in (('ozon_rnp.html', 'template'), ('login.html', 'template'), ('echarts.min.js', 'site')):
     if (H / name).exists(): (H / d / name).write_bytes((H / name).read_bytes())

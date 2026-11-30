@@ -1,0 +1,1614 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALLAMODA · Ozon · РНП</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23005bff'/><path d='M16 46V30M28 46V20M40 46V34M52 46V16' stroke='white' stroke-width='7' stroke-linecap='round'/></svg>"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1020;--card:#141a2e;--card2:#1a2238;--line:#26304d;--ink:#e8ecf6;--mut:#8a94b0;--ind:#6366f1;--indd:#818cf8;--teal:#2dd4bf;--pos:#34d399;--neg:#fb7185;--warn:#fbbf24;--oz:#005bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:0 28px 36px;max-width:1280px;margin:0 auto;font-variant-numeric:tabular-nums}
+.bg-glow{position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -8%,rgba(0,91,255,.16),transparent 55%),radial-gradient(700px 400px at 5% 5%,rgba(45,212,191,.10),transparent 55%);z-index:-1;pointer-events:none}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;flex-wrap:wrap;row-gap:6px;gap:4px;padding:16px 0;margin-bottom:18px;background:linear-gradient(180deg,var(--bg) 70%,transparent);backdrop-filter:blur(4px)}   /* flex-wrap (26.09.2026, как ВБ): на телефоне вкладки не влезали в ряд и распирали страницу до 870px */
+.nav .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-right:2px;display:inline-flex;align-items:center}
+.brandlogo{width:26px;height:26px;margin-right:9px;flex:none}
+.cabchip{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);background:var(--card2);border-radius:6px;padding:3px 7px;margin-left:8px}
+.cabsel{appearance:none;-webkit-appearance:none;min-width:0;max-width:150px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);background:var(--card2) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'><path d='M0 0l4 5 4-5z' fill='%238a94b0'/></svg>") no-repeat right 5px center/7px 5px;border-radius:6px;padding:3px 17px 3px 7px;margin-left:8px;font-family:inherit;line-height:1.4;cursor:pointer}   /* 🔀 переключатель компаний = плашка у «MVP» (зеркало WB build_web) */
+.cabsel:hover,.cabsel:focus{border-color:var(--ind,#6366f1);color:var(--ink);outline:none}
+.cabsel option{text-transform:none;letter-spacing:normal;font-size:13px;font-weight:600;color:var(--ink);background:var(--card2)}
+.mkt{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 3px;flex:none}
+.mkt a{padding:4px 9px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--mut);text-decoration:none;transition:.15s}
+.mkt a.on{background:var(--oz);color:#fff}
+.mkt a:not(.on):hover{background:var(--card2);color:var(--ink)}
+.nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 8px;border-radius:10px;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.nav a:hover{color:var(--ink);background:var(--card2)}
+.nav a.on{color:#fff;background:var(--ind)}
+.nav .sp{flex:1}
+.nav .more{position:relative}
+.nav .more>summary{list-style:none;cursor:pointer;color:var(--mut);font-weight:600;font-size:13.5px;padding:6px 8px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;user-select:none}
+.nav .more>summary::-webkit-details-marker{display:none}
+.nav .more>summary:hover{color:var(--ink);background:var(--card2)}
+.nav .more .chev{font-size:9px;transition:.15s}
+.more[open]>summary{color:var(--ink);background:var(--card2)}
+.more[open]>summary .chev{transform:rotate(180deg)}
+.more .mmenu{position:absolute;left:0;top:calc(100% + 7px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 44px -14px rgba(0,0,0,.75);padding:6px;min-width:196px;z-index:40;display:flex;flex-direction:column;gap:2px}
+.more .mmenu a{padding:8px 10px;border-radius:9px}
+.nav .live{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px;white-space:nowrap;flex:none}
+.ic{width:14.5px;height:14.5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;flex:none}
+.nav a.on .ic,.nav a:hover .ic{opacity:1}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pos);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:22px;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.foot{color:var(--mut);font-size:11.5px;line-height:1.7;margin-top:6px;white-space:normal}
+.banner{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.35);color:var(--warn);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:600;margin-bottom:12px}
+.banner.teal{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.35);color:var(--teal)}
+.pick{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+/* 🏠 Главная — раскладка кокпита ВБ: герой с одной большой цифрой, плитки, борд задач.
+   До 09.09.2026 у Ozon тут был заголовок, шесть мелких плиток и плоский список «что сделать»,
+   и две главные страницы читались как два разных продукта. */
+.hero{padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,91,255,.16),transparent 45%);pointer-events:none}
+.hero .lbl{color:var(--mut);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.hero .big{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.hero .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.hstat{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:16px}
+.hstat .st{display:flex;flex-direction:column;gap:2px}
+.hstat .st i{font-style:normal;font-size:10.5px;color:#5b6480;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.hstat .st b{font-size:14px;color:var(--mut);font-weight:700}
+.sech{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:22px 4px 11px}
+.sech.r{color:var(--neg)}.sech.w{color:var(--warn)}.sech.g{color:var(--mut)}
+.sech .sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:1px}
+.tbcard{margin-bottom:11px;overflow:hidden;padding:0}
+.tbcard.urg-red{border-left:3px solid var(--neg)}.tbcard.urg-yel{border-left:3px solid var(--warn)}
+.tbhead{display:flex;align-items:center;gap:13px;padding:15px 18px}
+.tbicon{font-size:21px;flex-shrink:0;color:var(--mut)}
+.tbcard.urg-red .tbicon{color:#fb7185}.tbcard.urg-yel .tbicon{color:#fbbf24}
+.tbicon .ic{width:20px;height:20px;stroke-width:1.8}
+.tbtitle{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.tbsum{color:var(--mut);font-size:13px;margin-top:2px}
+.tbprog{margin-left:auto;color:var(--mut);font-size:12.5px;font-weight:700;white-space:nowrap}
+.tbhead{cursor:pointer;user-select:none}.tbhead:hover{background:rgba(255,255,255,.025)}
+.tbchev{color:var(--mut);transition:.2s;font-size:12px;flex-shrink:0}
+.tbcard.open .tbchev{transform:rotate(90deg)}
+.tbcard.alldone{opacity:.5}.tbcard.alldone .tbicon{color:var(--mut)}
+.tbbody{display:none;border-top:1px solid var(--line)}
+.tbcard.open .tbbody{display:block}
+.tbi{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid rgba(38,48,77,.5)}
+.tbi:last-child{border-bottom:none}
+.tbi .lab{font-weight:600;font-size:14px}
+.tbi .lab a{color:inherit;text-decoration:none;border-bottom:1px dotted #5b6480}
+.tbi .det,.tbi.det{color:var(--mut);font-size:12.5px;margin-top:1px}
+.tbi.s-done .lab{text-decoration:line-through;color:var(--mut)}
+.tbi.tbnote{font-size:13px}.tbi.tbnote a{color:#a5b4fc;text-decoration:none;border-bottom:1px dotted #5b6480}
+.stbtn{flex-shrink:0;width:27px;height:27px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s}
+.stbtn:hover{border-color:var(--ind);color:var(--ink)}
+.stbtn.s-doing{background:rgba(251,191,36,.18);border-color:var(--warn);color:var(--warn)}
+.stbtn.s-done{background:rgba(52,211,153,.18);border-color:var(--pos);color:var(--pos)}
+@media(max-width:560px){.tbi{padding:10px 13px}}
+@media(max-width:560px){.hero{padding:18px 16px}.hero .big{font-size:30px}.tbhead{padding:13px 13px}.tbtitle{font-size:14.5px}}
+.pick .plbl{color:var(--mut);font-size:13px;font-weight:600}
+.horiz{display:inline-flex;gap:5px;vertical-align:middle;flex-wrap:wrap}   /* перенос: на телефоне ряд «Артикул · Размер · … · Выбор» вылезал за экран */
+.pick select.rng{min-width:112px;width:auto;padding:6px 8px}   /* панель фильтров РНП обязана 
+   помещаться в одну строку, как у ВБ: с 150px кнопка «Весь период» уезжала на вторую */
+.pick .rngdash{color:var(--mut);font-weight:700}
+.pick .rngbtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.pick .rngbtn:hover{border-color:var(--indd);color:var(--indd)}
+.gridtbl td.selcol,.gridtbl th.selcol{background:rgba(99,102,241,.10);border-left:1px solid rgba(129,140,248,.35)}
+.horiz b{background:var(--card2);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;transition:.12s}
+.horiz b.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.horiz b:not(.on):hover{background:var(--card2);color:var(--ink)}
+.horiz button{background:var(--card2);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:.12s}
+.horiz button.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.horiz button:not(.on):hover{background:var(--card2);color:var(--ink)}
+.anch{position:sticky;top:calc(var(--navH,64px) - 10px);z-index:9;display:flex;gap:7px;overflow-x:auto;padding:12px 0 9px;margin:-6px 0 10px;background:var(--bg);box-shadow:0 10px 14px -10px rgba(5,8,20,.7);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.anch::-webkit-scrollbar{display:none}
+.anch a{display:inline-flex;align-items:center;gap:7px;color:#c7d2fe;text-decoration:none;font-weight:600;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(129,140,248,.5);background:rgba(99,102,241,.13);white-space:nowrap;flex:none;box-shadow:0 0 0 3px rgba(99,102,241,.07)}
+.anch a:hover{color:#fff;border-color:var(--indd);background:rgba(99,102,241,.22)}
+.charts2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:900px){.charts2{grid-template-columns:1fr}}
+.card.ch{margin-bottom:0}
+.chart{height:230px;overflow:hidden}
+.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;margin-bottom:6px}
+table.gridtbl{table-layout:fixed;border-collapse:collapse;white-space:nowrap;font-size:12.5px;width:auto}
+.gridtbl th,.gridtbl td{padding:6px 8px;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.gridtbl th.lbl,.gridtbl td.lbl{text-align:left}
+.gridtbl td.sig,.gridtbl th.sig{font-weight:800;color:var(--indd);text-align:right}
+tr.sec td{color:var(--indd);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding-top:13px;border-bottom:1px solid var(--line);text-align:left}
+/* 📌 РНП (26.09.2026, как у ВБ): колонка «Метрика» и подписи секций липнут при гор. скролле — на 30 днях
+   и «весь период» названия строк уезжали, и таблица читалась вслепую. Отступ контейнера слева снят:
+   sticky липнет к краю ОТСТУПА, и в щель просвечивали бы уехавшие ячейки; он переехал внутрь колонки.
+   Разделитель — градиентом: border у sticky-ячейки в border-collapse уезжает вместе с таблицей. */
+#secTbl{padding-left:0;padding-right:4px}
+#tbl td.lbl,#tbl th.lbl{position:sticky;left:0;z-index:2;padding-left:19px;color:var(--ink);font-weight:600;
+ background:linear-gradient(to left,rgba(129,140,248,.22) 1px,var(--card) 1px)}
+#tbl th{color:var(--mut);font-weight:600;font-size:11px;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0}   /* даты «13.09·вс» строчными, как ВБ: капсом колонка шире на 6px, и 14 дней не влезали */
+#tbl th,#tbl td{padding:6px 7px}
+#hdrGhost th{color:#c7d2fe;background:transparent;border-bottom:none;text-transform:none;letter-spacing:0;font-size:11px;font-weight:600;padding:6px 7px}
+#hdrGhost th.we{color:#c9ab6e}
+#tbl th.lbl{z-index:4}
+#tbl td.sig{border-left:1px solid var(--line);background:rgba(99,102,241,.07)}
+#tbl tr:not(.sec):not(.note):hover td:not(.lbl){background-color:rgba(255,255,255,.025)}
+#tbl tr:not(.sec):not(.note):hover td.lbl{background:linear-gradient(to left,rgba(129,140,248,.22) 1px,var(--card2) 1px)}
+#tbl tr.locked td.lbl{color:#4a5370}
+#tbl tr.sec td,#tbl tr.note td{overflow:visible}   /* overflow:hidden у ячейки сам становится «прокруткой», и липкая подпись секции липла к ячейке, а не к таблице */
+.seclabel{position:sticky;left:19px;display:inline-block}
+.notelbl{position:sticky;left:19px;display:block;width:max-content;max-width:min(1100px,84vw);white-space:normal;line-height:1.45}
+.gridtbl th.we{color:#c9ab6e}
+.lblq{border-bottom:1px dotted rgba(138,148,176,.6);cursor:help}
+.dozak{border-radius:12px;padding:11px 16px;font-weight:600;font-size:13px;margin:2px 0 16px;border:1px solid var(--line)}
+.dozak.g{color:var(--pos);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+.dozak.w{color:var(--warn);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07)}
+.dozak.r{color:var(--neg);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
+details.how{margin-top:2px;color:var(--mut);font-size:12.5px}
+details.how summary{cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#5b6480;list-style:none;user-select:none;transition:.15s}
+details.how summary:hover{color:var(--mut)}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"›";display:inline-block;transition:.15s;font-size:14px;line-height:1}
+details.how[open] summary::before{transform:rotate(90deg)}
+details.how .hbody{margin-top:9px;line-height:1.6;max-width:920px;white-space:normal}
+.selpanel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.selhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;font-size:14px}
+.selhd .selc{color:var(--mut);font-size:12.5px;font-weight:700}
+.selhd .selact{margin-left:auto;display:inline-flex;gap:6px}
+.selhd .selact button{background:var(--card2);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:.12s}
+.selhd .selact button:hover{color:var(--ink);border-color:var(--indd)}
+.selq{width:100%;box-sizing:border-box;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-family:inherit;margin-bottom:10px}
+.sellist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px 10px;max-height:270px;overflow-y:auto;padding-right:4px}
+.selopt{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;border:1px solid transparent;cursor:pointer;font-size:13px;line-height:1.25;transition:.12s}
+.selopt:hover{background:var(--card2)}
+.selopt.on{background:color-mix(in srgb,var(--ind) 16%,transparent);border-color:color-mix(in srgb,var(--ind) 45%,transparent)}
+.selopt input{accent-color:var(--ind);flex:none;width:15px;height:15px;cursor:pointer}
+.selopt .sa{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selopt .ss{color:var(--mut);font-size:11px;margin-left:auto;white-space:nowrap;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.selempty{color:var(--mut);font-size:13px;padding:10px 4px}
+select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-family:inherit;max-width:340px}
+.thumb{width:54px;height:72px;object-fit:cover;border-radius:11px;border:1px solid var(--line);background:var(--card2);display:none;transition:.15s}   /* размер как у ВБ: по фото узнают товар быстрее, чем по артикулу */
+.thumb:hover{transform:scale(1.04);border-color:var(--ind)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:4px 0 18px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.55);padding:16px 18px}
+.kpi i{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:600;line-height:1.3;display:block;margin-bottom:6px;text-wrap:balance}
+.kpi b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.kpi small{color:var(--mut);font-size:12px;font-weight:600;margin-left:5px}
+.kpi b.pos{color:var(--pos)}.kpi b.warn{color:var(--warn)}.kpi b.neg{color:var(--neg)}
+.kpi .brs{margin-top:6px}.kpi .brs>summary{cursor:pointer;font-size:12px;color:var(--mut);font-weight:600;list-style:none}
+.kpi .brs>summary::-webkit-details-marker{display:none}.kpi .brs>summary::before{content:"▸ ";color:var(--ind)}.kpi .brs[open]>summary::before{content:"▾ "}
+.kpi .brl{display:grid;gap:2px;margin-top:5px;font-size:12.5px}.kpi .brl b{font-size:12.5px;font-weight:700;display:inline-block;min-width:2.8em;letter-spacing:0}
+.kpi .brl em{font-style:normal;color:var(--mut);font-size:11.5px}.kpi .brl .few{opacity:.55}
+.pqw{font-size:10.5px;color:var(--mut);font-weight:600}
+.pqf{color:var(--mut);font-style:italic;cursor:help;border-bottom:1px dotted var(--mut)}
+.anm{cursor:help;border-bottom:2px dotted var(--warn);color:var(--warn);font-weight:700}
+.kpi-oc{grid-column:span 2}.kpi .ocl{display:grid;gap:3px;margin-top:8px;font-size:13px}.kpi .ocl b{font-size:13.5px;font-weight:800;display:inline-block;min-width:3.2em;letter-spacing:0}
+.kpi .ocl em{font-style:normal;color:var(--mut);font-size:12px}.kpi .ocl .oc0 b{color:var(--pos)}.kpi .ocl .oc1 b,.kpi .ocl .oc2 b{color:var(--neg)}.kpi .ocl .oc3 b{color:var(--warn)}
+@media (max-width:640px){.kpi-oc{grid-column:auto}}
+/* 🎨 09.09.2026: карточки, плитки и переключатели приведены к кокпиту ВБ — до этого Ozon был
+   плоским, с мелкими КАПСОВЫМИ подписями и семью плитками в ряд, и две вкладки читались
+   как два разных продукта. Отличаются теперь только данные. */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.55);padding:16px 18px;margin-bottom:18px;overflow-x:auto}
+.card h3{font-size:14px;margin-bottom:12px;letter-spacing:-.01em}
+.card .cap{color:var(--mut);font-size:12px;margin:-8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th{color:var(--mut);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(38,48,77,.5)}
+tr:last-child td{border-bottom:none}
+td.lbl,th.lbl{text-align:left;color:var(--mut);font-weight:600}
+td.tot{font-weight:800;color:var(--indd)}
+th.tot{color:var(--indd)}
+tr.locked td{color:#4a5370}
+tr.locked td.lbl{color:#4a5370;font-weight:500}
+tr.prow{cursor:pointer;transition:.12s}
+tr.prow:hover td{background:rgba(99,102,241,.06)}
+.pimg img{width:34px;height:44px;object-fit:cover;border-radius:7px;display:block}
+td.pimg{padding:5px 8px 5px 0}
+td.poffer{text-align:left;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+td.poffer b{display:block;font-size:12.5px}
+td.poffer i{font-style:normal;color:var(--mut);font-size:11px}
+b.pos{color:var(--pos)}b.neg{color:var(--neg)}
+.rate{font-weight:800;padding:2px 7px;border-radius:7px;font-size:12px}
+.rate.pos{color:var(--pos);background:rgba(52,211,153,.1)}
+.rate.warn{color:var(--warn);background:rgba(251,191,36,.1)}
+.rate.neg{color:var(--neg);background:rgba(251,113,133,.1)}
+.flag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 7px}
+.flag.warn{color:var(--warn);border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+.flag.off{color:var(--mut);border:1px solid var(--line)}
+.st{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px}
+.st.ok{color:var(--pos);background:rgba(52,211,153,.1)}
+.st.low{color:var(--warn);background:rgba(251,191,36,.1)}
+.st.out{color:var(--neg);background:rgba(251,113,133,.1)}
+.st.idle{color:var(--mut);border:1px solid var(--line)}
+.detwrap{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.ublock h4{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+table.unit{font-size:12.5px;min-width:250px}
+table.unit td{padding:4px 8px}
+table.unit tr.sep td{border-top:1px solid var(--line)}
+.unote{color:var(--mut);font-size:11px;margin-top:8px}
+ul.todo{margin-left:16px;font-size:12.5px;line-height:1.8;max-width:360px;white-space:normal}
+ul.todo b{color:var(--pos)}
+ul.todo i{color:var(--mut);font-style:normal;font-size:11px}
+.acts li{margin-left:18px;line-height:1.7;font-size:13px}
+.mut{color:var(--mut)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(38,48,77,.5);font-size:13px;line-height:1.5}
+.task:last-child{border-bottom:none}
+.task .tico{flex:none;color:var(--indd)}.task .tico .ic{width:17px;height:17px;opacity:1}
+.task b{font-weight:700}
+.chart{height:280px}
+details.chk{margin-top:4px}
+details.chk summary{cursor:pointer;color:var(--indd);font-size:12px;font-weight:600;list-style:none}
+details.chk summary::before{content:"› ";display:inline-block;transition:.15s}
+details.chk[open] summary::before{transform:rotate(90deg)}
+/* ── страница «Слоты»: пульт ловца поставок ── */
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.i{color:#a5b4fc;background:rgba(129,140,248,.15);border:1px solid rgba(129,140,248,.4)}
+.pill.g{color:var(--pos);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+.pill.r{color:var(--neg);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.4)}
+.pill.w{color:var(--mut);background:var(--card2);border:1px solid var(--line)}
+.alert{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 15px;font-size:13.5px;line-height:1.5;white-space:normal}
+.sech{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.btn{border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.btn:hover{color:var(--ink)}
+.btn.pri{background:rgba(0,91,255,.18);border-color:rgba(0,91,255,.5);color:#9dc0ff}
+.btn.go{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:var(--pos)}
+.btn.hold{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.4);color:var(--warn)}
+.fld{display:inline-flex;align-items:center;gap:7px;color:var(--mut);font-size:12px;font-weight:600}
+.fld input,.fld select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;font-family:inherit}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chip.on{border-color:rgba(0,91,255,.6);background:rgba(0,91,255,.16);color:#9dc0ff}
+.pickbox{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:11px;background:var(--card2);padding:7px 9px}
+.pickbox label{display:flex;align-items:center;gap:8px;padding:3px 2px;font-size:12.5px;cursor:pointer;white-space:normal}
+.modal{display:none;position:fixed;inset:0;background:rgba(5,8,20,.74);z-index:60;align-items:flex-start;justify-content:center;padding:48px 14px 20px;overflow:auto}
+.modal .card{max-width:720px;width:100%;margin:0}
+@media(max-width:760px){body{padding:0 12px 24px}}
+.nav a.soon{opacity:.42;cursor:default}
+</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="rnp.html" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="rnp.html" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
+<div class="sub" id="cabsub">Кабинет ALLAMODA · валюта ₽</div>
+<div class="pick" style="margin-bottom:9px"><span class="plbl">Вид:</span><span class="horiz" id="vmode"></span><span class="plbl" style="margin-left:14px">Период:</span><span class="horiz" id="vperiod"></span>
+<span class="plbl" style="margin-left:10px">даты:</span><select id="perFrom" class="rng"></select><span class="rngdash">—</span><select id="perTo" class="rng"></select><button id="perAll" class="rngbtn" type="button">Весь период</button></div>
+<div class="pick"><a id="thumbLink" target="_blank" rel="noopener"><img class="thumb" id="thumb"></a><label class="plbl" id="picklbl">Артикул:</label><select id="ent"></select><span class="mut" id="entsub" style="font-size:12px"></span><span class="mut" style="margin-left:auto;white-space:nowrap;opacity:.8;font-size:12px">комиссия FBO и логистика — из API Ozon, учтены в к-выплате</span></div>
+<div id="selPanel" class="selpanel" style="display:none"></div>
+<div class="anch"><img id="anchTh" alt="" style="display:none;width:27px;height:36px;object-fit:cover;border-radius:8px;border:1px solid rgba(129,140,248,.5);flex:none;cursor:pointer;align-self:center" onclick="this.dataset.sku?window.open('https://www.ozon.ru/product/'+this.dataset.sku+'/','_blank'):scrollTo({top:0,behavior:'smooth'})"><a href="#" onclick="return _go('secCharts')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Графики</a><a href="#" onclick="return _go('secTbl')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>Таблица</a><a href="#" onclick="return _go('wifCard')"><svg class="ic" viewBox="0 0 24 24"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>Что-если</a><a href="#" onclick="return _go('szCard')"><svg class="ic" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>Размеры</a><a href="#" onclick="return _go('sebCard')"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Себес</a></div>
+<div id="verdict"></div>
+<div class="cards" id="kpi"></div>
+<div class="charts2" id="secCharts">
+ <div class="card ch"><h3>Заказы и прогноз выкупов</h3><div class="cap" id="ordCap">штук · прогноз выкупов = заказы × % выкупа · пунктир — выкупы факт по дате выкупа</div><div class="chart" id="cOrd"></div></div>
+ <div class="card ch"><h3>Маржа % и ДРР %</h3><div class="cap" id="margCap">прогноз · маржа после рекламы ÷ прогнозная выручка выкупов · пунктир — среднее за период</div><div class="chart" id="cMarg"></div></div></div>
+<div class="charts2">
+ <div class="card ch"><h3>Реклама — расход и отдача</h3><div class="cap" id="adCap">₽/день (бар) + ДРР % (линия) · от прогнозной выручки выкупов</div><div class="chart" id="cAd"></div></div>
+ <div class="card ch"><h3>Воронка карточки</h3><div class="cap" id="funCap">переходы → корзина → заказы</div><div class="chart" id="cFun" style="display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:0 30px">🔒 Воронки у этого кабинета в API нет: Ozon отдаёт показы, переходы и корзину только с подпиской Premium (если подписка есть, график живой). Без подписки цифры только в ЛК Ozon → Аналитика</div></div></div>
+<div id="hdrGhost" style="display:none;position:fixed;z-index:9;overflow:hidden;border-radius:999px;background:#161c37;box-shadow:0 -3px 0 0 var(--bg),0 8px 22px rgba(0,0,0,.45);border:1px solid rgba(129,140,248,.25)"></div>
+<div class="gridwrap" id="secTbl"><table class="gridtbl" id="tbl"></table></div>
+<details class="how" style="margin-top:8px;margin-bottom:16px"><summary>как читать таблицу</summary><div class="hbody">Цвет ячейки = светофор: <b>маржа %</b> ≥35 зел / &lt;20 красн · <b>ДРР %</b> ≤10 зел / &gt;15 красн. Нажми (или наведи) на название строки с пунктиром — всплывёт расшифровка. «0» — ноль, пустая клетка — данных за день нет. 🔒-строки — почему пусто: воронку (показы/переходы/корзина) Ozon отдаёт по API только кабинету с подпиской Premium, у остальных она только в личном кабинете; цена клиенту/соинвест/хранение — появятся с первыми продажами; реклама по SKU — у товара нет своей кампании (с кампанией строки показываются).</div></details>
+<div class="cards" id="fc"></div>
+<div class="dozak" id="dozak" style="display:none"></div>
+<div class="card" id="wifCard" style="display:none"><h3>Что-если: цена, выкуп, ДРР</h3><div class="cap">подвигай цену, % выкупа и ДРР — пересчитает маржу/ед по юнитке (комиссия и логистика из API, после налога и рекламы)</div><div id="wifBody"></div></div>
+<div class="card" id="szCard" style="display:none"><h3>По размерам</h3><div class="cap">на Ozon размер = отдельный SKU · за выбранный период · в скобках — % выкупа размера · дни до нуля = остаток FBO ÷ прогноз выкупов в день (&lt;14 красн, &lt;32 жёлт) · клик — открыть размер</div><table class="gridtbl" style="table-layout:auto;width:100%" id="tSizes"></table></div>
+<div class="card" id="sebCard" style="display:none"><h3>Себестоимость</h3><div id="sebBody" class="mut" style="font-size:12.5px;line-height:1.7;white-space:normal"></div>
+<div id="supWrap" style="margin-top:11px;border-top:1px dashed var(--line);padding-top:10px">
+ <b style="font-size:12.5px">Поставки</b>
+ <div class="cap" style="margin:2px 0 7px">завези партию — себес пересчитается средневзвешенным по завезённому (как на ВБ) и перебьёт ручной. Себес вводится <b>в рублях</b>, как и весь кокпит<span id="supFxW">; если платил фабрике сомами — умножь на курс <b id="supFx">—</b></span></div>
+ <div id="supList" style="font-size:12.5px"></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+  <input id="supDate" type="date" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink)">
+  <input id="supQty" type="number" min="1" placeholder="кол-во" style="width:104px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink)">
+  <input id="supCost" type="number" min="1" step="0.01" placeholder="себес ₽/ед" style="width:132px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink)">
+  <button id="supAdd" style="padding:5px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-weight:600">+ добавить</button>
+ </div>
+ <div id="supMsg" class="cap" style="margin-top:6px"></div>
+</div></div>
+<details class="how"><summary>как считается прогноз</summary><div class="hbody">Темп выкупов = выкупы за период ÷ дни. Прогноз до конца месяца: темп × оставшиеся дни (выручка — по средней цене выкупа, маржа — по юнитке при заданном себесе). «Дозаказ» = темп × 21 день − остаток FBO (метод Оли: грузить мелко и часто, 30–50 шт). Пока продаж нет — прогноз пуст и оживёт сам. Реклама и ДРР до SKU-кампаний считаются на весь кабинет; ДРР кабинета Ozon врёт — тут честный, из Performance API.</div></details>
+<script>
+const D=__D__;
+const FX=(D.fx&&D.fx.rate)||1;   // курс сом→₽ кабинета: показываем в подписи, считаем в рублях
+const ALLD=D.days, rub=n=>Math.round(n||0).toLocaleString('ru-RU');
+const fmt=v=>v==null?'—':rub(v);   // 0 — это «0», не точка (Никита 24.09: «так понятней»); нет данных — «—»
+const dfmt=(v,d)=>(+v||0).toFixed(d).replace('.',',');   // дроби по-русски, с запятой — как в таблице ВБ
+const rubk=v=>{v=v||0;const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(2).replace('.',',')+'М':a>=1e4?Math.round(v/1e3)+'к':a>=1e3?(v/1e3).toFixed(1).replace('.',',')+'к':Math.round(v)+'';};   // = ВБ: подписи осей
+const rcls=r=>(r||0)>=70?'pos':(r||0)>=50?'warn':'neg';
+const $=id=>document.getElementById(id);
+const HASE=!!window.echarts;
+const sum=a=>(a||[]).reduce((p,c)=>p+(c||0),0);
+const abc=(a,b)=>String(a).localeCompare(String(b),'ru',{numeric:true,sensitivity:'base'});
+// ── справочники режимов (порядок и подписи = WB) ──
+const CATS={}, MODELS={};
+// 📦 Склейка = АРТИКУЛ БЕЗ РАЗМЕРА («Пич_бордовый» = 42…52 одной строкой). Именно так на Ozon
+// принимают решения: размер — это отдельный SKU, но заказывают, считают маржу и льют рекламу
+// на модель-цвет целиком.
+// ⚠️ 09.09.2026: группировали по `s.model` — это id Ozon-склейки, и он ОДИН на все цвета модели
+// 
+// вычислялся как общий префикс и выходил просто «Пич»). Группируем по model_label — его пишет
+// build_ozon_rnp, отрезая хвостовой размер от offer_id.
+D.sku.forEach(s=>{const mk=s.model_label||s.offer;(MODELS[mk]=MODELS[mk]||{items:[],label:mk}).items.push(s);
+ const ck=s.category||'—';(CATS[ck]=CATS[ck]||{label:ck,items:[]}).items.push(s);});
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const dayLab=d=>{const dt=new Date(d+'T12:00:00');return d.slice(8,10)+'.'+d.slice(5,7)+'·'+WD[dt.getDay()];};
+const isWE=d=>{const w=new Date(d+'T12:00:00').getDay();return w===0||w===6;};
+const MODES=[['sklejka','Артикул'],['article','Размер'],['category','Категория'],['cabinet','Весь кабинет'],['select','Выбор']];
+const MLBL={article:'Размер:',sklejka:'Артикул:',category:'Категория:',cabinet:'Сводка:',select:'Выбор:'};
+let MODE='sklejka', PER=14, SEL=[];   // дефолт — АРТИКУЛ целиком; размер открывается кликом в «По размерам»
+// Диапазон дней «от–до» — зеркало селектора недель на ПНЛ ВБ. PER остаётся быстрым пресетом:
+// нажал «14 дн» → границы выставились на последние 14 дней, дальше их можно двигать вручную.
+let RA=null, RB=null;   // индексы в ALLD; null = пресет PER
+const PERS=[[14,'14 дн'],[30,'30 дн'],['all','весь']];
+window._go=id=>{const el=$(id);if(el&&el.style.display!=='none')el.scrollIntoView({behavior:'smooth',block:'start'});return false;};
+// ── агрегация выбранных SKU + рекламный слой кабинета ──
+function slice(a){
+ if(!a)return null;
+ if(RA!==null&&RB!==null)return a.slice(RA,RB+1);
+ return PER==='all'?a:a.slice(-PER);
+}
+function rangeIdx(){                                   // текущие границы в индексах ALLD
+ if(RA!==null&&RB!==null)return [RA,RB];
+ const n=ALLD.length, k=(PER==='all')?n:Math.min(PER,n);
+ return [n-k, n-1];
+}
+function days(){return slice(ALLD);}
+function agg(items){
+ const N=days().length, z=()=>Array(N).fill(0);
+ const keys=['orders','rub','vyk','vykrub','cancel','returns','comm','logi','cli_sum','sel_sum','cli_n'];
+ // 📅 факт по дате выкупа: null = «дневных финансов за этот день нет» (до 08.09 у К1/К2) — его нельзя
+ // складывать как 0, иначе пустой период показал бы «выкупов не было». null во всех членах → null в сумме.
+ const nkeys=['vykf','vykfrub','sqv','sqc'];   // 🔍 sqv/sqc — поиск: null = Ozon ещё не отдал день
+ const fkeys=D.funnel?['fv','fs','fpv','fps','fc','fcp']:[];   // 🔎 воронка (26.09.2026) — только у кабинета, где её отдаёт API
+ const g={};keys.forEach(k=>g[k]=z());nkeys.forEach(k=>g[k]=Array(N).fill(null));let anyM=false;
+ items.forEach(s=>{keys.forEach(k=>{const v=slice(s.grid[k]);if(v)v.forEach((x,i)=>g[k][i]+=x||0);});
+  nkeys.forEach(k=>{const v=slice(s.grid[k]);if(v)v.forEach((x,i)=>{if(x!=null)g[k][i]=(g[k][i]||0)+x;});});
+  fkeys.forEach(k=>{const v=slice(s.grid[k]);if(v){g[k]=g[k]||z();v.forEach((x,i)=>g[k][i]+=x||0);}});
+  if(D.funnel){const ps=slice(s.grid.fpos),vw=slice(s.grid.fv);if(ps){g._pw=g._pw||z();g._pv=g._pv||z();
+   ps.forEach((x,i)=>{if(x==null)return;const w=(vw&&vw[i])||1;g._pw[i]+=x*w;g._pv[i]+=w;});}}
+  const m=slice(s.grid.marg);if(m){anyM=true;g.marg=g.marg||z();m.forEach((x,i)=>g.marg[i]+=x||0);
+   const am=slice(s.grid.ad);if(am){g._adm=g._adm||z();am.forEach((x,i)=>g._adm[i]+=x||0);}}   // реклама тех же SKU (с себесом) — для маржи факт после рекламы
+  const nl=slice(s.grid.nalog);if(nl){g.nalog=g.nalog||z();nl.forEach((x,i)=>g.nalog[i]+=x||0);}
+  const ad2=slice(s.grid.ad);if(ad2){g.ad=g.ad||z();ad2.forEach((x,i)=>g.ad[i]+=x||0);}
+  const vp=slice(s.grid.vykp);if(vp){g.vykp=g.vykp||z();vp.forEach((x,i)=>g.vykp[i]+=x||0);
+   const ck=slice(s.grid.chek)||[];g.vykprub=g.vykprub||z();vp.forEach((x,i)=>g.vykprub[i]+=(x||0)*(ck[i]||0));}   // 📣 база единого ДРР: прогноз выкупов × чек дня, по каждому SKU
+  // 📣 показы/клики/заказы/выручка СВОИХ SKU-кампаний. Ключи появляются только у товаров,
+  // у которых кампания есть — по их наличию страница и решает, вешать замок или показать строки.
+  ['adviews','adclicks','adord','adrub'].forEach(k=>{const v=slice(s.grid[k]);
+   if(v){g[k]=g[k]||z();v.forEach((x,i)=>g[k][i]+=x||0);}});
+  const mp=slice(s.grid.margp);if(mp){g.margp=g.margp||z();mp.forEach((x,i)=>g.margp[i]+=x||0);}
+  // маржа на единицу агрегата — средневзвешенная ЮНИТ-маржа членов (без рекламы: она расход дня,
+  // а не единицы). Делить сумму маржи на прогноз выкупов нельзя — в день с рекламой и 0.1 выкупа
+  // получалось −9 110 ₽/ед (поймано 08.09). Вес: прогноз выкупов, а где их нет — заказы.
+  const md=slice(s.grid.marged), vp2=slice(s.grid.vykp), or2=slice(s.grid.orders);
+  if(md){g._mdw=g._mdw||z();g._mdv=g._mdv||z();g._mdo=g._mdo||z();g._mdow=g._mdow||z();
+   md.forEach((x,i)=>{if(x==null)return;const w=(vp2&&vp2[i])||0,o=(or2&&or2[i])||0;
+    g._mdw[i]+=x*w;g._mdv[i]+=w;g._mdow[i]+=x*o;g._mdo[i]+=o;});}});
+ g.chek=g.orders.map((o,i)=>o?Math.round(g.rub[i]/o):0);
+ if(g._pv)g.fpos=g._pv.map((w,i)=>w?Math.round(g._pw[i]/w):null);   // позиция в категории — средняя, взвешенная по показам
+ // 💳 из начислений Ozon (23.09.2026): что заплатил покупатель и соинвест Ozon — делим суммы, так верно и для агрегатов
+ g.client=g.cli_n.map((n,i)=>n?Math.round(g.cli_sum[i]/n):null);
+ g.soinv=g.sel_sum.map((v,i)=>v?Math.round((1-g.cli_sum[i]/v)*1000)/10:null);
+ // 💵 Маржа ФАКТ — сразу ПОСЛЕ рекламы (Никита 26.09.2026: «до рекламы не нужна»): выкупы дня × маржа/ед − реклама
+ // дня тех же SKU. Так она сравнима с «Прогноз маржи ₽» строкой выше. День без дневных финансов — пусто, не «−реклама».
+ if(g.marg)g.margf=g.marg.map((m,i)=>g.vykf[i]==null?null:Math.round(m-(g._adm?g._adm[i]:0)));
+ if(g.marg)g.margpct=g.margf.map((m,i)=>(m!=null&&g.vykfrub[i])?Math.round(m/g.vykfrub[i]*100):null);
+ if(g._mdv)g.marged=g._mdv.map((v,i)=>v?Math.round(g._mdw[i]/v):(g._mdo[i]?Math.round(g._mdow[i]/g._mdo[i]):null));
+ // % прогнозной маржи — от прогнозной выручки выкупов, собранной ПО КАЖДОМУ SKU (vykp × свой чек), как на Главной:
+ // средний чек агрегата тут врал бы, если размеры продаются по разной цене
+ if(g.margp)g.margppct=g.margp.map((m,i)=>{const rev=g.vykprub?g.vykprub[i]:0;return rev?Math.round(m/rev*100):null;});
+ return g;
+}
+function adLayer(){ // реклама: пока только кабинетный срез (Performance без разбивки по SKU)
+ const N=days().length, base=days();
+ const pick=k=>base.map(d=>{const a=(D.ad_daily||{})[d];return a?a[k]||0:0;});
+ const spent=slice(D.cab.ad)||Array(N).fill(0), views=pick('views'), clicks=pick('clicks'), adord=pick('orders'), adrub=pick('ordrub');
+ const g=agg(D.sku), vr=slice(D.cab.vykprub)||g.vykprub||Array(N).fill(0);   // старый web_ozon.json без cab.vykprub → считаем из SKU
+ return {spent,views,clicks,adord,adrub,vr,
+  drrW:sum(vr)?Math.round(sum(spent)/sum(vr)*1000)/10:0,   // 📣 единый ДРР за окно (23.09.2026): реклама ÷ прогнозная выручка выкупов — как на ВБ
+  drr:spent.map((s,i)=>vr[i]?Math.round(s/vr[i]*1000)/10:null),
+  ctr:views.map((v,i)=>v?Math.round(clicks[i]/v*10000)/100:null),
+  cpc:clicks.map((c,i)=>c?Math.round(spent[i]/c*10)/10:null),
+  cpo:adord.map((o,i)=>o?Math.round(spent[i]/o):null)};
+}
+// 📣 Реклама ТОГО, что открыто (26.09.2026). Товар, категория, выбор — свой расход (g.ad: SKU-кампании
+// товара + доля общих кампаний по заказам) и свой ДРР; «Весь кабинет» — расход Performance целиком.
+// Раньше плитки, вердикт и график артикула показывали рекламу ВСЕГО кабинета: у «Черного Кокона»
+// 896 900 ₽ при его собственных 53 675 — цифра была не про товар. Отдаёт то же, что adLayer: spent/drr/drrW.
+function adView(g,ad){
+ if(MODE==='cabinet')return {spent:ad.spent,drr:ad.drr,drrW:ad.drrW};
+ const N=days().length, sp=g.ad||Array(N).fill(0), vr=g.vykprub||Array(N).fill(0);
+ return {spent:sp, drr:sp.map((s,i)=>vr[i]?Math.round(s/vr[i]*1000)/10:null),
+  drrW:sum(vr)?Math.round(sum(sp)/sum(vr)*1000)/10:0};
+}
+function cur(){
+ if(MODE==='cabinet')return{label:'Весь кабинет',items:D.sku};
+ if(MODE==='sklejka'){const m=MODELS[ENT]||Object.values(MODELS)[0];
+  return{label:m.label,items:m.items,gsku:groupSku(m.items)};}
+ if(MODE==='category'){const c=CATS[ENT]||Object.values(CATS)[0];return{label:c.label,items:c.items};}
+ if(MODE==='select')return{label:'Выбор ('+SEL.length+')',items:D.sku.filter(s=>SEL.includes(s.offer))};
+ const s=D.sku.find(x=>x.offer===ENT)||D.sku[0];return{label:s.offer,items:[s],sku:s};
+}
+let ENT='';
+// ── умный дефолт: последний открытый → топ по заказам ──
+function defArt(){try{const ls=localStorage.getItem('oz_rnp_last');if(ls&&D.sku.some(s=>s.offer===ls))return ls;}catch(e){}
+ let best=null,bv=-1;D.sku.forEach(s=>{const v=sum(s.grid.orders);if(v>bv){bv=v;best=s.offer;}});return best||D.sku[0].offer;}
+// ── селектор ──
+function fillSel(){
+ const sel=$('ent'),pl=$('picklbl'),sp=$('selPanel');
+ if(MODE==='select'){sel.style.display='none';pl.style.display='none';$('thumb').style.display='none';sp.style.display='';buildSelPanel();return;}
+ sp.style.display='none';
+ let lst=[];
+ // выпадашки по алфавиту, как РНП WB; дефолт при входе — defArt (топ по заказам)
+ if(MODE==='article')lst=D.sku.map(s=>s.offer);
+ else if(MODE==='sklejka')lst=Object.keys(MODELS);
+ else if(MODE==='category')lst=Object.keys(CATS);
+ lst.sort(abc);
+ pl.textContent=MLBL[MODE];
+ if(MODE==='cabinet'){sel.style.display='none';pl.style.display='none';return;}
+ sel.innerHTML=lst.map(e=>{const t=MODE==='sklejka'?`${MODELS[e].label} (${MODELS[e].items.length})`:e;return `<option value="${e}">${t}</option>`;}).join('');
+ const one=lst.length<=1;sel.style.display=one?'none':'';pl.style.display=one?'none':'';
+ if([...sel.options].some(o=>o.value===ENT))sel.value=ENT;else ENT=sel.value;
+}
+// ── панель мультивыбора (как WB) ──
+function _q(){const q=$('selQ');return q?q.value.trim().toLowerCase():'';}
+function _list(q){const set=new Set(SEL);
+ const rows=D.sku.slice().sort((a,b)=>abc(a.offer,b.offer)).map(s=>{if(q&&(s.offer+' '+(s.name||'')).toLowerCase().indexOf(q)<0)return '';
+  const on=set.has(s.offer);const ea=s.offer.replace(/'/g,"\\'");
+  return `<label class="selopt${on?' on':''}"><input type="checkbox" ${on?'checked':''} onchange="_selTog('${ea}',this.checked,this)"><span class="sa">${s.offer}</span><span class="ss">${s.name||''}</span></label>`;}).join('');
+ return rows||'<div class="selempty">ничего не найдено</div>';}
+function buildSelPanel(){$('selPanel').innerHTML=`<div class="selhd"><b>Выбор артикулов</b> <span class="selc">${SEL.length} выбрано</span><span class="selact"><button onclick="_selAll()">все</button><button onclick="_selClear()">очистить</button></span></div><input id="selQ" class="selq" placeholder="фильтр по артикулу / названию…" oninput="_selFilter()"><div class="sellist" id="selList">${_list('')}</div>`;}
+window._selFilter=()=>{const l=$('selList');if(l)l.innerHTML=_list(_q());};
+window._selTog=(a,on,el)=>{const i=SEL.indexOf(a);if(on&&i<0)SEL.push(a);else if(!on&&i>=0)SEL.splice(i,1);
+ try{localStorage.setItem('oz_rnp_sel',JSON.stringify(SEL));history.replaceState(null,'','#sel='+encodeURIComponent(SEL.join(',')));}catch(e){}
+ const c=document.querySelector('#selPanel .selc');if(c)c.textContent=SEL.length+' выбрано';
+ const lab=el&&el.closest?el.closest('.selopt'):null;if(lab)lab.classList.toggle('on',on);render();};
+window._selAll=()=>{const q=_q();SEL=D.sku.filter(s=>!q||(s.offer+' '+(s.name||'')).toLowerCase().indexOf(q)>=0).map(s=>s.offer);buildSelPanel();render();};
+window._selClear=()=>{SEL=[];buildSelPanel();render();};
+// ── светофоры (пороги = WB) ──
+function cellBg(type,v,arr){
+ if(v==null)return '';
+ if(type==='drr')return v>15?'background:rgba(251,113,133,.18)':v<=10&&v>0?'background:rgba(52,211,153,.14)':'';
+ if(type==='mar')return v<20?'background:rgba(251,113,133,.18)':v>=35?'background:rgba(52,211,153,.16)':'';
+ if(type==='h'||type==='hm'){const mx=Math.max(...arr.filter(x=>x!=null&&x>0),1);const o=Math.max(0,Math.min(.5,v/mx*.5));return v>0?`background:rgba(129,140,248,${o.toFixed(2)})`:(type==='hm'&&v<0?'background:rgba(251,113,133,.18)':'');}
+ return '';}
+// ── глоссарий (механика тултипа = WB: клик/тап + наведение) ──
+const GLOSS={
+ 'Увидели в поиске':'Сколько людей увидели товар в поисковой выдаче Ozon (уникальные за день). Источник — «Запросы моего товара». Каталог и рекомендации не входят, показы рекламы в поиске входят',
+ 'CTR в поиске %':'Доля увидевших товар в поиске, кто открыл карточку: перешли из поиска ÷ увидели в поиске. Это CTR именно поиска — без каталога и рекомендаций (реклама в поиске входит). Цифра Ozon из «Запросов моего товара»',
+ 'Перешли из поиска':'Сколько людей открыли карточку из поисковой выдачи (уникальные за день). Источник — «Запросы моего товара»',
+ 'Показы':'Сколько раз товар показали покупателям: поиск, каталог, рекомендации (hits_view Ozon)',
+ 'CTR общий (по людям) %':'Общий CTR — из всех мест, где покупатель видел товар (поиск, каталог, рекомендации, в т.ч. реклама), в карточку: посетители карточки ÷ люди, видевшие товар. «По людям» значит: каждый человек считается один раз, сколько бы раз он ни видел товар. Пример: покупатель увидел куртку 3 раза и 1 раз открыл — общий CTR засчитает 1 из 1 человека (100%), а CTR рекламы — 1 клик из 3 показов (33%). Поэтому общий обычно выше рекламного. Но если почти все показы рекламные, он почти равен рекламному — такие дни подсвечены, наведите на цифру',
+ 'Переходы в карточку':'Уникальные посетители карточки товара (session_view_pdp Ozon). ⚠️ Воронку Ozon отдаёт по API только кабинету с подпиской Premium — у кабинетов без подписки строк нет',
+ 'CR в корзину %':'Какая доля посетителей карточки кладёт товар в корзину: в корзину ÷ переходы в карточку. В корзину кладут и прямо из поиска, поэтому на мелких цифрах бывает выше 100%',
+ 'В корзину':'Добавления в корзину — из карточки и прямо из поиска (hits_tocart Ozon)',
+ 'CR в заказ %':'Какая доля корзин превращается в заказ: заказы ÷ в корзину',
+ 'Позиция в категории':'Средняя позиция товара в выдаче категории, взвешенная по показам. Ниже число — выше в выдаче',
+ 'Ср.чек ₽':'Средняя цена заказанной единицы за день',
+ 'Цена клиенту ₽':'Что заплатил покупатель после бонусов Ozon — из начислений Ozon по продажам, по дню начисления',
+ 'Соинвест Ozon %':'Скидка, которую Ozon даёт покупателю за свой счёт (аналог СПП на ВБ): (наша цена − цена клиенту) ÷ наша цена. Из начислений Ozon по продажам',
+ 'Выкупы факт':'Сколько выкупили В ЭТОТ ДЕНЬ — по дате начисления Ozon за доставленный заказ (деньги знают дату выкупа, постинги — только дату заказа). Пусто = дневных финансов за день нет',
+ 'Выкупы ₽':'Выручка выкупов этого дня (начислено Ozon за проданное), по дате выкупа',
+ 'Доехало из заказов дня':'Обратный разрез: сколько из заказов ЭТОГО дня уже доехало до клиента. Посылка едет 10–12 дней, поэтому у свежих колонок тут ноль — это норма, они дозреют',
+ 'Хранение ₽':'Платное хранение на складе Ozon — из финотчёта, по типу операции. Ноль значит, что таких начислений за период не было',
+ 'Штрафы ₽':'Штрафы Ozon из финотчёта. Считаются по коду операции, а не по названию — новый тип не растворится в «услугах»',
+ 'Прогноз выкупов':'Заказы × % выкупа. Отмены НЕ вычитаем: на Ozon невыкуп приезжает статусом «отменено», и он уже учтён в самом проценте. % выкупа = (выкупы − вернули после выкупа) ÷ закрытые заказы (выкуплен + отменён), заказы «в пути» не считаем; и только по дням старше 12 суток: невыкуп закрывается позже выкупа, и на свежих днях процент завышался: свой у SKU, иначе кабинетный, иначе дефолт из data/buyrate_ozon.json',
+ 'Прогноз маржи ₽':'Прогноз выкупов × маржу на единицу МИНУС реклама дня. Маржа на единицу: цена дня − комиссия − эквайринг − логистика выкупа (с возвратами) − налог − себес − прочие расходы Ozon (кросс-докинг, приёмка, упаковка, хранение: поровну на каждый выкуп). Реклама тратится в день независимо от того, выкупят заказ или нет',
+ 'Логистика ₽':'Полная логистика на выкупы дня по фактическим списаниям Ozon: доставка проданной штуки + стоимость невыкупа (туда, обратно, обработка) × число невыкупов на один выкуп. Ставки — средние по зрелым отправлениям SKU, мало данных — по кабинету, нет — тариф карточки',
+ 'Комиссия Ozon ₽':'Комиссия с выкупов дня. С отменённого заказа Ozon комиссию не берёт, поэтому считаем от прогноза выкупов',
+ 'Прогноз маржи %':'Прогноз маржи ÷ прогнозную выручку выкупов',
+ 'Налог ₽':'Налог с поступления на счёт по ставке того же ИП, что и на ВБ',
+ 'Услуги поставки Ozon ₽':'Разовые расходы на поставку: обработка грузоместа на FBO, бронирование места и персонала, обработка излишков. Списываются датой поставки, а не размазываются по дням, и в маржу на единицу не входят',
+ 'Маржа факт ₽':'Выкупы этого дня (по дате выкупа) × маржа на единицу МИНУС реклама дня — как «Прогноз маржи ₽», только по факту. Реклама тратится в день заказа, а выкуп приходит через 10–12 дней, поэтому по дням строка скачет, а за 14–30 дней выравнивается',
+ 'Маржа на ед ₽':'К выплате (цена − комиссия − логистика − эквайринг) − себес',
+ 'Маржа %':'Маржа в % от выручки выкупов. ≥35 зелёный, <20 красный',
+ 'ДРР %':'Реклама ÷ прогнозная выручка выкупов дня (прогноз выкупов × чек) — один ДРР с ВБ. Ниже — лучше (≤10% зелёный, >15% красный). Реклама — из Performance API; ориентир 3–5% от менеджера Ozon дан от выручки заказов, здесь база другая',
+ 'CTR %':'Кликабельность = клики ÷ показы',
+ 'CTR рекламы (по показам) %':'Клики по рекламе ÷ показы рекламы. «По показам» значит: считается каждый показ — один человек, увидевший объявление 3 раза, это 3 показа. По этому CTR оцениваем главное фото. Сравнивать с общим CTR и CTR в поиске напрямую нельзя: те считаются по людям',
+ 'CPC ₽':'Цена клика = расход ÷ клики',
+ 'CPO ₽':'Цена заказа = расход ÷ заказы с рекламы'};
+(function(){const tip=document.createElement('div');
+ tip.style.cssText='position:fixed;z-index:9999;max-width:min(300px,86vw);background:#0f1530;border:1px solid #2a3450;color:#e8ecf6;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;font-weight:500;pointer-events:none;white-space:pre-line';
+ document.body.appendChild(tip);let pin=null;
+ function show(el){const t=el.getAttribute('data-tip');if(!t)return;tip.textContent=t;tip.style.display='';const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.left,y=r.bottom+7;if(x+tw>innerWidth-8)x=innerWidth-tw-8;if(x<8)x=8;if(y+th>innerHeight-8)y=r.top-th-7;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
+ function hide(){tip.style.display='none';pin=null;}
+ document.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if(el){pin===el?hide():(pin=el,show(el));}else hide();});
+ document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el&&!pin)show(el);});
+ document.addEventListener('mouseout',e=>{const el=e.target.closest('[data-tip]');if(el&&!pin)hide();});
+ addEventListener('scroll',hide,true);addEventListener('resize',hide);})();
+// ── графики ──
+let cOrd,cMarg,cAd,cFun=null;
+if(HASE){cOrd=echarts.init($('cOrd'),null,{renderer:'svg'});cMarg=echarts.init($('cMarg'),null,{renderer:'svg'});cAd=echarts.init($('cAd'),null,{renderer:'svg'});
+ addEventListener('resize',()=>[cOrd,cMarg,cAd].forEach(c=>c.resize()));}
+// 🎨 26.09.2026: графики приведены к ВБ — градиентные бары, легенда снизу, дни недели на оси, оси в к/М и %.
+const AXL={axisLine:{lineStyle:{color:'#2a3450'}},axisLabel:{color:'#8a94b0',fontSize:10},splitLine:{lineStyle:{color:'#1c2540'}}};
+const TT={trigger:'axis',backgroundColor:'#0f1530',borderColor:'#2a3450',textStyle:{color:'#e8ecf6',fontSize:12}};
+const LEG=names=>({data:names,bottom:0,textStyle:{color:'#8a94b0'},icon:'roundRect'});
+const grad=(c1,c2)=>HASE?new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:c1},{offset:1,color:c2}]):c1;
+const nf=v=>v==null||v==='-'?'—':(Math.abs(v)<100&&v%1?dfmt(v,1):rub(v));   // тултип: 1 234 и 3,6 — по-русски
+function charts(g,ad){
+ if(!HASE)return;
+ const dl=days().map(d=>d.slice(8,10)+'.'+d.slice(5,7)+'·'+WD[new Date(d+'T12:00:00').getDay()]);
+ const XA={type:'category',data:dl,...AXL};
+ // Заказы и ПРОГНОЗ выкупов — как на ВБ. Факт выкупов у Ozon приходит с лагом 10–12 дней, и одна
+ // «фактическая» линия читалась как «выкупов почти нет» (у EASY — рваная 0/1/2). Факт оставлен тонким
+ // пунктиром: на большом кабинете (К4 40–70 в день) он полезен как сверка прогноза.
+ const hasF=(g.vykf||[]).some(v=>v!=null&&v>0);
+ const sOrd=[{name:'Заказы',type:'bar',data:g.orders,barWidth:'55%',itemStyle:{color:grad('#818cf8','#4f46e5'),borderRadius:[4,4,0,0]}},
+  {name:'Прогноз выкупов',type:'line',smooth:true,smoothMonotone:'x',symbol:'circle',symbolSize:5,data:(g.vykp||[]).map(v=>v==null?null:Math.round(v*10)/10),lineStyle:{width:3,color:'#2dd4bf'},itemStyle:{color:'#2dd4bf'}}];
+ if(hasF)sOrd.push({name:'Выкупы факт',type:'line',smooth:true,smoothMonotone:'x',symbol:'none',connectNulls:true,data:g.vykf,lineStyle:{width:1.6,type:'dashed',color:'#a7f3d0'},itemStyle:{color:'#a7f3d0'}});
+ cOrd.setOption({backgroundColor:'transparent',grid:{left:42,right:14,top:18,bottom:46},tooltip:{...TT,valueFormatter:nf},legend:LEG(sOrd.map(s=>s.name)),
+  xAxis:XA,yAxis:{type:'value',...AXL,splitNumber:4},series:sOrd},true);
+ // Маржа — ПРОГНОЗНАЯ (после рекламы), как на ВБ. До 26.09 здесь была маржа факт-выкупов: на днях без
+ // выкупа точки не было, и у маленького кабинета линия рвалась на куски. Пунктир — среднее за период:
+ // на шумных днях (1–2 заказа) по нему и читается уровень.
+ const mp=g.margppct||[], hasM=mp.some(v=>v!=null);
+ const mAvg=(g.margp&&sum(g.vykprub||[]))?Math.round(sum(g.margp)/sum(g.vykprub)*100):null;
+ $('margCap').textContent=hasM?'прогноз · маржа после рекламы ÷ прогнозная выручка выкупов · пунктир — среднее за период'
+  :'маржи нет: у товара не задана себестоимость — показан только ДРР';
+ const sM=[];
+ if(hasM)sM.push({name:'Маржа %',type:'line',smooth:true,smoothMonotone:'x',symbol:'none',connectNulls:true,data:mp,lineStyle:{width:3,color:'#34d399'},itemStyle:{color:'#34d399'},
+  markLine:mAvg==null?undefined:{silent:true,symbol:'none',lineStyle:{type:'dashed',color:'rgba(52,211,153,.55)',width:1.2},label:{color:'#34d399',fontSize:10,formatter:'ср. '+mAvg+'%'},data:[{yAxis:mAvg}]}});
+ sM.push({name:'ДРР %',type:'line',smooth:true,smoothMonotone:'x',symbol:'none',connectNulls:true,data:ad.drr,lineStyle:{width:3,color:'#fbbf24'},itemStyle:{color:'#fbbf24'}});
+ cMarg.setOption({backgroundColor:'transparent',grid:{left:42,right:44,top:18,bottom:46},tooltip:{...TT,valueFormatter:v=>v==null?'—':v+'%'},legend:LEG(sM.map(s=>s.name)),
+  xAxis:XA,yAxis:{type:'value',...AXL,splitNumber:4,axisLabel:{color:'#8a94b0',fontSize:10,formatter:v=>v+'%'}},series:sM},true);
+ $('adCap').textContent='₽/день (бар) + ДРР % (линия) · '+(MODE==='cabinet'?'весь кабинет, Performance API':'своя кампания товара + доля общих по заказам')+' · от прогнозной выручки выкупов';
+ // 🔎 воронка карточки (26.09.2026): переходы → корзина → заказы, как у ВБ. Только если кабинет её отдаёт
+ if(D.funnel&&g.fps){const el=$('cFun');
+  if(!cFun){el.removeAttribute('style');el.textContent='';cFun=echarts.init(el,null,{renderer:'svg'});addEventListener('resize',()=>cFun.resize());}
+  const pv=sum(g.fps),ct=sum(g.fc),od=sum(g.orders),vw=sum(g.fv),dd=days();
+  $('funCap').textContent=`${dd.length} дн (${dd[0].slice(8,10)}.${dd[0].slice(5,7)}–${dd[dd.length-1].slice(8,10)}.${dd[dd.length-1].slice(5,7)}) · показы ${rub(vw)} · CTR в карточку ${sum(g.fs)?dfmt(pv/sum(g.fs)*100,1):'—'}%`;
+  cFun.setOption({backgroundColor:'transparent',tooltip:{trigger:'item',backgroundColor:'#0f1530',borderColor:'#2a3450',textStyle:{color:'#e8ecf6'},formatter:p=>p.name+': '+rub(p.value)},
+   series:[{type:'funnel',left:'6%',right:'6%',top:8,bottom:8,minSize:'24%',maxSize:'100%',sort:'none',gap:4,
+    label:{show:true,position:'inside',color:'#fff',fontSize:12,lineHeight:16,formatter:p=>p.data.lbl},itemStyle:{borderWidth:0},
+    data:[{value:pv,name:'Переходы в карточку',lbl:'Переходы\n'+rub(pv),itemStyle:{color:'#6366f1'}},
+     {value:ct,name:'В корзину',lbl:'Корзина\n'+rub(ct)+' · '+(pv?dfmt(ct/pv*100,1):'—')+'%',itemStyle:{color:'#818cf8'}},
+     {value:od,name:'Заказы',lbl:'Заказы\n'+rub(od)+' · '+(ct?dfmt(od/ct*100,1):'—')+'%',itemStyle:{color:'#2dd4bf'}}]}]},true);}
+ cAd.setOption({backgroundColor:'transparent',grid:{left:48,right:46,top:18,bottom:46},tooltip:{...TT,valueFormatter:nf},legend:LEG(['Расход ₽','ДРР %']),
+  xAxis:XA,yAxis:[{type:'value',...AXL,splitNumber:4,axisLabel:{color:'#8a94b0',fontSize:10,formatter:v=>rubk(v)}},
+   {type:'value',...AXL,splitLine:{show:false},splitNumber:4,axisLabel:{color:'#8a94b0',fontSize:10,formatter:v=>v+'%'}}],
+  series:[{name:'Расход ₽',type:'bar',data:ad.spent.map(v=>Math.round(v||0)),barWidth:'55%',itemStyle:{color:grad('#fbbf24','#d97706'),borderRadius:[4,4,0,0]}},
+   {name:'ДРР %',type:'line',yAxisIndex:1,smooth:true,smoothMonotone:'x',symbol:'circle',symbolSize:5,connectNulls:true,data:ad.drr,lineStyle:{width:3,color:'#fb7185'},itemStyle:{color:'#fb7185'}}]},true);
+}
+// 📦 Агрегат артикула (все его размеры одной строкой). Нужен, потому что размер на Ozon —
+// отдельный SKU, а решения принимают по модели-цвету целиком: заказать, поднять цену, лить рекламу.
+// ⚠️ Цены размеров РАЗНЫЕ: автоакция Ozon снижает цену части размеров (у «Пич_бордовый» 5 115 и
+// 14 530 одновременно). Поэтому юнитка НЕ берётся у первого размера, а считается СРЕДНЕВЗВЕШЕННОЙ.
+// Вес — заказы за период (что реально продаётся), при нуле заказов — остаток FBO, иначе поровну:
+// среднее по прайсу соврало бы в пользу неходовых размеров.
+// Проценты (комиссия, выкуп, маржа %) не усредняются — их пересчитывают из просуммированных денег.
+function groupSku(items){
+ const W=items.map(x=>{const o=sum(slice(x.grid&&x.grid.orders));return o||0;});
+ const anyW=W.some(w=>w>0);
+ const w=items.map((x,i)=>anyW?W[i]:((x.fbo||0)||1));
+ const tw=w.reduce((a,b)=>a+b,0)||items.length;
+ const wa=k=>{let s2=0,q=0;items.forEach((x,i)=>{const v=(x.unit||{})[k];if(v==null)return;s2+=v*w[i];q+=w[i];});
+  return q?Math.round(s2/q*100)/100:null;};
+ const u={};['price','price_list','comm','delivery','return_amt','acq','payout','seb','logi_eff','nalog','margin']
+  .forEach(k=>u[k]=wa(k));
+ // проценты — из компонент, а не средние
+ u.comm_pct=(u.price&&u.comm!=null)?Math.round(u.comm/u.price*1000)/10:null;
+ u.margin_pct=(u.price&&u.margin!=null)?Math.round(u.margin/u.price*1000)/10:null;
+ u.nalog_pct=(items[0].unit||{}).nalog_pct;
+ const srcs=[...new Set(items.map(x=>(x.unit||{}).seb_src).filter(Boolean))];
+ u.seb_src=srcs.length===1?srcs[0]:(srcs.length?'разный по размерам':null);
+ const brs=items.map(x=>(x.unit||{}).buyrate).filter(v=>v!=null);
+ u.buyrate=brs.length?Math.round(brs.reduce((a,b)=>a+b,0)/brs.length*10)/10:null;
+ const rts=items.map(x=>x.rating).filter(v=>v!=null);
+ return {offer:items[0].model_label||items[0].offer, name:items[0].name, img:items[0].img,
+  pid:items[0].pid, sku:items[0].sku, size:null, sizes:items.length,
+  fbo:items.reduce((a,x)=>a+(x.fbo||0),0), rsv:items.reduce((a,x)=>a+(x.rsv||0),0),
+  fbs:items.reduce((a,x)=>a+(x.fbs||0),0),
+  price:u.price, old:wa('price_list'),
+  rating:rts.length?Math.round(rts.reduce((a,b)=>a+b,0)/rts.length*10)/10:null,
+  unit:u, mixedPrice:new Set(items.map(x=>(x.unit||{}).price)).size>1};
+}
+// ── вердикт ──
+function verdict(c,g,ad){
+ const el=$('verdict');
+ // Артикул (все размеры) и отдельный размер — оба заслуживают вердикта; остальные виды нет.
+ const s=c.sku||c.gsku;
+ if(!s||(MODE!=='article'&&MODE!=='sklejka')){el.innerHTML='';return;}
+ const u=s.unit||{};
+ // маржа вердикта — ПРОГНОЗНАЯ, после рекламы (как чип ВБ и строка «Прогноз маржи %»): факт выкупов у Ozon
+ // отстаёт на 10–12 дней и без рекламы, по нему «Здоровый» ставился и тогда, когда реклама съедала маржу
+ const o=sum(g.orders),vpr=sum(g.vykprub||[]);
+ const m=(g.margp&&vpr>0)?Math.round(sum(g.margp)/vpr*100)
+  :((g.margf&&sum(g.vykfrub)>0)?Math.round(sum(g.margf)/sum(g.vykfrub)*100):null);
+ const rate=sum(g.vykp||[])/days().length, dto=(rate>0&&s.fbo>0)?Math.round(s.fbo/rate):null;   // темп = прогноз выкупов/день, как на ВБ и в плитках ниже
+ const drr=ad.drrW;   // единый ДРР за выбранный период — товара, а не кабинета (ad = adView)
+ let col='#34d399',verd='Здоровый',act='';
+ // 26.09.2026: «Здоровый» стоял и при красных чипах (маржа 11%, ДРР 17,7% у «Черного Кокона»), потому что
+ // проверок было четыре: аутсток, минус, рейтинг, нет продаж. Добавлены «кончится», «дорогая реклама», «тонкая маржа»
+ if(s.fbo===0&&o>0){col='#fb7185';verd='Аутсток';act='заказы идут, остаток FBO ноль — подгрузить 30–50 шт (метод Оли: мелко и часто)';}
+ else if(m!=null&&m<0){col='#fb7185';verd='Убыточный';act='прогноз маржи после рекламы в минусе'+(drr>15?` — реклама съедает всё: ДРР ${dfmt(drr,1)}%`:' — цена / себес / реклама');}
+ else if(dto!=null&&dto<14){col='#fb7185';verd=`Кончится через ${dto} дн`;act=`остатка ${rub(s.fbo)} шт при прогнозе ${dfmt(rate,1)} выкупа в день — довезти до выхода в ноль (таблица «По размерам» — какие размеры)`;}
+ else if(drr>15){col='#fbbf24';verd='Дорогая реклама';act=`ДРР ${dfmt(drr,1)}% при норме ≤10%`+(m!=null?`, маржа после рекламы ${m}%`:'')+' — ставки и кампании товара на странице «Реклама»';}
+ else if(m!=null&&m<20){col='#fbbf24';verd='Тонкая маржа';act=`прогноз маржи после рекламы ${m}% (норма ≥20%) — цена, себес или акция Ozon, которая режет цену`;}
+ else if((s.rating||0)<50){col='#fbbf24';verd='Карточка сырая';act=`контент-рейтинг ${s.rating}/100 тянет ранжирование вниз — чек-лист во вкладке «Карточки»`;}
+ else if(o===0){col='#8a94b0';verd='Нет продаж';act=s.fbo===0?'отгрузить FBO, вступить в акции (цена ×2) и запустить «Оплату за клик» (+3–4 к ставке)':'ждём заказы: акции + оплата за клик, эффект через ~2 недели';}
+ const chip=(k,v,cst)=>`<span style="background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;${cst||''}">${k} <b>${v}</b></span>`;
+ el.innerHTML=`<div class="card" style="padding:13px 18px;margin-bottom:14px;border-left:4px solid ${col}"><div style="display:flex;align-items:center;gap:13px;flex-wrap:wrap"><span style="width:12px;height:12px;border-radius:50%;background:${col};flex:none;box-shadow:0 0 0 4px color-mix(in srgb, ${col} 18%, transparent)"></span><div style="min-width:0;flex:1"><b style="font-size:15.5px">${verd}</b>${act?`<div class="sub" style="font-size:12.5px;margin:0">${act}</div>`:''}</div><span style="display:flex;gap:8px;flex-wrap:wrap">${chip('Маржа',m!=null?m+'%':'—',m!=null&&m<20?'color:#fb7185':m!=null&&m>=35?'color:#34d399':'')}${chip('ДРР',dfmt(drr,1)+'%',drr>15?'color:#fb7185':drr>0&&drr<=10?'color:#34d399':'')}${chip('Остаток',rub(s.fbo))}${dto!=null?chip('До нуля',dto+' дн',dto<32?'color:#fb7185':''):''}${s.rating!=null?chip('Рейтинг',s.rating+'/100',s.rating<50?'color:#fb7185':s.rating>=70?'color:#34d399':'color:#fbbf24'):''}</span></div></div>`;
+}
+// ── KPI (артикул = WB-состав: остаток/выкуп/себес/реклама/ДРР/логистика) ──
+// 23.11.2026: «% выкупа» артикула — общий по факту Ozon (все выкупы ÷ все закрытые заказы его размеров старше лага),
+// по размерам — в раскрывашке под цифрой (как в сводке). Мало заказов у размера (<10) — бледно.
+function brItems(c){
+ let items=null;
+ if(MODE==='article'&&c.sku)items=D.sku.filter(x=>(x.model_label||x.offer)===(c.sku.model_label||c.sku.offer));
+ else if(MODE==='sklejka')items=c.items;
+ items=(items||[]).filter(x=>x.unit);
+ const _SZL={XS:0,S:1,M:2,L:3,XL:4,XXL:5,'2XL':5,'3XL':6,'4XL':7,'5XL':8};
+ const _szk=z=>{const t=String(z||''),m=t.match(/^\s*(\d+(?:[.,]\d+)?)/);if(m)return [0,parseFloat(m[1].replace(',','.'))];const k=t.toUpperCase().trim();return [1,k in _SZL?_SZL[k]:50];};
+ return items.slice().sort((a,b)=>{const ma=String(a.model_label||a.offer),mb=String(b.model_label||b.offer);if(ma!==mb)return ma.localeCompare(mb);const A=_szk(a.size),B=_szk(b.size);return A[0]-B[0]||A[1]-B[1];});
+}
+// 30.11.2026: габариты упаковки и литры по размерам (из карточки Ozon): литры = длина × ширина × высота, мм ÷ 1 000 000
+const litr=d=>d[0]*d[1]*d[2]/1e6;
+const lf=v=>String(Math.round(v*10)/10).replace('.',',');
+const cm3=d=>d.slice(0,3).map(v=>lf(v/10)).join(' × ');
+function dimKpi(c){
+ const one=(MODE==='article'&&c.sku&&c.sku.dims)?c.sku:null, items=brItems(c).filter(x=>x.dims);
+ if(!items.length&&!one)return '';
+ const L=items.map(x=>litr(x.dims)), lo=Math.min(...L), hi=Math.max(...L);
+ const val=one?lf(litr(one.dims)):(lf(lo)===lf(hi)?lf(lo):lf(lo)+'–'+lf(hi));
+ const lst=items.length>1?`<details class="brs"><summary>по размерам</summary><div class="brl">${items.map(x=>`<span><b>${x.size||x.offer}</b> ${lf(litr(x.dims))} л <em>${cm3(x.dims)} см</em></span>`).join('')}</div></details>`:'';
+ return `<div class="kpi" title="Габариты упаковки из карточки Ozon. Литры = длина × ширина × высота."><i>Объём, литры</i><b>${val}</b><small>${one?cm3(one.dims)+' см':(items.length>1?'по размерам разный':cm3(items[0].dims)+' см')}</small>${lst}</div>`;
+}
+// 23.11.2026: «Итог заказов» — куда ушли заказы окна выкупа (одни и те же заказы, каждый посчитан один раз)
+function ocKpi(c){
+ const items=brItems(c).filter(x=>x.unit.oc);if(!items.length)return '';
+ const L=['Выкупили и оставили','Вернули после покупки','Не забрали / отказ при получении','Отменили до доставки','Ещё в пути'];
+ const T=[0,0,0,0,0];items.forEach(x=>x.unit.oc.forEach((v,i)=>T[i]+=v));const N=T.reduce((a,b)=>a+b,0);if(!N)return '';
+ const pc=(v,n)=>n?Math.round(v/n*1000)/10:0, f=s=>String(s).replace('.',',');
+ const dd=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
+ const rows=T.map((v,i)=>v||i<4?`<span class="oc${i}"><b>${fmt(v)}</b> ${L[i]} <em>${f(pc(v,N))}%</em></span>`:'').join('');
+ const per=items.length>1?`<details class="brs"><summary>по размерам</summary><div class="brl">${items.map(x=>{const o=x.unit.oc,n=o.reduce((a,b)=>a+b,0);
+   return `<span${n<10?' class="few"':''}><b>${x.size}</b> ${n} зак.: выкуп ${o[0]} · вернули ${o[1]} · не забрали ${o[2]} · отмена ${o[3]}${o[4]?' · в пути '+o[4]:''}</span>`;}).join('')}</div></details>`:'';
+ return `<div class="kpi kpi-oc"><i>Итог заказов${D.br_from?` · ${dd(D.br_from)}–${dd(D.br_to)}`:''}</i><b>${fmt(N)}</b><small>заказов, каждый посчитан один раз</small><details class="brs"><summary>расшифровка</summary><div class="ocl">${rows}</div>${per}</details></div>`;
+}
+function brKpi(c,br,u){
+ const items=brItems(c).filter(x=>(x.unit||{}).br_o!=null);
+ const BO=items.reduce((p,x)=>p+(x.unit.br_o||0),0),BV=items.reduce((p,x)=>p+(x.unit.br_v||0),0);
+ const tot=BO?Math.round(BV/BO*1000)/10:br, LAG=D.br_lag||12;
+ const lst=items.length>1?`<details class="brs"><summary>по размерам</summary><div class="brl">${items.map(x=>{const n=x.unit.br_o||0,k=x.unit.br_v||0;
+   return `<span${n<10?' class="few"':''}><b>${x.size}</b> ${n?Math.round(k/n*100)+'%':'—'} <em>${k} из ${n}</em></span>`;}).join('')}</div></details>`:'';
+ return `<div class="kpi"><i>% выкупа</i><b>${tot!=null?String(tot).replace('.',',')+'%':'—'}</b><small title="выкупы ÷ закрытые заказы старше ${LAG} дн">${BO?`факт Ozon · ${BV} из ${BO}`:(u.buyrate!=null?(u.buyrate_src||'по SKU'):'кабинет')}</small>${lst}</div>`;
+}
+// 27.11.2026: плитка логистики — по ФАКТУ списаний (та же logi_eff, что в марже), а не тариф карточки + эквайринг.
+// По артикулу — среднее, взвешенное по прогнозным выкупам размеров (заказы периода × % выкупа).
+function logiKpi(c,u){
+ const items=brItems(c).filter(x=>x.unit.logi_eff!=null);
+ const f=n=>String(Math.round(n*10)/10).replace('.',',');
+ const W=items.map(x=>sum(slice((x.grid||{}).orders||[]))*(x.unit.buyrate||0)/100), tw=W.reduce((a,b)=>a+b,0);
+ const one=(MODE==='article'&&c.sku&&c.sku.unit&&c.sku.unit.logi_eff!=null)?c.sku.unit:(items.length===1?items[0].unit:null);   // открыт один размер — его цифра
+ const val=one?one.logi_eff:(tw?items.reduce((p,x,i)=>p+x.unit.logi_eff*W[i],0)/tw:u.logi_eff);
+ const sub=one&&one.buyrate?`${rub(Math.round(one.dl_eff))} доставка + ${f(Math.max(0,100/one.buyrate-1))} невыкупа × ${rub(Math.round(one.nb_eff))}`:`в среднем на 1 ${items.every(x=>x.category==='Куртка')?'купленную куртку':'купленную вещь'}, с невыкупами`;
+ const lst=items.length>1?`<details class="brs"><summary>по размерам</summary><div class="brl">${items.map((x,i)=>{const z=x.unit;
+   return `<span${(z.br_o||0)<10?' class="few"':''}><b>${x.size}</b> ${rub(Math.round(z.logi_eff))} ₽ <em>выкуп ${f(z.buyrate)}% · в расчёте ≈${rub(Math.round(W[i]))} шт</em></span>`;}).join('')}<em>шт — прогноз выкупов за выбранный период: чем их больше, тем сильнее размер влияет на среднее. Складывать рубли по размерам не нужно.</em></div></details>`:'';
+ return `<div class="kpi" title="Все списания Ozon за доставку и возвраты на одну выкупленную штуку, вместе с долей невыкупов. Эквайринг сюда не входит. Эта же цифра стоит в расчёте маржи."><i>Логистика на выкуп ₽</i><b>${val!=null?rub(Math.round(val)):'—'}</b><small>${sub}</small>${lst}</div>`;
+}
+function kpi(c,g,ad){
+ const o=sum(g.orders),r=sum(g.rub),v=sum(g.vykf),vr=sum(g.vykfrub),sp=sum(ad.spent);
+ const fbo=c.items.reduce((a,s)=>a+(s.fbo||0),0);
+ const s=c.sku||c.gsku,drr=ad.drrW||0;
+ let h='';
+ if(s){const u=s.unit||{};
+  const br=(u.buyrate!=null)?Math.round(u.buyrate):((D.totals&&D.totals.buyrate)!=null?Math.round(D.totals.buyrate):null);   // % выкупа из расчёта: выкупы и заказы живут на разных датах, делить их на коротком периоде нельзя
+  h=`<div class="kpi"><i>Остаток шт${s.sizes?` <span style="opacity:.6">· ${s.sizes} разм.</span>`:''}</i><b>${fmt(s.fbo)}</b>${s.rsv?`<small>+${s.rsv} рез</small>`:''}</div>
+${brKpi(c,br,u)}${ocKpi(c)}
+<div class="kpi"><i>Себес/ед ₽</i><b>${u.seb?rub(u.seb):'—'}</b><small>${u.seb?(u.seb_src||'вручную'):'не задан'}</small></div>
+<div class="kpi"><i>Реклама ₽ · ${days().length} дн</i><b style="color:var(--warn)">${fmt(sp)}</b><small>своя кампания + доля общих</small></div>
+<div class="kpi"><i>ДРР %</i><b class="${drr>15?'neg':drr>0&&drr<=10?'pos':''}">${dfmt(drr,1)}%</b><small>от прогнозной выручки выкупов</small></div>
+${logiKpi(c,u)}${dimKpi(c)}
+<div class="kpi"><i>Цена ₽${s.mixedPrice?' <span style="opacity:.6">· средняя</span>':''}</i><b>${fmt(s.price)}</b><small>${s.old&&s.old!==s.price?'до скидки '+rub(s.old):''}</small></div>`;
+  if(s.rating!=null)h+=`<div class="kpi"><i>Контент-рейтинг</i><b class="${rcls(s.rating)}">${s.rating}</b><small>/100</small></div>`;
+ }else{
+  // 26.11.2026 (просьба пользователя): общие цифры кабинета крупно — выручка, ДРР, маржа (раньше были только в таблице ниже)
+  const mp=sum(g.margp||[]),vpr=sum(g.vykprub||[]),mpp=vpr?Math.round(mp/vpr*1000)/10:null,mf=g.margf?sum(g.margf):null;
+  h=`<div class="kpi"><i>Выручка заказов ₽ · ${days().length} дн</i><b>${fmt(r)}</b><small>${fmt(o)} заказов · ср. чек ${o?fmt(Math.round(r/o)):'—'} ₽</small></div>
+<div class="kpi"><i>Выкупы ₽</i><b>${fmt(vr)}</b><small>${fmt(v)} шт · по дате выкупа</small></div>
+<div class="kpi"><i>ДРР %</i><b class="${drr>15?'neg':drr>0&&drr<=10?'pos':''}">${dfmt(drr,1)}%</b><small>реклама ${fmt(sp)} ₽</small></div>
+<div class="kpi"><i>Прогноз маржи ₽</i><b class="${mp<0?'neg':mpp!=null&&mpp>=20?'pos':''}">${fmt(mp)}</b><small>${mpp!=null?dfmt(mpp,1)+'% от выручки выкупов':''}</small></div>
+${mf!=null?`<div class="kpi"><i>Маржа факт ₽</i><b>${fmt(mf)}</b><small>по фактическим выкупам</small></div>`:''}
+<div class="kpi"><i>% выкупа</i><b>${(D.totals&&D.totals.buyrate!=null)?Math.round(D.totals.buyrate)+'%':'—'}</b><small>${(D.totals&&D.totals.buyrate_src)||''}</small></div>
+<div class="kpi"><i>Остаток FBO</i><b>${fmt(fbo)}</b><small>шт</small></div>`;
+  if(D.rating_avg!=null)h+=`<div class="kpi"><i>Контент-рейтинг</i><b class="${rcls(D.rating_avg)}">${D.rating_avg}</b><small>/100 средний</small></div>`;}
+ $('kpi').innerHTML=h;
+}
+// ── прогноз-карточки + дозаказ (аналог WB fc/dozak) ──
+function fcRender(c,g){
+ const N=days().length, vyk=sum(g.vykp||[]);   // 23.09.2026: темп от ПРОГНОЗА выкупов (заказы × % выкупа), как на ВБ — факт отстаёт на недели и давал 0
+ const tempo=Math.round(vyk/N*100)/100;
+ const fbo=c.items.reduce((a,s)=>a+(s.fbo||0),0);
+ const last=new Date(ALLD[ALLD.length-1]+'T12:00:00');
+ const eom=new Date(last.getFullYear(),last.getMonth()+1,0);
+ const daysLeft=Math.max(0,Math.round((eom-last)/864e5));
+ const pv=Math.round(tempo*daysLeft);
+ const avgP=sum(g.orders)?sum(g.rub)/sum(g.orders):0;   // цена прогноза = средний чек заказов окна
+ // прогноз маржи до конца месяца = средняя дневная «Прогноз маржи ₽» периода × оставшиеся дни — та же строка
+ // таблицы, после рекламы. До 26.09 брали простое среднее юнит-маржи размеров БЕЗ рекламы и без веса:
+ // у «Черного Кокона» плитка обещала 62 921 ₽ при 34 тыс. по строке таблицы
+ const mpd=g.margp?sum(g.margp)/N:null;
+ const dto=(vyk>0&&fbo>0)?Math.round(fbo/(vyk/N)):null;   // точный темп, как в плашке вердикта (округлённый давал 148 против 145)
+ const F=[['Темп выкупов/день (прогноз)',tempo?dfmt(tempo,1):'—'],['Доступно к продаже',rub(fbo)+' шт'],
+  ['Прогноз выкупов до к.мес',tempo?pv+' шт':'—'],['Прогноз выручки',tempo?rub(pv*avgP)+' ₽':'—'],
+  ['Прогноз маржи · после рекламы',(tempo&&mpd!=null)?rub(mpd*daysLeft)+' ₽':'—'],['Дней до конца месяца',daysLeft],
+  ['Дней до нуля остатка',dto!=null?dto:'—']];
+ $('fc').innerHTML=F.map(([k,v])=>`<div class="kpi"><i>${k}</i><b style="font-size:17px">${v}</b></div>`).join('');
+ const dz=$('dozak');
+ if(!tempo){dz.style.display='none';return;}
+ dz.style.display='';
+ // в виде «Артикул» — СУММА по размерам (26.09.2026, как на «Остатках»): избыток одного размера не закрывает
+ // нехватку другого, а общее «темп×21 − остаток» по модели это прятало
+ const need=(MODE==='sklejka'&&c.items.length>1)
+  ?c.items.reduce((a,x)=>{const r=sum(slice(x.grid.vykp))/N;return a+(r>0?Math.max(0,Math.round(r*21)-(x.fbo||0)):0);},0)
+  :Math.max(0,Math.round(tempo*21)-fbo);
+ // 26.09.2026: остаток артикула в сумме мог «хватать на 21+ дней», пока ходовой размер стоит в нуле
+ // (у «мембраны 999» размер 48 — 101 заказ за 30 дней и 0 на складе). Размеры с заказами и без остатка — называем
+ const outSz=(MODE==='sklejka'&&c.items.length>1)?c.items.filter(x=>!(x.fbo>0)&&sum(slice(x.grid.orders))>0).map(x=>x.size||x.offer):[];   // только в виде «Артикул»: в категории/кабинете это список на полэкрана — он живёт на «Остатках»
+ const szTail=outSz.length?` · в аутстоке ${outSz.length>1?'размеры':'размер'} ${outSz.join(', ')} — заказы по ${outSz.length>1?'ним':'нему'} идут`:'';
+ if(fbo===0){dz.className='dozak r';dz.textContent=`Аутсток при живом темпе ${dfmt(tempo,1)}/день — подгрузить ~${Math.max(30,Math.round(tempo*21))} шт (мелко и часто)`;}
+ else if(need>0){dz.className='dozak '+(outSz.length?'r':'w');dz.textContent=`Остатка меньше чем на 21 день — дозаказать ~${need} шт (темп×21д − остаток${MODE==='sklejka'&&c.items.length>1?', по размерам':''})`+szTail;}
+ else if(outSz.length){dz.className='dozak w';dz.textContent='Остатка артикула хватает на 21+ дней'+szTail;}
+ else{dz.className='dozak g';dz.textContent='Остатка хватает на 21+ дней при текущем темпе';}
+}
+// ── таблица (порядок строк и секций = WB) ──
+// Минимальные ширины колонок: таблица width:auto, поэтому браузер расширяет колонку под содержимое
+// (у К4 в «Весь кабинет» заказы дня — 4 812 345). Клон-шапка дат строится по ФАКТИЧЕСКИМ ширинам (ghostBuild).
+// lbl включает бывший левый отступ контейнера — он переехал внутрь липкой колонки (26.09.2026)
+const CW={lbl:190,day:60,sum:84};
+function table(c,g,ad){
+ const dl=days(), N=dl.length, z=()=>Array(N).fill(0);   // z был только внутри agg() — ветки рекламы ниже звали его вслепую
+ const isCab=MODE==='cabinet';
+ const u=(c.sku||c.gsku||{}).unit||{};
+ const SEC=t=>`<tr class="sec"><td colspan="${N+2}"><span class="seclabel">${t}</span></td></tr>`;
+ const INF='<span style="font-size:9px;opacity:.55;vertical-align:1px">ⓘ</span>';
+ const lockRow=(label,why)=>`<tr class="locked"><td class="lbl"><span data-tip="${why}" class="lblq">🔒 ${label} ${INF}</span></td>${'<td>·</td>'.repeat(N)}<td class="sig"></td></tr>`;
+ // 🧹 23.09.2026 (просьба Никиты «как на ВБ»): строки без данных не рисуем замками — одна строка-пояснение
+ const noteRow=t=>`<tr class="note"><td colspan="${N+2}" style="font-size:11.5px;color:var(--mut);padding:5px 0;text-align:left"><span class="notelbl">${t}</span></td></tr>`;
+ const row=(label,vals,opt)=>{opt=opt||{};const dec=opt.dec||0;
+  const tot=opt.tot!==undefined?opt.tot:sum(vals);
+  const cells=vals.map((v,i)=>`<td style="${cellBg(opt.paint,v,vals)}">${v==null?(opt.fill?opt.fill(i,vals,dec):(opt.empty||'')):((s=>{const tp=opt.tip&&opt.tip(i);return tp?`<span class="anm" data-tip="${tp.replace(/"/g,'&quot;')}">${s}</span>`:s;})(dec?dfmt(v,dec):fmt(v)))}</td>`).join('');
+  const lb=GLOSS[label]?`<span class="lblq" data-tip="${GLOSS[label].replace(/"/g,'&quot;')}">${label} ${INF}</span>`:label;
+  return `<tr><td class="lbl">${lb}</td>${cells}<td class="sig">${opt.totlbl!==undefined?opt.totlbl:rub(tot||0)}</td></tr>`;};
+ const colg=`<colgroup><col style="width:${CW.lbl}px">${`<col style="width:${CW.day}px">`.repeat(N)}<col style="width:${CW.sum}px"></colgroup>`;
+ const hdr=`<tr><th class="lbl">Метрика</th>${dl.map(d=>`<th class="${isWE(d)?'we':''}">${dayLab(d)}</th>`).join('')}<th class="sig">Σ</th></tr>`;
+ let h=colg+hdr;
+ h+=SEC('Продажи и маржа');
+ if(D.funnel&&g.fv){   // 🔎 воронка карточки сверху, как у ВБ: показы → карточка → корзина → заказ
+  const pc=(a,b)=>a.map((x,i)=>b[i]?Math.round(x/b[i]*1000)/10:null);
+  h+=row('Показы',g.fv,{paint:'h'});
+  // 23.11.2026 (просьба пользователя): все CTR подряд — в карточку, рекламы, в поиске. Раньше CTR рекламы был внизу, в блоке «Реклама».
+  const _av=isCab?ad.views:g.adviews, _ac=isCab?ad.clicks:g.adclicks;
+  // «Аномалия»: общий CTR почти равен рекламному или ниже (не больше рекламного хотя бы в 1,2 раза) — подсвечиваем клетку
+  // и при наведении объясняем: какая доля показов дня рекламная (чем она больше, тем ближе общий CTR к рекламному).
+  const _gc=pc(g.fps,g.fs);
+  const _tipCTR=i=>{if(!_av||!_av[i]||_gc[i]==null)return '';const ac=(_ac[i]||0)/_av[i]*100,gc=_gc[i];if(gc>ac*1.2)return '';
+    const sh=g.fv&&g.fv[i]?Math.min(100,Math.round(_av[i]/g.fv[i]*100)):null,d=dl[i].slice(8,10)+'.'+dl[i].slice(5,7);
+    return `${d}: общий CTR ${dfmt(gc,1)}% ${gc<ac?'ниже':'почти равен'} рекламно${gc<ac?'го':'му'} (${dfmt(ac,2)}%).`+
+      (sh!=null?` Реклама — ${sh}% всех показов этого дня: `+(sh>=75?'почти все показы рекламные, поэтому общий CTR получается почти тем же рекламным.':sh>=50?'больше половины показов рекламные, они тянут общий CTR к рекламному.':'рекламных показов меньше половины — значит, и без рекламы в карточку кликают не лучше, чем в рекламе.'):'')+
+      ` Общий заметно выше рекламного только когда много показов без рекламы и в них кликают лучше. Ещё: общий считается по людям, а рекламный — по показам.`;};
+  h+=row('CTR общий (по людям) %',_gc,{dec:1,tip:_tipCTR,totlbl:sum(g.fs)?dfmt(sum(g.fps)/sum(g.fs)*100,1)+'%':'—'});
+  if(_av&&sum(_av))h+=row('CTR рекламы (по показам) %',_av.map((v,i)=>v?Math.round((_ac[i]||0)/v*10000)/100:null),{dec:2,totlbl:dfmt(sum(_ac)/sum(_av)*100,2)+'%'});
+  const _hasPQ=g.sqv&&g.sqv.some(x=>x!=null);
+   // 23.11.2026: Ozon отдаёт «Запросы моего товара» примерно через 2 дня (за вчера — «нет данных за период»).
+   // Пустые последние дни — не ноль: подписываем «ждём», а Σ считаем по дням с данными и пишем, по какое число.
+   const W='<span class="pqw" title="Ozon отдаёт поиск примерно через 2 дня: за этот день данных ещё нет, появятся при следующей сборке">ждём</span>';
+   let iL=-1;(g.sqv||[]).forEach((v,i)=>{if(v!=null)iL=i;});const upto=iL>=0&&iL<(g.sqv||[]).length-1?` <span class="pqw">по ${dayLab(dl[iL]).replace(/[^0-9.]/g,'').slice(0,5)}</span>`:'';
+   // 23.11.2026 (просьба пользователя): пустых клеток нет — за день, который Ozon ещё не отдал, показываем последний день с данными,
+   // серым курсивом, а при наведении — за какое число эти данные и что за этот день Ozon ещё не отдал. В Σ такие клетки не входят.
+   const FILL=(i,vals,dec)=>{let j=i-1;while(j>=0&&vals[j]==null)j--;if(j<0)return W;const d=s=>s.slice(8,10)+'.'+s.slice(5,7);
+     return `<span class="pqf" title="Ozon ещё не отдал поиск за ${d(dl[i])} (он отдаёт его примерно через 2 дня). Показаны данные за ${d(dl[j])}.">${dec?dfmt(vals[j],dec):fmt(vals[j])}</span>`;};
+  if(_hasPQ)h+=row('CTR в поиске %',pc(g.sqc,g.sqv),{dec:1,fill:FILL,totlbl:sum(g.sqv)?dfmt(sum(g.sqc)/sum(g.sqv)*100,1)+'%'+upto:'—'});
+  h+=row('Переходы в карточку',g.fps,{paint:'h'});
+  h+=row('CR в корзину %',pc(g.fc,g.fps),{dec:1,totlbl:sum(g.fps)?dfmt(sum(g.fc)/sum(g.fps)*100,1)+'%':'—'});
+  h+=row('В корзину',g.fc,{paint:'h'});
+  h+=row('CR в заказ %',pc(g.orders,g.fc),{dec:1,totlbl:sum(g.fc)?dfmt(sum(g.orders)/sum(g.fc)*100,1)+'%':'—'});
+  if(_hasPQ){   // 🔍 поиск — «Запросы моего товара» Ozon (22.11.2026)
+   h+=row('Увидели в поиске',g.sqv,{paint:'h',fill:FILL});
+   h+=row('Перешли из поиска',g.sqc,{paint:'h',fill:FILL});
+  }
+  if(g.fpos)h+=row('Позиция в категории',g.fpos,{totlbl:(()=>{let a=0,b=0;g.fpos.forEach((x,i)=>{if(x!=null){const w=g.fv[i]||1;a+=x*w;b+=w;}});return b?'ср. '+rub(a/b):'—';})()});
+ }
+ h+=row('Заказы шт',g.orders,{paint:'h'});
+ h+=row('Заказы ₽',g.rub);
+ h+=row('Ср.чек ₽',g.chek,{tot:sum(g.orders)?Math.round(sum(g.rub)/sum(g.orders)):0});
+ if(sum(g.cli_n)){   // цена клиенту и соинвест — по дням начисления Ozon; нет продаж в окне — строк нет
+  h+=row('Цена клиенту ₽',g.client,{tot:Math.round(sum(g.cli_sum)/sum(g.cli_n))});
+  h+=row('Соинвест Ozon %',g.soinv,{dec:1,totlbl:sum(g.sel_sum)?dfmt((1-sum(g.cli_sum)/sum(g.sel_sum))*100,1)+'%':'—'});
+ }
+ h+=row('Прогноз выкупов',g.vykp,{paint:'h',dec:1});
+ h+=row('Выкупы факт',g.vykf,{paint:'h'});
+ h+=row('Выкупы ₽',g.vykfrub);
+ h+=row('Доехало из заказов дня',g.vyk);
+ h+=row('Отмены шт',g.cancel);
+ h+=row('Возвраты шт',g.returns);
+ h+=row('Комиссия Ozon ₽',g.comm);
+ h+=row('Логистика ₽',g.logi);
+ // Хранение и штрафы: строки живые, даже когда сумма ноль — подпись берём из fin_note,
+ // который билдер пишет честно («за 30 дней операций «хранение» у кабинета не было»),
+ // а не из захардкоженного «появится с продажами»
+ if(isCab){h+=row('Хранение ₽',slice(D.store)||dl.map(()=>null),{totlbl:rub((D.totals&&D.totals.store)||0)});
+  h+=row('Штрафы ₽',slice(D.pen)||dl.map(()=>null),{totlbl:rub((D.totals&&D.totals.pen)||0)});}
+ if(g.nalog)h+=row('Налог ₽',g.nalog);
+ // ряд услуг живёт на ВСЕЙ истории дней — режем его по выбранному периоду, как остальные ряды,
+ // иначе строка вылезает за таблицу (поймано 08.09)
+ if(isCab)h+=row('Услуги поставки Ozon ₽',slice(D.svc)||dl.map(()=>null),{totlbl:rub((D.totals&&D.totals.svc)||0)});
+ h+=row('Реклама ₽',isCab?ad.spent:(g.ad||[]),{paint:'h'});
+ if(g.margp){
+  h+=row('Прогноз маржи ₽',g.margp,{paint:'hm'});
+  // Σ процента — из денег периода (маржа ÷ прогнозная выручка выкупов). До 26.09 брали u.price, которого
+  // в виде «Артикул» нет (там gsku), и итог был «—»
+  h+=row('Прогноз маржи %',g.margppct,{paint:'mar',dec:0,totlbl:sum(g.vykprub||[])?Math.round(sum(g.margp)/sum(g.vykprub)*100)+'%':'—'});
+  // Σ маржи на единицу — средневзвешенная тех же дневных ячеек (до рекламы). Раньше итог считался ПОСЛЕ
+  // рекламы (Σ прогноза маржи ÷ Σ выкупов) и выходил 2 886 при ячейках по 4 000+
+  const _mdS=g._mdv?sum(g._mdv):0;
+  h+=row('Маржа на ед ₽',g.marged||[],{totlbl:_mdS?rub(sum(g._mdw)/_mdS):(u.margin!=null?rub(u.margin):'—')});
+  if(g.margf&&sum(g.vykf))h+=row('Маржа факт ₽',g.margf,{paint:'hm'});
+ }
+ else h+=noteRow('Прогноза маржи нет: у товара не задана себестоимость — внеси её в блоке «Себес» ниже');
+ h+=SEC('Реклама');
+ if(isCab){
+  h+=row('Реклама ₽',ad.spent,{paint:'h'});
+  h+=row('ДРР %',ad.drr,{paint:'drr',dec:1,totlbl:dfmt(ad.drrW,1)+'%'});
+  h+=row('Показы рекл.',ad.views);
+  h+=row('Клики рекл.',ad.clicks);
+  h+=row('CPC ₽',ad.cpc,{totlbl:sum(ad.clicks)?rub(sum(ad.spent)/sum(ad.clicks)):'—'});
+  h+=row('CPO ₽',ad.cpo,{totlbl:sum(ad.adord)?rub(sum(ad.spent)/sum(ad.adord)):'—'});
+  h+=row('Заказы с рекл шт',ad.adord,{paint:'h'});
+  h+=row('Выручка с рекл ₽',ad.adrub,{paint:'h'});
+ }else if(g.adviews){
+  // 📣 У товара есть СВОЯ SKU-кампания — показы/клики/заказы приходят по ней, и прятать их незачем.
+  // Расход берём из g.ad (там же доля общих кампаний, разложенная по заказам), поэтому ДРР и CPC
+  // считаются от полного расхода на товар, а не только от его именной кампании.
+  // ряды g уже обрезаны по окну в agg(): второй slice() при своём диапазоне дат (RA/RB) брал не те дни
+  const _sp=g.ad||z(), _vw=g.adviews||z(), _cl=g.adclicks||z(),
+        _ao=g.adord||z(), _ar=g.adrub||z(), _vr=g.vykprub||z();
+  h+=row('Реклама ₽',_sp,{paint:'h'});
+  h+=row('ДРР %',_sp.map((v,i)=>_vr[i]?Math.round(v/_vr[i]*1000)/10:null),   // единый ДРР: ÷ прогнозная выручка выкупов
+         {paint:'drr',dec:1,totlbl:sum(_vr)?dfmt(sum(_sp)/sum(_vr)*100,1)+'%':'—'});
+  h+=row('Показы рекл.',_vw);
+  h+=row('Клики рекл.',_cl);
+  h+=row('CPC ₽',_cl.map((v,i)=>v?Math.round(_sp[i]/v):null),
+         {totlbl:sum(_cl)?rub(sum(_sp)/sum(_cl)):'—'});
+  h+=row('CPO ₽',_ao.map((v,i)=>v?Math.round(_sp[i]/v):null),
+         {totlbl:sum(_ao)?rub(sum(_sp)/sum(_ao)):'—'});
+  h+=row('Заказы с рекл шт',_ao,{paint:'h'});
+  h+=row('Выручка с рекл ₽',_ar,{paint:'h'});
+ }else{
+  // своей кампании нет: расход общих кампаний разложен по заказам (строка «Реклама ₽»), ДРР от него; показов и кликов по товару Ozon не даёт
+  const _sp=g.ad||z(), _vr=g.vykprub||z();
+  h+=row('Реклама ₽',_sp,{paint:'h'});
+  h+=row('ДРР %',_sp.map((v,i)=>_vr[i]?Math.round(v/_vr[i]*1000)/10:null),{paint:'drr',dec:1,totlbl:sum(_vr)?dfmt(sum(_sp)/sum(_vr)*100,1)+'%':'—'});
+  h+=noteRow('Своей рекламной кампании у товара нет — показы и клики Ozon отдаёт только по кампаниям товара; расход общих кампаний разложен по заказам');
+ }
+ h+=noteRow((D.funnel?'':'Воронки карточки (показы, переходы, корзина) у этого кабинета нет: Ozon отдаёт её по API только с подпиской Premium, без неё — только в ЛК Ozon → Аналитика. ')+(isCab?'':'Хранение, штрафы и услуги поставки Ozon начисляет на кабинет — они в виде «Весь кабинет».'));
+ $('tbl').innerHTML=h;
+ ghostBuild();
+}
+// ── липкая клон-шапка дат (как WB) ──
+// Ширины — ИЗМЕРЕННЫЕ у настоящей шапки (26.09.2026): таблица width:auto, колонки растут под содержимое,
+// и клон по заданным ширинам уезжал от своих дат на широких числах (К4, «Весь кабинет»).
+let _gh={};
+function ghostBuild(){
+ const gEl=$('hdrGhost'),t=$('tbl');if(!gEl||!t||!t.rows.length){_gh={};return;}
+ const cells=[...t.rows[0].cells], ws=cells.map(c=>c.getBoundingClientRect().width), n=cells.length-1;   // без Σ
+ const w2=ws.slice(0,n).reduce((a,b)=>a+b,0);_gh={w:w2+ws[n],w2:w2};
+ gEl.innerHTML='<table class="gridtbl" style="table-layout:fixed;width:'+w2+'px;margin:0"><colgroup>'+ws.slice(0,n).map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><tr>'+cells.slice(0,n).map(c=>c.outerHTML).join('')+'</tr></table>'
+  +'<div style="position:absolute;left:0;top:0;bottom:0;width:'+ws[0]+'px;background:#161c37;display:flex;align-items:center;padding-left:19px;font-size:11px;font-weight:600;color:var(--mut);border-right:1px solid rgba(129,140,248,.25);border-radius:999px 0 0 999px">Метрика</div>';
+ ghostSync();
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ghostBuild());   // Inter догружается позже первой отрисовки — ширины меняются
+function ghostSync(){
+ const gEl=$('hdrGhost'),wrap=$('secTbl');
+ if(!gEl||!wrap||!_gh.w||!$('tbl').rows.length){if(gEl)gEl.style.display='none';return;}
+ const anch=document.querySelector('.anch');
+ const r=wrap.getBoundingClientRect(), top=Math.round(anch?anch.getBoundingClientRect().bottom:64);
+ if(r.top<top-4&&r.bottom>top+90){
+  gEl.style.display='block';gEl.style.top=top+'px';gEl.style.left=(r.left+1)+'px';gEl.style.width=Math.min(r.width-2,_gh.w2+26)+'px';
+  gEl.firstChild.style.transform='translateX('+(-wrap.scrollLeft)+'px)';   // отступа слева у контейнера больше нет (26.09.2026)
+ }else gEl.style.display='none';
+}
+addEventListener('scroll',ghostSync,{passive:true});addEventListener('resize',ghostSync);
+document.addEventListener('DOMContentLoaded',()=>{const w=$('secTbl');if(w)w.addEventListener('scroll',ghostSync,{passive:true});});
+// ── что-если: цена + выкуп + ДРР (юнитка из API; виден только с себе₽ — как WB) ──
+function wif(c){
+ const card=$('wifCard'),host=$('wifBody'),s=c.sku;
+ if(!s){card.style.display='none';return;}
+ const u=s.unit||{};
+ if(!u.price||!u.seb){card.style.display='none';return;}
+ card.style.display='';
+ const pct=u.comm_pct||0, acq=(u.acq||0), dl=(u.dl_eff!=null?u.dl_eff:(u.delivery||0)), nb=(u.nb_eff!=null?u.nb_eff:(u.delivery||0)+(u.return_amt||0)), BR0=Math.round(u.buyrate||30);   // 🚚 с 05.10.2026 логистика по факту списаний (dl — выкупленная штука, nb — отменённая)
+ // логистика на выкуп — как на ВБ: [туда + обратно×(1−доля выкупа)] ÷ долю выкупа.
+ // Доставку Ozon берёт за КАЖДУЮ отправку (невыкуп тоже съездил), возврат — только за невыкуп.
+ const nal=(D.nalog_pct||0)/100, PAIDTAX=D.tax_base==='paid', CK=(u.client_k!=null?u.client_k:1);   // CK — доля нашей цены, которую реально платит покупатель (база налога К4)
+ // 📣 ДРР (23.09.2026) = реклама окна ÷ выручка ПРОГНОЗНЫХ выкупов (vykp × чек дня) — та же база, что у WB-виджета:
+ // тогда реклама/ед = цена × ДРР, и маржа сходится с «маржой после рекламы» (margp = vykp × marged − реклама).
+ // С 23.09.2026 это и есть ДРР строк таблицы (единый ДРР).
+ const _ad=slice(s.grid.ad)||[], _vp=slice(s.grid.vykp)||[], _or=slice(s.grid.orders)||[], _rb=slice(s.grid.rub)||[];
+ let _adS=0,_rvS=0; _ad.forEach((a,i)=>{_adS+=a||0; if(_or[i])_rvS+=(_vp[i]||0)*(_rb[i]/_or[i]);});
+ const drr0=_rvS>0?Math.round(_adS/_rvS*1000)/10:0;
+ const calc=(p,b,d)=>{const np=u.price*(1+p/100), bf=Math.max(1,b)/100;
+  const logi=dl+nb*(1-bf)/bf;
+  const nalog=PAIDTAX?np*CK*nal:Math.max(0,np*(1-pct/100)-acq-logi)*nal;      // налог: с поступления (КГ) или с цены продажи (база «paid», К4), как в build_ozon_rnp; реклама его не уменьшает — там она вычитается после налога
+  const pre=np*(1-pct/100)-acq-logi-nalog-u.seb-(u.other||0), ad=np*d/100, mu=Math.round(pre-ad);
+  // цена в ноль, налог с поступления: np(1−комиссия)(1−налог) − (экв+логи)(1−налог) − себес − np×ДРР = 0 → np = [себес + (экв+логи)(1−налог)] ÷ [(1−комиссия)(1−налог) − ДРР]
+  // налог с оплаты покупателя («paid», CK = доля цены, которую платит покупатель): np(1−комиссия) − np×CK×налог − экв − логи − себес − np×ДРР = 0
+  //   → np = [себес + экв + логи] ÷ [(1−комиссия) − CK×налог − ДРР]
+  const den=PAIDTAX?(1-pct/100)-CK*nal-d/100:(1-pct/100)*(1-nal)-d/100, num=(PAIDTAX?u.seb+acq+logi:u.seb+(acq+logi)*(1-nal))+(u.other||0);
+  return{np:Math.round(np),mu,mp:np>0?Math.round(mu/np*1000)/10:0,retCost:Math.round(logi),ad:Math.round(ad),
+   beD:np>0?Math.max(0,Math.round(pre/np*1000)/10):0,
+   beP:(u.seb>0&&den>0)?Math.round(num/den):null};};
+ const cur0=calc(0,BR0,drr0), drrMax=Math.max(30,Math.ceil(Math.max(drr0*2,cur0.beD+5)/5)*5);   // шкала ДРР всегда заходит за ноль маржи
+ host.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:9px"><span style="font-size:12px;color:#8a94b0;min-width:54px">Цена</span><input id="wS" type="range" min="-30" max="30" step="1" value="0" style="flex:1;min-width:160px;accent-color:#6366f1"><span id="wP" style="font-weight:800;font-size:15px;min-width:50px;text-align:center">0%</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:9px"><span style="font-size:12px;color:#8a94b0;min-width:54px">Выкуп</span><input id="wB" type="range" min="10" max="100" step="1" value="${BR0}" style="flex:1;min-width:160px;accent-color:#34d399"><span id="wBV" style="font-weight:800;font-size:15px;min-width:50px;text-align:center">${BR0}%</span></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:13px"><span data-tip="ДРР от выручки выкупов: сколько рекламы ложится на каждый проданный рубль. Тот же ДРР, что в таблице и на главной." style="font-size:12px;color:#8a94b0;min-width:54px;cursor:help">ДРР <span style="opacity:.6;font-size:10px">ⓘ</span></span><input id="wD" type="range" min="0" max="${drrMax}" step="0.1" value="${drr0}" style="flex:1;min-width:160px;accent-color:#fbbf24"><span id="wDV" style="font-weight:800;font-size:15px;min-width:50px;text-align:center">${drr0}%</span></div>
+<div id="wOut" style="display:flex;gap:18px 28px;flex-wrap:wrap"></div><div id="wTip" class="cap" style="margin-top:11px"></div>`;
+ const wS=$('wS'),wP=$('wP'),wB=$('wB'),wBV=$('wBV'),wD=$('wD'),wDV=$('wDV'),out=$('wOut'),tipEl=$('wTip');
+ const stat=(k,v,d,cst)=>`<div><div style="color:#8a94b0;font-size:11px">${k}</div><div style="font-weight:700;font-size:17px;${cst||''}">${v}</div><div style="font-size:11px;color:#8a94b0">${d||'&nbsp;'}</div></div>`;
+ const sg=v=>(v>=0?'+':'')+rub(v);
+ const go=()=>{const p=+wS.value,b=+wB.value,dr=Math.round(+wD.value*10)/10,cc=calc(p,b,dr),moved=p||b!==BR0||dr!==drr0,d=cc.mu-cur0.mu,dp=Math.round((cc.mp-cur0.mp)*10)/10,da=cc.ad-cur0.ad,mc=cc.mu<0?'color:#fb7185':'color:#34d399';
+  wP.textContent=(p>0?'+':'')+p+'%';wBV.textContent=b+'%';wDV.textContent=dr+'%';
+  out.innerHTML=stat('Цена',rub(cc.np)+' ₽','было '+rub(u.price))+stat('Логистика/выкуп',rub(cc.retCost)+' ₽','доставка + возвраты невыкупов')
+   +stat('Реклама/ед',rub(cc.ad)+' ₽',da?sg(da)+' ₽':'было '+rub(cur0.ad)+' ₽',da<0?'color:#34d399':'')
+   +stat('Маржа/ед',rub(cc.mu)+' ₽',moved?sg(d)+' ₽':'',mc)+stat('Маржа %',cc.mp+'%',moved?(dp>=0?'+':'')+dp+' пп':'',mc);
+  tipEl.innerHTML=(cc.beP?`маржа в ноль при цене ~<b style="color:#fbbf24">${rub(cc.beP)} ₽</b> (${cc.beP>=u.price?'+':''}${Math.round((cc.beP/u.price-1)*100)}% к текущей)`:`при ДРР ${dr}% реклама съедает всё поступление — маржа в минусе при любой цене`)
+   +` · на этой цене маржа уходит в ноль при ДРР ~<b style="color:#fbbf24">${cc.beD}%</b>`;};
+ wS.oninput=go;wB.oninput=go;wD.oninput=go;go();
+}
+// ── по размерам (размер = SKU склейки) ──
+function sizes(c){
+ const card=$('szCard'),tbl=$('tSizes');
+ let items=null;
+ // артикул: только размеры ЭТОГО цвета (model_label), не вся склейка — Ozon-склейка несёт все цвета
+ if(MODE==='article'&&c.sku)items=D.sku.filter(x=>(x.model_label||x.offer)===(c.sku.model_label||c.sku.offer));
+ else if(MODE==='sklejka')items=c.items;
+ if(!items||items.length<2){card.style.display='none';return;}
+ card.style.display='';
+ // размеры по возрастанию, как на ВБ (27.09.2026: SKU приходили вразнобой — 50, 56, 52, 48): внутри склейки сначала цвет (модель),
+ // потом число в начале размера («48-50», «48 (M)»), буквенные XS…5XL, прочее по алфавиту
+ const _SZL={XS:0,S:1,M:2,L:3,XL:4,XXL:5,'2XL':5,'3XL':6,'4XL':7,'5XL':8};
+ const _szk=z=>{const t=String(z||''),m=t.match(/^\s*(\d+(?:[.,]\d+)?)/);if(m)return [0,parseFloat(m[1].replace(',','.'))];const u=t.toUpperCase().trim();return [1,u in _SZL?_SZL[u]:50];};
+ items=items.slice().sort((a,b)=>{const ma=String(a.model_label||a.offer),mb=String(b.model_label||b.offer);if(ma!==mb)return ma.localeCompare(mb);
+  const A=_szk(a.size),B=_szk(b.size);return A[0]-B[0]||A[1]-B[1]||String(a.size||'').localeCompare(String(b.size||''));});
+ // 26.09.2026: «Выкупы» тут были когортой «доехало из заказов периода» (у свежих дней всегда ноль) —
+ // теперь прогноз и факт по дате выкупа, как в таблице выше, плюс % выкупа и дни до нуля размера:
+ // решение «какой размер довезти» принимается ровно здесь
+ const N=days().length, T={o:0,vp:0,vf:0,c:0,r:0,fbo:0,rsv:0};
+ // 🎯 % выкупа размера в скобках (27.09.2026, как на ВБ): свой факт SKU — выкупы из дозревших заказов (старше лага доставки) ÷ эти заказы.
+ //    Цвет — против артикула в целом по тем же заказам (±5 п.п.), бледный — меньше 15 заказов, меньше 5 — не показываем
+ const BO=items.reduce((p,x)=>p+((x.unit||{}).br_o||0),0), BV=items.reduce((p,x)=>p+((x.unit||{}).br_v||0),0), brAll=BO>=5?Math.round(BV/BO*100):null, LAG=D.br_lag||12;
+ const brz=x=>{const u=x.unit||{},n=u.br_o||0;if(n<5)return '';const r=Math.round((u.br_v||0)/n*100),cl=brAll==null?'#8a94b0':r>=brAll+5?'#34d399':r<=brAll-5?'#fb7185':'#8a94b0';
+  return ` <span style="color:${cl};font-weight:600;font-size:12px${n<15?';opacity:.55':''}" title="выкуп размера: ${u.br_v||0} из ${n} закрытых заказов старше ${LAG} дн${brAll!=null?' · артикул в целом '+brAll+'%':''}${n<15?' · мало данных':''}">(${r}%)</span>`;};
+ const rows=items.map(x=>{const g2=x.grid, o=sum(slice(g2.orders)), vp=sum(slice(g2.vykp)), vf=sum(slice(g2.vykf)),
+   cn=sum(slice(g2.cancel)), rr=sum(slice(g2.rub)), dz=(vp>0&&x.fbo>0)?Math.round(x.fbo/(vp/N)):(x.fbo>0?null:0);
+  T.o+=o;T.vp+=vp;T.vf+=vf;T.c+=cn;T.r+=rr;T.fbo+=x.fbo||0;T.rsv+=x.rsv||0;
+  const dzs=dz==null?'—':`<b style="color:${dz<14?'#fb7185':dz<32?'#fbbf24':'#34d399'}">${dz}</b>`;
+  return `<tr class="prow" onclick="goSku('${x.offer.replace(/'/g,"\\'")}')"><td class="lbl" style="color:var(--ink)">${x.size||'—'}${brz(x)}</td><td class="lbl">${x.offer}</td><td>${x.dims?lf(litr(x.dims)):'—'}</td><td style="white-space:nowrap">${x.dims?cm3(x.dims):'—'}</td><td>${fmt(o)}</td><td>${dfmt(vp,1)}</td><td>${fmt(vf)}</td><td>${fmt(cn)}</td><td>${fmt(rr)}</td><td>${fmt(x.fbo)}</td><td>${fmt(x.rsv)}</td><td>${dzs}</td></tr>`;}).join('');
+ const tdz=(T.vp>0&&T.fbo>0)?Math.round(T.fbo/(T.vp/N)):'—';
+ tbl.innerHTML=`<tr><th class="lbl" title="в скобках — % выкупа размера: (выкупы − вернули после выкупа) ÷ закрытые заказы (выкуплен + отменён) старше ${LAG} дн. Зелёный — выкупают лучше артикула в целом, красный — хуже, бледный — мало данных">Размер <span style="font-weight:400;color:#8a94b0">(выкуп${brAll!=null?', в среднем '+brAll+'%':''})</span></th><th class="lbl">Артикул</th><th>Литры</th><th title="длина × ширина × высота упаковки из карточки Ozon">Габариты, см</th><th>Заказы</th><th>Прогноз выкупов</th><th>Выкупы факт</th><th>Отмены</th><th>Заказы ₽</th><th>Остаток FBO</th><th>Резерв</th><th>Дней до нуля</th></tr>${rows}`
+  +`<tr style="border-top:2px solid var(--line)"><td class="lbl" style="color:var(--ink)"><b>Итого</b></td><td></td><td></td><td></td><td><b>${fmt(T.o)}</b></td><td><b>${dfmt(T.vp,1)}</b></td><td><b>${fmt(T.vf)}</b></td><td><b>${fmt(T.c)}</b></td><td><b>${fmt(T.r)}</b></td><td><b>${fmt(T.fbo)}</b></td><td><b>${fmt(T.rsv)}</b></td><td><b>${tdz}</b></td></tr>`;
+}
+// ── партии себестоимости (стор общий с ловцом слотов, API /api/ozon3/supplies) ──
+let SUP={};
+const _sTok=()=>{try{return localStorage.getItem('ozon_slots_token')||'';}catch(e){return '';}};
+const _sTokFetch=()=>fetch('/api/ozon3/token').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.token)try{localStorage.setItem('ozon_slots_token',j.token);}catch(e){}}).catch(()=>{});
+// кабинет без ловца (OZON_NO_HUNTER): API партий нет — не ходим вовсе (было 404/403 на каждой загрузке);
+// себес там приходит с ВБ каждую ночь, блок «Поставки» скрыт
+// 05.10.2026: у всех кабинетов себес приходит с ВБ (D.seb_wb) — партии по размерам здесь больше не вводятся
+const SEBWB=!!(D.no_hunter||D.seb_wb);
+if(!SEBWB){
+ if(!_sTok())_sTokFetch();
+ fetch('/api/ozon3/supplies').then(r=>r.ok?r.json():{}).then(j=>{SUP=j||{};render();}).catch(()=>{});
+}
+function supAvg(off){
+ const rows=SUP[off]||[];let q=0,c=0;
+ rows.forEach(r=>{const rq=+r.qty||0,rc=+r.cost||0;if(rq>0&&rc>0){q+=rq;c+=rq*rc;}});
+ return q>0?{avg:Math.round(c/q),qty:q,n:rows.length}:null;
+}
+async function supPost(body){
+ const msg=$('supMsg');msg.textContent='сохраняю…';
+ try{
+  const r=await fetch('/api/ozon3/supplies',{method:'POST',headers:{'Content-Type':'application/json','X-Token':_sTok()},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){msg.textContent=j.error||('ошибка '+r.status);if(r.status===403){_sTokFetch();msg.textContent='нет доступа на запись — обнови страницу';}return;}
+  SUP=j.supplies||SUP;msg.textContent='готово, себес пересчитается ночью';render();
+ }catch(e){msg.textContent='сеть недоступна';}
+}
+(()=>{const e=document.getElementById('supFx');
+ // ⚠️ именно «умножить»: 1 сом = 0.9687 ₽. «Подели на курс» читалось как ÷0.9687 — это ровно
+ // обратное действие, и себес уехал бы вверх на два курса.
+ if(D.fx&&D.fx.fixed_rub){const w=document.getElementById('supFxW');if(w)w.style.display='none';}   // рублёвый кабинет (К4): про сомы молчим
+ else if(e)e.textContent='×'+FX.toFixed(4)+' (1 сом = '+FX.toFixed(4)+' ₽)';})();
+function supRender(off){
+ const rows=(SUP[off]||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ $('supList').innerHTML=rows.length?rows.map(r=>`<div style="display:flex;gap:9px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)">
+   <span class="mut" style="min-width:78px">${String(r.date).split('-').reverse().join('.')}</span>
+   <span>${rub(r.qty)} шт</span><span class="mut">×</span><span>${rub(r.cost)} ₽/ед</span>
+   <button onclick="supPost({offer:${JSON.stringify(off)},del:'${r.id}'})" title="удалить" style="margin-left:auto;background:none;border:none;color:#8a94b0;cursor:pointer;font-size:14px">✕</button></div>`).join('')
+  :'<span class="mut">партий нет — добавь ниже, и себес встанет сам</span>';
+ const a=supAvg(off);
+ if(a)$('supList').innerHTML+=`<div style="margin-top:6px"><b>средневзвешенный ${rub(a.avg)} ₽/ед</b> <span class="mut">по ${rub(a.qty)} шт в ${a.n} партии(ях)</span></div>`;
+ const btn=$('supAdd');
+ btn.onclick=()=>{
+  const d=$('supDate').value,q=+$('supQty').value,c=+$('supCost').value;
+  if(!(q>0)||!(c>0)){$('supMsg').textContent='нужны количество и себес';return;}
+  supPost({offer:off,date:d||new Date().toISOString().slice(0,10),qty:q,cost:c});
+  $('supQty').value='';$('supCost').value='';
+ };
+}
+// ── себес ──
+function seb(c){
+ const card=$('sebCard'),body=$('sebBody'),s=c.sku;
+ if(!s){
+  // В виде «Артикул» партии и «что-если» не показываем: партия заводится на КОНКРЕТНЫЙ размер
+  // (это отдельный SKU в сторе), а цена у размеров бывает разная. Говорим, куда идти.
+  if(MODE==='sklejka'&&c.gsku){card.style.display='';
+   body.innerHTML=`Себестоимость по артикулу: <b>${c.gsku.unit&&c.gsku.unit.seb?rub(c.gsku.unit.seb)+' ₽/ед':'не задана'}</b>`
+    +`${c.gsku.unit&&c.gsku.unit.seb_src?` <span class="mut">(${c.gsku.unit.seb_src})</span>`:''}`
+    +` — средневзвешенная по размерам.`
+    +(SEBWB?` Себес задаётся в таблице себестоимости (rnp-site\seb.csv) на модель или на размер и встаёт при следующем обновлении. «Что-если» — на конкретном размере в таблице «По размерам» ниже.`
+           :` Партии и «что-если» заводятся на конкретный размер: открой его в таблице «По размерам» ниже.`);
+   const w=$('supWrap'); if(w)w.style.display='none';
+   return;}
+  card.style.display='none';return;}
+ {const w=$('supWrap'); if(w)w.style.display=SEBWB?'none':'';}   // себес с ВБ (05.10 — все кабинеты): партий по размерам нет
+ card.style.display='';
+ const u=s.unit||{};
+ body.innerHTML=u.seb?`${u.discounted?`<div style="margin-bottom:7px;padding:6px 9px;background:rgba(251,191,36,.12);border-left:2px solid #fbbf24;border-radius:3px">⚠️ Продаётся по <b>${rub(u.price)}</b> ₽ при прайсе ${rub(u.price_list)} — акция Ozon снизила цену на ${Math.round((1-u.price/u.price_list)*100)}%. Расчёт ниже — от фактической цены.</div>`:''}Себестоимость: <b style="color:var(--ink)">${rub(u.seb)} ₽/ед</b> · к выплате ${rub(u.payout)} ₽ · маржа <b style="color:${u.margin>=0?'var(--pos)':'var(--neg)'}">${rub(u.margin)} ₽ (${u.margin_pct}%)</b>. Источник: <b>${u.seb_src||'вручную'}</b>. ${SEBWB?'Себес — из таблицы себестоимости (rnp-site\\seb.csv), обновляется при каждой сборке.':'Партии ниже перебивают ручное значение, пересчёт ночью.'}
+${(s.finFact&&s.finFact.qty)?`<div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)">
+<b style="color:var(--ink)">Факт Ozon по ${s.finFact.qty} ед.</b> — комиссия <b>${s.finFact.commPct}%</b> (${rub(s.finFact.comm)} ₽/ед), выплата <b>${rub(s.finFact.payout)}</b> ₽/ед${s.finFact.soinvest?`, соинвест ${s.finFact.soinvest}% за счёт Ozon`:''}
+<div class="mut" style="margin-top:3px">модель по тарифу карточки: комиссия ${u.comm_pct}% (${rub(u.comm)} ₽), к выплате ${rub(u.payout)} ₽ · расхождение <b style="color:${Math.abs((s.finFact.payout||0)-(u.payout||0))>u.payout*0.05?'#fb7185':'#34d399'}">${rub(Math.round((s.finFact.payout||0)-(u.payout||0)))} ₽/ед</b></div></div>`:''}
+<div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)">Логистика на выкуп: <b style="color:var(--ink)">${rub(u.logi_eff)} ₽</b> <span class="mut">= ${rub(u.dl_eff)} доставка проданной + ${rub(u.nb_eff)} невыкуп × ${(100/u.buyrate-1).toFixed(1)}</span><br><span class="mut">при выкупе ${u.buyrate}% на один проданный приходится ${(100/u.buyrate-1).toFixed(1)} невыкупа (туда, обратно и обработка; отмена до отгрузки стоит 0) · источник: ${u.logi_src||'карточка'} · тариф карточки: ${rub(u.delivery)} туда, ${rub(u.return_amt)} обратно</span></div>`
+  :(SEBWB?`Себес не задан → маржа не считается. Впиши себестоимость этого артикула в таблицу rnp-site\seb.csv — при следующем обновлении встанут маржа, «что-если» и вердикт.`
+   :`Себес не задан → маржа не считается. Заведи партию ниже: количество и цену за единицу в рублях — маржа, «что-если» и вердикт посчитаются сами.`);
+ supRender(s.offer);
+}
+// ── рендер ──
+function render(){
+ document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));
+ document.querySelectorAll('#vperiod button').forEach(b=>b.classList.toggle('on',b.dataset.p===String(PER)));
+ const c=cur(); const s=c.sku;
+ if(MODE==='select'&&!SEL.length){
+  $('verdict').innerHTML='<div class="card" style="padding:15px 18px;margin-bottom:14px;color:#8a94b0">Отметь артикулы выше — покажу их сводную таблицу и графики <b style="color:#e8ecf6">вместе</b>.</div>';
+  $('kpi').innerHTML='';$('tbl').innerHTML='';$('fc').innerHTML='';$('dozak').style.display='none';
+  ['wifCard','szCard','sebCard'].forEach(id=>$(id).style.display='none');
+  $('thumb').style.display='none';const _a=$('anchTh');if(_a)_a.style.display='none';
+  if(HASE)[cOrd,cMarg,cAd].forEach(ch=>{try{ch.clear();}catch(e){}});
+  return;}
+ const g=agg(c.items), ad=adLayer(), av=adView(g,ad);
+ // фото — и у размера, и у артикула целиком (до 26.09 в дефолтном виде «Артикул» фото не было вовсе: брали только c.sku)
+ const ps=s||c.gsku;
+ const th=$('thumb'),lk=$('thumbLink');
+ if(ps&&ps.img){th.src=ps.img;th.style.display='block';lk.href=ps.sku?('https://www.ozon.ru/product/'+ps.sku+'/'):ps.img;lk.title=ps.sku?'открыть карточку на Ozon ↗':'';}
+ else{th.style.display='none';lk.removeAttribute('href');}
+ const ath=$('anchTh');   // мини-фото в липких якорях: видно ЧТО открыто при скролле; клик — карточка Ozon
+ if(ath){if(ps&&ps.img){ath.src=ps.img;ath.dataset.sku=ps.sku||'';ath.title=ps.offer+(ps.sku?' — открыть карточку на Ozon ↗':'');ath.style.display='block';}else ath.style.display='none';}
+ // Подпись рядом с селектором. В виде «Артикул» его члены — РАЗМЕРЫ (раньше писали «артикулов»,
+ // что после смены группировки стало неправдой), в «Категории» — артикулы, в кабинете — все SKU.
+ const _nm=n=>n+' '+(MODE==='sklejka'?(n%10===1&&n%100!==11?'размер':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'размера':'размеров')):'арт.');
+ if(MODE==='sklejka'&&c.gsku){
+  const _g=c.gsku;
+  $('entsub').innerHTML=`· ${_g.name||''} · ${_nm(c.items.length)}`
+   +(_g.sku?` · <a href="https://www.ozon.ru/product/${_g.sku}/" target="_blank" rel="noopener" style="color:#a5b4fc;text-decoration:none;border-bottom:1px dotted #5b6480" title="открыть карточку на маркетплейсе">Ozon ↗</a>`:'')
+   +(_g.mixedPrice?' · <span style="color:var(--warn)">цены размеров разные — юнитка средневзвешенная по заказам</span>':'');
+ }else $('entsub').innerHTML=s
+  ?`· ${s.name||''}${s.sku?` · SKU ${s.sku} · <a href="https://www.ozon.ru/product/${s.sku}/" target="_blank" rel="noopener" style="color:#a5b4fc;text-decoration:none;border-bottom:1px dotted #5b6480" title="открыть карточку на маркетплейсе">Ozon ↗</a>`:''}`
+  :(MODE==='cabinet'?`· весь кабинет · ${D.sku.length} SKU`:`· ${_nm(c.items.length)}`);
+ verdict(c,g,av);kpi(c,g,av);fcRender(c,g);charts(g,av);table(c,g,ad);wif(c);sizes(c);seb(c);
+}
+window.goSku=offer=>{MODE='article';ENT=offer;try{localStorage.setItem('oz_rnp_last',offer);history.replaceState(null,'','#art='+encodeURIComponent(offer));}catch(e){}fillSel();mBtns();render();scrollTo({top:0,behavior:'smooth'});};
+function mBtns(){$('vmode').innerHTML=MODES.map(([k,t])=>`<button data-m="${k}" class="${k===MODE?'on':''}" onclick="setMode('${k}')">${t}</button>`).join('');
+ $('vperiod').innerHTML=PERS.map(([k,t])=>`<button data-p="${k}" class="${(RA===null&&String(k)===String(PER))?'on':''}" onclick="setPer('${k}')">${t}</button>`).join('');
+ buildRange();}
+function buildRange(){
+ const fs=$('perFrom'), ts=$('perTo'); if(!fs||!ts)return;
+ const [a,b]=rangeIdx();
+ const opts=ALLD.map((d,i)=>`<option value="${i}">${dayLab(d)}</option>`).join('');
+ fs.innerHTML=opts; ts.innerHTML=opts; fs.value=String(a); ts.value=String(b);
+ fs.onchange=()=>{RA=+fs.value; RB=Math.max(+fs.value,+ts.value); render();};
+ ts.onchange=()=>{RB=+ts.value; RA=Math.min(+fs.value,+ts.value); render();};
+ const all=$('perAll'); if(all)all.onclick=()=>{RA=0; RB=ALLD.length-1; render();};}
+// размер ↔ артикул: при смене вида остаёмся на ТОМ ЖЕ товаре (26.09.2026). Раньше «Размер» открывал
+// последний/самый заказываемый размер кабинета, а «Артикул» после размера — первую модель списка
+const modelOf=off=>{const x=D.sku.find(s=>s.offer===off);return x?(x.model_label||x.offer):null;};
+const topSize=mk=>{const m=MODELS[mk];if(!m)return null;let b=null,bv=-1;m.items.forEach(x=>{const v=sum(x.grid.orders);if(v>bv){bv=v;b=x.offer;}});return b;};
+const saveModel=mk=>{try{localStorage.setItem('oz_rnp_model',mk);history.replaceState(null,'','#model='+encodeURIComponent(mk));}catch(e){}};
+window.setMode=m=>{const prev=MODE;MODE=m;
+ if(m==='select'&&!SEL.length){if(prev==='sklejka'&&MODELS[ENT])SEL=MODELS[ENT].items.map(x=>x.offer);
+  else if(prev==='category'&&CATS[ENT])SEL=CATS[ENT].items.map(x=>x.offer);
+  else if(prev==='article'&&ENT)SEL=[ENT];}
+ if(m==='sklejka'&&prev==='article'&&modelOf(ENT))ENT=modelOf(ENT);
+ if(m==='article'&&prev==='sklejka'&&MODELS[ENT])ENT=topSize(ENT)||ENT;
+ fillSel();
+ if(m==='article'&&!D.sku.some(s=>s.offer===ENT)){const d=defArt();const selEl=$('ent');if([...selEl.options].some(o=>o.value===d)){selEl.value=d;ENT=d;}}
+ mBtns();render();};
+window.setPer=p=>{PER=(p==='all')?'all':+p;RA=RB=null;mBtns();render();};
+$('ent').onchange=e=>{ENT=e.target.value;
+ if(MODE==='article'){try{localStorage.setItem('oz_rnp_last',ENT);history.replaceState(null,'','#art='+encodeURIComponent(ENT));}catch(e2){}}
+ if(MODE==='sklejka')saveModel(ENT);
+ render();};
+// старт. Диплинки: #sku=<product_id> — строка Остатков/Юнитки/Главной (открывает размер), #art=<offer> — размер,
+// #model=<артикул без размера> — артикул целиком, #sel= — выбор. ⚠️ До 26.09.2026 #sku= не читался вовсе, а #art=
+// ставил размер, оставаясь в виде «Артикул», — клик по строке Остатков открывал первую модель списка, а не свою.
+// Без ссылки — последний открытый артикул, иначе самый заказываемый.
+try{const H=location.hash||'',q=k=>decodeURIComponent((H.match(new RegExp('[#&]'+k+'=([^&]+)'))||[])[1]||'');
+ const hp=q('sku'),ha=q('art'),hm=q('model'),hs=q('sel');
+ const bp=hp?D.sku.find(s=>String(s.pid)===hp):null;
+ if(bp){MODE='article';ENT=bp.offer;}
+ else if(ha&&D.sku.some(s=>s.offer===ha)){MODE='article';ENT=ha;}
+ else if(hm&&MODELS[hm]){ENT=hm;}
+ if(hs){SEL=hs.split(',').filter(a=>D.sku.some(s=>s.offer===a));if(SEL.length)MODE='select';}
+ else{const ls=localStorage.getItem('oz_rnp_sel');if(ls)SEL=JSON.parse(ls).filter(a=>D.sku.some(s=>s.offer===a));}
+ if(!ENT&&MODE==='sklejka'){const lm=localStorage.getItem('oz_rnp_model');if(lm&&MODELS[lm])ENT=lm;}}catch(e){}
+if(!ENT)ENT=defArt();
+if(MODE==='sklejka'&&!MODELS[ENT]&&modelOf(ENT))ENT=modelOf(ENT);
+fillSel();mBtns();render();
+</script><script>document.querySelectorAll('a.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script><script>/* 26.11.2026: «Главная» открывает общие цифры кабинета (вид «Весь кабинет»), а не пустую ссылку */
+(()=>{const a=[...document.querySelectorAll('.nav a')].find(x=>x.textContent.trim()==='Главная');if(!a)return;
+ a.addEventListener('click',e=>{e.preventDefault();const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Весь кабинет');if(b){b.click();scrollTo({top:0,behavior:'smooth'});}});})();
+</script><style>
+.phed{margin:0 0 12px}
+.phed>button,.phbar button,.phkeys button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink,#e8ecf6);background:#161c37;border:1px solid #2a3450;border-radius:10px;padding:7px 12px;cursor:pointer}
+.phbar button.go{background:linear-gradient(180deg,#818cf8,#4f46e5);border-color:#6366f1;color:#fff}
+.phed button:disabled{opacity:.45;cursor:default}
+.phbox{margin-top:8px;background:#121933;border:1px solid #2a3450;border-radius:14px;padding:12px}
+.phgrp{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #2a3450}
+.phhead{font-size:13px;font-weight:700;margin-bottom:8px}
+.phbox{user-select:none;-webkit-user-select:none}.phbox textarea,.phbox input{user-select:text;-webkit-user-select:text}
+.phrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+.phfig{flex:none;width:108px;margin:0;cursor:grab}
+.phfig .im{position:relative}
+.phfig img{width:108px;height:144px;object-fit:cover;border-radius:10px;border:1px solid #2a3450;display:block;background:#161c37}
+.phfig.new img{border:2px dashed #34d399}
+.phfig.over img{border:2px solid #818cf8}
+.phfig .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(5,8,20,.8);color:#fff;font-size:15px;line-height:22px;cursor:pointer;padding:0}
+.phfig .n{position:absolute;left:4px;bottom:4px;background:rgba(5,8,20,.8);border-radius:7px;font-size:11px;padding:1px 7px}
+.phfig .mv{display:flex;gap:4px;margin-top:4px}
+.phfig .mv button{flex:1;background:#161c37;border:1px solid #2a3450;border-radius:7px;color:#e8ecf6;cursor:pointer;padding:3px 0}
+.phbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.phmsg{font-size:12.5px;color:#8a94b0;margin-top:8px;line-height:1.5;white-space:pre-line}
+.phmsg.bad{color:#fb7185}.phmsg.ok{color:#34d399}
+.phkeys{margin-top:10px;border-top:1px solid #2a3450;padding-top:10px;font-size:12.5px;color:#8a94b0;line-height:1.5}
+.phkeys textarea,.phkeys input{display:block;width:100%;max-width:520px;margin:6px 0 8px;background:#161c37;border:1px solid #2a3450;border-radius:9px;color:#e8ecf6;font:inherit;padding:8px 10px;-webkit-text-security:disc}
+</style>
+<script>
+/* Фото карточки: порядок, удаление, добавление прямо из РНП. Ключи вставляет пользователь, они лежат только в его браузере
+   (localStorage) и в страницу не зашиваются. Запись: /v2/product/pictures/import (всегда все фото карточки сразу). */
+(()=>{
+const OZ='https://api-seller.ozon.ru', GHAPI='https://api.github.com', GHREPO='olankaivanova1-sketch/ozon-photos';
+const K_OZ='allamoda_oz_photo_key', K_GH='allamoda_gh_photo_key', K_OPEN='allamoda_photo_open', K_UNDO='allamoda_photo_undo';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},
+ set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+const btn=(txt,fn,cls)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b;};
+const anchor=document.getElementById('selPanel');if(!anchor)return;
+const root=el('div','phed');anchor.parentNode.insertBefore(root,anchor);
+const IMG=new Map();   // картинки переиспользуем, чтобы ряд не мигал при перестановке
+let open=ls.get(K_OPEN)!==false, S=null, seq=0, showKeys=false;
+
+function target(){   // и в виде «Артикул», и в виде «Размер» берём все размеры артикула: общая воронка меняется сразу везде
+ if(MODE!=='article'&&MODE!=='sklejka')return null;
+ const c=cur(), lead=c.sku||c.gsku;if(!lead)return null;
+ const mdl=lead.model_label||lead.offer;
+ const items=D.sku.filter(x=>x.offer&&(x.model_label||x.offer)===mdl);
+ if(!items.length)return null;
+ return {id:'m:'+mdl, model:items[0].model_label||'', offers:items.map(x=>x.offer)};
+}
+const pkey=u=>{const s=String(u),m=s.match(/\/(\d+)\.(?:jpe?g|png|webp)/i);return m?m[1]:s;};
+const one=v=>Array.isArray(v)?(v[0]||''):(v||'');
+
+async function oz(path,body){
+ const k=ls.get(K_OZ);if(!k)throw new Error('нет ключа Ozon');
+ const r=await fetch(OZ+path,{method:'POST',headers:{'Client-Id':k.cid,'Api-Key':k.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401||r.status===403)throw new Error('Ozon не принял ключ. Нужен ключ с ролью «Товары» ('+(j.message||r.status)+')');
+ if(r.status===429)throw new Error('Ozon просит подождать минуту и повторить');
+ if(!r.ok)throw new Error('Ozon: '+(j.message||r.status));
+ return j;
+}
+async function cards(offers){
+ const j=await oz('/v3/product/info/list',{offer_id:offers}), out={};
+ (j.items||[]).forEach(x=>{
+  const prim=[].concat(x.primary_image||[]).filter(Boolean).slice(0,1);
+  const urls=prim.concat((x.images||[]).filter(u=>!prim.length||pkey(u)!==pkey(prim[0])));
+  out[x.offer_id]={urls,color:one(x.color_image),i360:x.images360||[]};});
+ return out;
+}
+async function send(plan){   // plan: [{offer,card,urls}]
+ const j=await oz('/v2/product/pictures/import',{items:plan.map(p=>{const it={offer_id:p.offer,primary_image:p.urls[0],images:p.urls.slice(1),color_image:p.card.color};
+  if(p.card.i360.length)it.images360=p.card.i360;return it;})});
+ return j.task_id||(j.result&&j.result.task_id)||null;
+}
+async function taskErrors(task){
+ if(!task)return [];
+ await new Promise(r=>setTimeout(r,4000));
+ try{const j=await oz('/v1/product/import/info',{task_id:task});
+  return (((j.result||{}).items)||[]).flatMap(x=>(x.errors||[]).map(e=>x.offer_id+': '+(e.description||e.message||e.code)));}
+ catch(e){return [];}
+}
+
+const szName=(t,o)=>{const m=t.model&&o.startsWith(t.model)?o.slice(t.model.length).replace(/^[-_ ]+/,''):'';return m||o;};
+const mk=urls=>urls.map(u=>({k:pkey(u),url:u}));
+// порядок размеров от меньшего к большему: числа, потом XS…5XL (артикулы пишутся по-разному, по строке сортировать нельзя)
+const SZL={XS:0,S:1,M:2,L:3,XL:4,XXL:5,'2XL':5,'3XL':6,'4XL':7,'5XL':8};
+const szKey=o=>{const x=D.sku.find(s=>s.offer===o)||{}, z=String(x.size||(o.match(/[-_ ]\s*([^-_ ]+)\s*$/)||[])[1]||'').trim(), n=z.match(/^\d+(?:[.,]\d+)?/);
+  return n?parseFloat(n[0].replace(',','.')):1000+(z.toUpperCase() in SZL?SZL[z.toUpperCase()]:50);};
+const bySize=(a,b)=>szKey(a)-szKey(b)||abc(a,b);
+async function load(){
+ const my=++seq, V=S;if(!V)return;
+ if(!ls.get(K_OZ)){V.groups=null;draw();return;}
+ V.loading=true;V.msg='Загружаю фото из Ozon…';V.kind='';draw();
+ try{
+  const cs=await cards(V.t.offers);if(my!==seq)return;
+  const by=new Map(), lost=[];
+  V.t.offers.forEach(o=>{const c=cs[o];if(!c){lost.push(o);return;}
+   const sig=c.urls.map(pkey).join();if(!by.has(sig))by.set(sig,{offers:[],urls:c.urls});by.get(sig).offers.push(o);});
+  if(!by.size)throw new Error('товар не найден в Ozon: '+V.t.offers.join(', '));
+  V.groups=[...by.values()].map(g=>({offers:g.offers.slice().sort(bySize),ref:g.urls.map(pkey),items:mk(g.urls),msg:'',kind:'',busy:false}))
+   .sort((a,b)=>bySize(a.offers[0],b.offers[0]));
+  V.msg=lost.length?'Не нашёл в Ozon: '+lost.join(', '):'';V.kind=lost.length?'bad':'';
+ }catch(e){if(my!==seq)return;V.groups=null;V.msg=e.message;V.kind='bad';showKeys=true;}
+ V.loading=false;draw();
+}
+const dirty=g=>g.items.length!==g.ref.length||g.items.some((x,i)=>x.k!==g.ref[i]);
+const say=(g,msg,kind)=>{g.msg=msg;g.kind=kind||'';draw();};
+function move(g,i,j){if(j<0||j>=g.items.length||i===j)return;const [x]=g.items.splice(i,1);g.items.splice(j,0,x);draw();}
+const undoId=g=>g.offers.join('|');
+
+async function save(g){
+ const t=S.t, items=g.items.slice(), ref=g.ref.slice();
+ const removed=ref.filter(k=>!items.some(x=>x.k===k)).length, added=items.filter(x=>x.isNew).length;
+ if(!confirm('Сохранить в Ozon?\nРазмеры: '+g.offers.map(o=>szName(t,o)).join(', ')+'\nФото станет: '+items.length+(removed?', удаляю: '+removed:'')+(added?', добавляю: '+added:'')))return;
+ g.busy=true;say(g,'Отправляю в Ozon…');
+ try{
+  const cs=await cards(g.offers);
+  if(g.offers.some(o=>cs[o]&&cs[o].urls.map(pkey).join()!==ref.join())){g.busy=false;return say(g,'Фото в карточке успели измениться. Нажмите «Отменить правки», потом «Обновить» и повторите.','bad');}
+  if(added){
+   for(let i=0,n=0;i<items.length;i++)if(items[i].isNew){say(g,'Загружаю новое фото '+(++n)+' из '+added+'…');items[i].url=await upload(items[i].file,n);}
+  }
+  const plan=[], skipped=[];
+  for(const o of g.offers){
+   const c=cs[o];if(!c){skipped.push(o+': не найден');continue;}
+   const by={};c.urls.forEach(u=>by[pkey(u)]=u);
+   const urls=items.map(x=>x.isNew?x.url:by[x.k]).filter(Boolean);
+   if(!urls.length){skipped.push(o+': нельзя удалить все фото');continue;}
+   if(urls.length>30){skipped.push(o+': больше 30 фото');continue;}
+   if(urls.join()!==c.urls.join())plan.push({offer:o,card:c,urls});
+  }
+  if(!plan.length){g.busy=false;return say(g,skipped.join('\n')||'Менять нечего.',skipped.length?'bad':'');}
+  const prev=plan.map(p=>({offer:p.offer,urls:p.card.urls}));
+  const task=await send(plan);
+  g.items=mk(items.map(x=>x.url));g.ref=g.items.map(x=>x.k);
+  const hist=ls.get(K_UNDO)||{};hist[undoId(g)]=prev;ls.set(K_UNDO,hist);
+  say(g,'Отправлено, проверяю ответ Ozon…');
+  const errs=(await taskErrors(task)).concat(skipped);
+  g.busy=false;
+  say(g,errs.length?'Ozon вернул замечания:\n'+errs.join('\n'):'Отправлено в Ozon, карточек: '+plan.length+'. На сайте Ozon фото обновятся через несколько минут.',errs.length?'bad':'ok');
+ }catch(e){g.busy=false;say(g,e.message,'bad');}
+}
+async function undo(g){
+ const hist=ls.get(K_UNDO)||{}, id=undoId(g), prev=hist[id];if(!prev)return;
+ if(!confirm('Вернуть фото, как было до последнего сохранения?\nКарточек: '+prev.length))return;
+ g.busy=true;say(g,'Возвращаю…');
+ try{
+  const cs=await cards(prev.map(p=>p.offer));
+  const task=await send(prev.filter(p=>cs[p.offer]).map(p=>({offer:p.offer,card:cs[p.offer],urls:p.urls})));
+  delete hist[id];ls.set(K_UNDO,hist);
+  g.items=mk(prev[0].urls);g.ref=g.items.map(x=>x.k);
+  const errs=await taskErrors(task);g.busy=false;
+  say(g,errs.length?errs.join('\n'):'Вернул прежние фото. Ozon обновит карточки через несколько минут.',errs.length?'bad':'ok');
+ }catch(e){g.busy=false;say(g,e.message,'bad');}
+}
+
+async function upload(file,n){
+ const tok=ls.get(K_GH);
+ const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});
+ const d=new Date().toISOString().replace(/[-:T]/g,'').slice(0,14);
+ const name=d.slice(0,8)+'/'+d+'-'+n+'-'+Math.random().toString(36).slice(2,6)+(file.type==='image/png'?'.png':'.jpg');
+ const r=await fetch(GHAPI+'/repos/'+GHREPO+'/contents/'+name,{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},
+  body:JSON.stringify({message:'Фото для Ozon из РНП',content:b64})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error('GitHub не принял фото: '+(j.message||r.status)+'. Проверьте ключ GitHub в «Ключи».');
+ const url=j.content.download_url;
+ for(let i=0;i<15;i++){try{if((await fetch(url,{method:'HEAD',cache:'no-store'})).ok)break;}catch(e){}await new Promise(res=>setTimeout(res,2000));}
+ return url;
+}
+function pick(g){
+ if(!ls.get(K_GH)){showKeys=true;say(g,'Чтобы добавлять фото, вставьте ниже ключ GitHub.','bad');return;}
+ const inp=el('input');inp.type='file';inp.accept='image/jpeg,image/png';inp.multiple=true;
+ inp.onchange=()=>{const bad=[];[...inp.files].forEach(f=>{
+   if(!/^image\/(jpeg|png)$/.test(f.type)){bad.push(f.name+': нужен JPG или PNG');return;}
+   if(f.size>10*1024*1024){bad.push(f.name+': больше 10 МБ');return;}
+   g.items.push({k:'new'+Math.random(),url:URL.createObjectURL(f),file:f,isNew:true});});
+  say(g,bad.join('\n')||'Новое фото в конце ряда. Поставьте на нужное место и нажмите «Сохранить в Ozon».',bad.length?'bad':'');};
+ inp.click();
+}
+
+function keysForm(box){
+ const w=el('div','phkeys');box.appendChild(w);
+ const has=ls.get(K_OZ), hg=ls.get(K_GH);
+ w.appendChild(el('div',null,'Ключи хранятся только в этом браузере. Ozon: '+(has?'сохранён':'нет')+' · GitHub (для новых фото): '+(hg?'сохранён':'нет')));
+ const a=el('textarea');a.rows=2;a.placeholder='Ключ Ozon: вставьте весь текст файла ozon_photos.txt';a.autocomplete='off';a.spellcheck=false;w.appendChild(a);
+ const g=el('input');g.placeholder='Ключ GitHub (начинается с github_pat_)';g.autocomplete='off';g.spellcheck=false;w.appendChild(g);
+ const bar=el('div','phbar');w.appendChild(bar);
+ bar.appendChild(btn('Сохранить ключи',()=>{
+  const txt=a.value.trim(), gt=g.value.trim();
+  if(txt){const f=n=>((txt.match(new RegExp('^\\s*'+n+'\\s*=\\s*([^\\s#]+)','m'))||txt.match(new RegExp(n+'\\s*=\\s*([^\\s#]+)'))||[])[1]);
+   const cid=f('OZON_CLIENT_ID'), key=f('OZON_API_KEY');
+   if(!cid||!key||!/^\d+$/.test(cid)){S.msg='Не нашёл в тексте строки OZON_CLIENT_ID и OZON_API_KEY.';S.kind='bad';draw();return;}
+   ls.set(K_OZ,{cid,key});}
+  if(gt)ls.set(K_GH,gt);
+  if(!txt&&!gt)return;
+  showKeys=false;if((S.groups||[]).some(dirty)){S.msg='Ключи сохранены.';S.kind='ok';draw();}else load();
+ }));
+ if(has||hg)bar.appendChild(btn('Забыть ключи на этом устройстве',()=>{ls.set(K_OZ,null);ls.set(K_GH,null);S.groups=null;S.msg='';draw();}));
+}
+
+function drawGroup(box,g,n,total){
+ const t=S.t, wrap=el('div','phgrp');box.appendChild(wrap);
+ const sizes=g.offers.map(o=>szName(t,o)).join(', ');
+ wrap.appendChild(el('div','phhead',(total>1?'Воронка '+n+' из '+total+' · ':t.offers.length>1?'Одна воронка на все размеры · ':'')+(g.offers.length>1?'размеры: ':'размер: ')+sizes));
+ const row=el('div','phrow');wrap.appendChild(row);
+ g.items.forEach((x,i)=>{
+  const f=el('figure','phfig'+(x.isNew?' new':''));f.draggable=!g.busy;
+  const w=el('div','im'), id=g.offers[0]+'#'+x.url;let im=IMG.get(id);if(!im){im=el('img');im.src=x.url;im.draggable=false;IMG.set(id,im);}im.alt='фото '+(i+1);w.appendChild(im);
+  w.appendChild(el('span','n',i?String(i+1):'главное'));
+  const del=btn('×',()=>{if(g.items.length<2)say(g,'Все фото удалить нельзя.','bad');else{g.items.splice(i,1);draw();}},'x');del.title='Убрать фото';del.disabled=g.busy;w.appendChild(del);f.appendChild(w);
+  const mv=el('div','mv'), l=btn('‹',()=>move(g,i,i-1)), r=btn('›',()=>move(g,i,i+1));l.title='Левее';r.title='Правее';l.disabled=g.busy||!i;r.disabled=g.busy||i===g.items.length-1;mv.append(l,r);f.appendChild(mv);
+  f.onmousedown=()=>{const s=window.getSelection();if(s)s.removeAllRanges();};
+  f.ondragstart=e=>{e.dataTransfer.setDragImage(im,54,72);S.drag={g,i};e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move';};
+  f.ondragover=e=>{if(!S.drag||S.drag.g!==g)return;e.preventDefault();f.classList.add('over');};
+  f.ondragleave=()=>f.classList.remove('over');
+  f.ondrop=e=>{e.preventDefault();const d=S.drag;S.drag=null;if(d&&d.g===g)move(g,d.i,i);};
+  f.ondragend=()=>{S.drag=null;};
+  row.appendChild(f);});
+ const bar=el('div','phbar');wrap.appendChild(bar);
+ const s=btn('Сохранить в Ozon',()=>save(g),'go');s.disabled=g.busy||!dirty(g);bar.appendChild(s);
+ const c=btn('Отменить правки',()=>{g.items=g.items.filter(x=>!x.isNew);load1(g);});c.disabled=g.busy||!dirty(g);bar.appendChild(c);
+ const a=btn('+ Добавить фото',()=>pick(g));a.disabled=g.busy;bar.appendChild(a);
+ if((ls.get(K_UNDO)||{})[undoId(g)]){const b=btn('Вернуть как было',()=>undo(g));b.disabled=g.busy||dirty(g);bar.appendChild(b);}
+ if(g.msg)wrap.appendChild(el('div','phmsg '+g.kind,g.msg));
+ // положение прокрутки ряда сохраняем между перерисовками
+ row.ondragover=e=>{if(!S.drag||S.drag.g!==g)return;const r=row.getBoundingClientRect();if(e.clientX<r.left+80)row.scrollLeft-=18;else if(e.clientX>r.right-80)row.scrollLeft+=18;};
+ row.onscroll=()=>{g.scroll=row.scrollLeft;};row.scrollLeft=g.scroll||0;
+}
+async function load1(g){   // вернуть одной воронке то, что сейчас в Ozon, не трогая правки в соседних
+ g.busy=true;say(g,'Загружаю…');
+ try{const c=(await cards(g.offers))[g.offers[0]];if(!c)throw new Error('товар не найден в Ozon');g.items=mk(c.urls);g.ref=g.items.map(x=>x.k);g.busy=false;say(g,'');}
+ catch(e){g.busy=false;say(g,e.message,'bad');}
+}
+function draw(){
+ const y=window.scrollY;
+ root.textContent='';if(!S)return;
+ const n=(S.groups||[]).length;
+ root.appendChild(btn((open?'▾ ':'▸ ')+'Фото карточки'+(n>1?' · разных воронок: '+n:''),()=>{open=!open;ls.set(K_OPEN,open);if(open&&!S.groups)load();else draw();}));
+ if(!open)return;
+ const box=el('div','phbox');root.appendChild(box);
+ (S.groups||[]).forEach((g,i)=>drawGroup(box,g,i+1,n));
+ const bar=el('div','phbar');box.appendChild(bar);
+ if(S.groups){const u=btn('Обновить',()=>load());u.disabled=S.groups.some(g=>g.busy||dirty(g));bar.appendChild(u);}
+ bar.appendChild(btn('Ключи',()=>{showKeys=!showKeys;draw();}));
+ if(S.msg)box.appendChild(el('div','phmsg '+S.kind,S.msg));
+ if(showKeys||!ls.get(K_OZ))keysForm(box);
+ window.scrollTo(window.scrollX,y);
+}
+function sync(){
+ const t=target();
+ if(!t){S=null;seq++;draw();return;}
+ if(S&&S.t.id===t.id)return;   // тот же товар (сменили период) — правки не сбрасываем
+ seq++;S={t,groups:null,msg:'',kind:'',loading:false};showKeys=false;
+ draw();if(open)load();
+}
+const base=window.render;
+window.render=function(){const r=base.apply(this,arguments);try{sync();}catch(e){console.error(e);}return r;};
+sync();
+})();
+</script>
+<style>
+.mgopen{cursor:pointer;border-color:#6366f1!important}
+.mgbox{margin:-6px 0 14px;background:#121933;border:1px solid #2a3450;border-radius:14px;padding:10px 14px;overflow-x:auto}
+.mgbox table{border-collapse:collapse;font-size:13px;min-width:420px}
+.mgbox th,.mgbox td{padding:5px 14px 5px 0;text-align:right;white-space:nowrap}
+.mgbox th{color:#8a94b0;font-weight:600;font-size:11.5px}
+.mgbox th:first-child,.mgbox td:first-child{text-align:left}
+.mgbox tr.art{cursor:pointer;font-weight:700}
+.mgbox tr.sz td:first-child{padding-left:18px;color:#8a94b0}
+.mgbox .cap{margin-top:6px;font-size:11.5px;color:#8a94b0}
+</style>
+<script>
+/* Нажатие на общую маржу раскрывает маржу по размерам (артикул) или по артикулам и их размерам (весь кабинет). */
+(()=>{
+let open=false;const shown=new Set();
+const box=document.createElement('div');box.className='mgbox';box.style.display='none';
+const v=$('verdict');v.parentNode.insertBefore(box,v.nextSibling);
+const add=a=>(a||[]).reduce((p,c)=>p+(c||0),0);
+const one=items=>{let m=0,rev=0,q=0,has=false;items.forEach(s=>{const mp=slice(s.grid.margp);if(!mp)return;has=true;m+=add(mp);
+  const vp=slice(s.grid.vykp)||[],ck=slice(s.grid.chek)||[];vp.forEach((x,i)=>{q+=x||0;rev+=(x||0)*(ck[i]||0);});});
+ return {has,m,rev,q};};
+const cell=r=>{if(!r.has)return '<td>—</td><td>себес не задан</td><td></td><td></td>';
+ const p=r.rev?r.m/r.rev*100:null, col=p==null?'#8a94b0':p<10?'#fb7185':p<20?'#fbbf24':'#34d399';
+ return `<td style="color:${col};font-weight:700">${p==null?'—':dfmt(p,1)+'%'}</td><td>${rub(r.m)}</td><td>${r.q>=1?rub(r.m/r.q):'—'}</td><td>${dfmt(r.q,1)}</td>`;};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const sizes=items=>items.slice().sort((a,b)=>String(a.offer).localeCompare(String(b.offer),'ru',{numeric:true}));
+const mdl=s=>s.model_label||s.offer;
+const head=t=>`<tr><th>${t}</th><th>Маржа %</th><th>Маржа ₽</th><th>₽ на 1 выкуп</th><th>Выкупов (прогноз)</th></tr>`;
+function table(){
+ const rate=((D.sku[0]||{}).unit||{}).other||0;
+ let h='';
+ if(MODE==='cabinet'){
+  const by={};D.sku.forEach(s=>{(by[mdl(s)]=by[mdl(s)]||[]).push(s);});
+  const list=Object.keys(by).map(k=>({k,items:by[k],r:one(by[k])})).filter(x=>x.r.q>=1||x.r.m).sort((a,b)=>b.r.rev-a.r.rev);
+  h=head('Артикул (нажмите — размеры)')+list.map(x=>`<tr class="art" data-k="${esc(x.k)}"><td>${shown.has(x.k)?'▾':'▸'} ${esc(x.k)}</td>${cell(x.r)}</tr>`
+    +(shown.has(x.k)?sizes(x.items).map(s=>`<tr class="sz"><td>${esc(s.size||s.offer)}</td>${cell(one([s]))}</tr>`).join(''):'')).join('');
+ }else{
+  const c=cur(), lead=c.sku||c.gsku; if(!lead)return '';
+  const items=D.sku.filter(s=>mdl(s)===mdl(lead));
+  h=head('Размер')+sizes(items).map(s=>`<tr class="sz"><td>${esc(s.size||s.offer)}</td>${cell(one([s]))}</tr>`).join('')
+    +`<tr class="art"><td>Весь артикул</td>${cell(one(items))}</tr>`;
+ }
+ return `<table>${h}</table><div class="cap">Прогноз за выбранный период, после рекламы. Прочие расходы Ozon (кросс-докинг, приёмка, упаковка, хранение и т. п.) учтены: ${rub(rate)} ₽ на каждый выкуп.</div>`;
+}
+function target(){
+ if(MODE==='cabinet')return [...$('kpi').querySelectorAll('.kpi')].find(k=>String((k.querySelector('i')||{}).textContent).startsWith('Прогноз маржи ₽'));
+ if(MODE==='article'||MODE==='sklejka')return [...v.querySelectorAll('span')].find(s=>/^Маржа /.test(s.textContent)&&!s.querySelector('span:not(.mgar)'));
+}
+function sync(){
+ const t=target();
+ if(!t){box.style.display='none';return;}
+ const place=MODE==='cabinet'?$('kpi'):v;place.parentNode.insertBefore(box,place.nextSibling);
+ box.style.marginTop=MODE==='cabinet'?'0':'-6px';
+ t.classList.add('mgopen');t.title='Нажмите — маржа по '+(MODE==='cabinet'?'артикулам и размерам':'размерам');
+ if(!t.querySelector('.mgar')){const a=document.createElement('span');a.className='mgar';(t.querySelector('i')||t).appendChild(a);}
+ t.querySelector('.mgar').textContent=open?' ▴':' ▾';
+ t.onclick=()=>{open=!open;sync();};
+ box.style.display=open?'':'none';box.innerHTML=open?table():'';
+ box.querySelectorAll('tr.art[data-k]').forEach(r=>r.onclick=()=>{const k=r.dataset.k;shown.has(k)?shown.delete(k):shown.add(k);sync();});
+}
+const base=window.render;
+window.render=function(){const r=base.apply(this,arguments);try{sync();}catch(e){console.error(e);}return r;};
+sync();
+})();
+</script>
+<style>
+.jr{margin:0 0 12px}
+.jr button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink,#e8ecf6);background:#161c37;border:1px solid #2a3450;border-radius:10px;padding:7px 12px;cursor:pointer}
+.jr button.on{border-color:#818cf8;background:#2a2f63}
+.jrbox{margin-top:8px;background:#121933;border:1px solid #2a3450;border-radius:14px;padding:12px}
+.jrdays{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.jrday{margin:0 0 8px;padding:0 0 0 12px;border-left:2px solid #818cf8}
+.jr button.jrrowd{display:flex;gap:12px;width:100%;text-align:left;margin-bottom:4px;align-items:baseline}
+.jrrowd b{flex:none;min-width:112px}.jrrowd span{color:#8a94b0;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jrmonth{font-size:11.5px;color:#8a94b0;margin:8px 0 5px}
+.jrhint{font-size:12px;color:#8a94b0;align-self:center}
+.jrev{border-top:1px solid #2a3450;padding:9px 0}
+.jrev h4{margin:0 0 4px;font-size:13px}
+.jrev p{margin:2px 0;font-size:12.5px;line-height:1.5}
+.jrev .mut{color:#8a94b0;font-size:11.5px}
+.jrev summary{cursor:pointer;font-size:12.5px;color:#a5b4fc;margin-top:4px}
+.jrrow{display:flex;gap:6px;overflow-x:auto;padding:4px 0;align-items:flex-start}
+.jrrow figure{flex:none;margin:0;width:66px;font-size:10.5px;color:#8a94b0;text-align:center}
+.jrrow img{width:66px;height:88px;object-fit:cover;border-radius:7px;border:2px solid #2a3450;display:block}
+.jrrow .add img{border-color:#34d399}.jrrow .del img{border-color:#fb7185}.jrrow .mov img{border-color:#fbbf24}
+.jrrow .lab{align-self:center;flex:none;width:48px;font-size:12px;color:#8a94b0}
+.jrmain{display:flex;gap:8px;align-items:center;margin:5px 0}
+.jrmain img{width:78px;height:104px;object-fit:cover;border-radius:8px;border:1px solid #2a3450}
+.jrtxt{white-space:pre-wrap;background:#0f152b;border-radius:8px;padding:8px;font-size:12px;max-height:180px;overflow:auto}
+#tbl th.jrmark{cursor:pointer;text-decoration:underline dotted #fbbf24;text-underline-offset:3px}
+#tbl th.jrmark::after{content:' ●';color:#fbbf24;font-size:9px}
+</style>
+<script>
+/* Журнал изменений карточек по дням (D.journal собирает journal.py). Скрыт, открывается кнопкой или по дню в таблице. */
+(()=>{
+const J=D.journal||[];
+const anchor=document.getElementById('selPanel');if(!anchor)return;
+const root=document.createElement('div');root.className='jr';
+anchor.parentNode.insertBefore(root,anchor.parentNode.querySelector('.phed')||anchor);   // над блоком фото, чтобы было видно сразу
+let open=false, day=null, last=14;
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+const btn=(txt,fn,cls)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b;};
+const thumb=u=>String(u).replace(/\/([^\/]+\.\w+)$/,'/wc100/$1');
+const NAMES=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const human=d=>+d.slice(8)+' '+MONTHS[+d.slice(5,7)-1];
+const img=u=>{const i=el('img');i.loading='lazy';i.src=thumb(u);i.onclick=()=>window.open(u,'_blank');i.alt='';return i;};
+
+function offersNow(){
+ if(MODE==='cabinet')return null;
+ const c=cur();return new Set((c.items||[]).map(x=>x.offer));
+}
+/* одинаковые изменения у разных размеров показываем одной записью */
+function grouped(){
+ const only=offersNow(), by=new Map();
+ J.forEach(e=>{if(only&&!only.has(e.offer))return;
+  const k=JSON.stringify([e.d,e.model,e.pb,e.pa,e.f]);
+  if(!by.has(k))by.set(k,{...e,cb:null,ca:null,sizes:[],offers:[]});
+  const g=by.get(k);
+  ['cb','ca'].forEach(f=>{const x=e[f];if(x)g[f]=g[f]?[Math.max(g[f][0],x[0]),g[f][1]+x[1],g[f][2]+x[2]]:x.slice();});g.offers.push(e.offer);g.sizes.push(String(e.size||e.offer));});
+ return [...by.values()].sort((a,b)=>b.d.localeCompare(a.d)||String(a.model).localeCompare(String(b.model),'ru'));
+}
+const nums=a=>a.join(', ');
+function photoFacts(b,a){
+ const out=[], added=a.map((u,i)=>b.includes(u)?0:i+1).filter(Boolean), removed=b.map((u,i)=>a.includes(u)?0:i+1).filter(Boolean);
+ const main=b[0]!==a[0];
+ if(main){const was=b.indexOf(a[0]);out.push('Сменили главное фото'+(was>0?' (новое главное раньше стояло '+(was+1)+'-м)':' (поставили новое фото)'));}
+ if(added.length)out.push('Добавили фото: '+added.length+' (места '+nums(added)+')');
+ if(removed.length)out.push('Убрали фото: '+removed.length+' (стояли на местах '+nums(removed)+')');
+ const cb=b.filter(u=>a.includes(u)), ca=a.filter(u=>b.includes(u));
+ if(cb.join()!==ca.join()){
+  const diff=ca.map((u,i)=>u!==cb[i]?i:-1).filter(i=>i>=0);
+  if(diff.length===2&&ca[diff[0]]===cb[diff[1]]&&ca[diff[1]]===cb[diff[0]])
+   out.push('Поменяли местами фото '+(b.indexOf(cb[diff[0]])+1)+' и '+(b.indexOf(cb[diff[1]])+1));
+  else out.push('Поменяли порядок фото');
+ }
+ return out;
+}
+/* CTR рекламы: 3 дня до дня замены и до 3 дней после. Числа записаны в самом журнале и не пропадают со временем. */
+function ctrText(e){
+ const t=k=>{const x=e[k];if(!x)return null;return {n:x[0],t:x[1]?dfmt(x[2]/x[1]*100,2)+'% ('+rub(x[1])+' показов)':'рекламы нет'};};
+ const p=t('cb'), a=t('ca');if(!p&&!a)return '';
+ return 'CTR рекламы: за 3 дня до замены: '+(p?p.t:'нет данных')+' → после: '+(a?a.t+(a.n<3?', пока '+a.n+' дн':''):'данных ещё нет');
+}
+function strip(label,list,other,cls){
+ const mine=list.filter(u=>other.includes(u)), theirs=other.filter(u=>list.includes(u));   // жёлтым только настоящие перестановки, не сдвиг из-за добавленных
+ const r=el('div','jrrow');r.appendChild(el('span','lab',label));
+ list.forEach((u,i)=>{const j=other.indexOf(u), f=el('figure',j<0?cls:mine.indexOf(u)!==theirs.indexOf(u)?'mov':'');f.appendChild(img(u));f.appendChild(el('figcaption',null,i?String(i+1):'главное'));r.appendChild(f);});
+ return r;
+}
+function card(e){
+ const w=el('div','jrev');
+ w.appendChild(el('h4',null,e.model+' · '+(e.sizes.length>1?'размеры ':'размер ')+e.sizes.sort((a,b)=>a.localeCompare(b,'ru',{numeric:true})).join(', ')));
+ if(e.pa){
+  photoFacts(e.pb,e.pa).forEach(t=>w.appendChild(el('p',null,t)));
+  if(e.pb[0]!==e.pa[0]){
+   const m=el('div','jrmain');m.append(img(e.pb[0]),el('span',null,'→'),img(e.pa[0]));w.appendChild(m);
+   const c=ctrText(e);if(c)w.appendChild(el('p',null,c));
+  }
+  const d=el('details');d.appendChild(el('summary',null,'все фото: было и стало'));
+  d.ontoggle=()=>{if(d.open&&d.children.length<2){d.appendChild(strip('Было',e.pb,e.pa,'del'));d.appendChild(strip('Стало',e.pa,e.pb,'add'));
+   d.appendChild(el('p','mut','Зелёная рамка: добавили, красная: убрали, жёлтая: переставили. Нажмите на фото, чтобы открыть крупно.'));}};
+  w.appendChild(d);
+ }
+ (e.f||[]).forEach(([k,a,b])=>{
+  if(k==='Название'||k==='Описание'){const d=el('details');d.appendChild(el('summary',null,'Изменили '+(k==='Название'?'название':'описание')));
+   d.append(el('p','mut','Было'),el('div','jrtxt',a||'пусто'),el('p','mut','Стало'),el('div','jrtxt',b||'пусто'));w.appendChild(d);}
+  else w.appendChild(el('p',null,k+': '+a+' → '+b));
+ });
+ if(e.from&&e.to)w.appendChild(el('p','mut','Замечено между проверками '+e.from+' и '+e.to));
+ return w;
+}
+/* свёрнуто: список дат с краткой сводкой; нажали на дату, раскрылись изменения за неё */
+function brief(list){
+ const t=new Set();
+ list.forEach(e=>{if(e.pa)t.add(e.pb[0]!==e.pa[0]?'главное фото':'фото');(e.f||[]).forEach(f=>t.add(f[0].toLowerCase()));});
+ const m=[...new Set(list.map(e=>e.model))];
+ return (m.length>2?'артикулов: '+m.length:m.join(', '))+' · '+[...t].join(', ');
+}
+function draw(){
+ root.textContent='';
+ const all=grouped(), days=[...new Set(all.map(e=>e.d))];
+ root.appendChild(btn((open?'▾ ':'▸ ')+'Журнал изменений'+(days.length?' · последнее '+human(days[0]):''),()=>{open=!open;draw();}));
+ if(!open)return;
+ const box=el('div','jrbox');root.appendChild(box);
+ if(!days.length){box.appendChild(el('p',null,'Изменений по этому товару пока не записано.'));return;}
+ const bar=el('div','jrdays');box.appendChild(bar);
+ bar.appendChild(el('span','jrhint','Найти дату:'));
+ const pick=el('input');pick.type='date';pick.value=day||'';pick.onchange=()=>{day=pick.value||null;draw();};bar.appendChild(pick);
+ const show=days.slice(0,Math.max(last,days.indexOf(day)+1));
+ if(day&&!days.includes(day))box.appendChild(el('p',null,human(day)+': изменений не записано.'));
+ let month='';
+ show.forEach(d=>{
+  const m=d.slice(0,7);
+  if(m!==month){month=m;box.appendChild(el('div','jrmonth',NAMES[+m.slice(5)-1]+' '+m.slice(0,4)));}
+  const list=all.filter(e=>e.d===d), on=day===d;
+  const row=btn('',()=>{day=on?null:d;draw();},'jrrowd'+(on?' on':''));
+  row.append(el('b',null,(on?'▾ ':'▸ ')+human(d)),el('span',null,brief(list)));
+  box.appendChild(row);
+  if(on){const body=el('div','jrday');list.forEach(e=>body.appendChild(card(e)));box.appendChild(body);}
+ });
+ if(days.length>show.length)box.appendChild(btn('Показать более ранние даты',()=>{last+=30;draw();}));
+}
+/* дни с изменениями отмечены в шапке таблицы, нажатие открывает журнал за этот день */
+function mark(){
+ const only=offersNow(), has=new Set(J.filter(e=>!only||only.has(e.offer)).map(e=>e.d)), dl=days();
+ document.querySelectorAll('#tbl tr:first-child th').forEach((th,i)=>{const d=dl[i-1];
+  if(!d||!has.has(d))return;th.classList.add('jrmark');th.title='Что меняли '+human(d);
+  th.onclick=()=>{open=true;day=d;draw();root.scrollIntoView({behavior:'smooth',block:'start'});};});
+}
+let was='';
+function sync(){
+ const id=MODE+'|'+[...(offersNow()||[])].join();
+ if(id!==was){was=id;day=null;draw();}
+ mark();
+}
+const base=window.render;
+window.render=function(){const r=base.apply(this,arguments);try{sync();}catch(e){console.error(e);}return r;};
+sync();
+})();
+</script>
+</body></html>

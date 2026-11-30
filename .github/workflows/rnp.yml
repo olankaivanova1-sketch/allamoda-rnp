@@ -1,0 +1,51 @@
+name: РНП ALLAMODA
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 06:00, 07:00 и 09:00 по Москве (время в GitHub указывается по UTC)
+    - cron: '0 3,4,6 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rnp
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet cryptography
+      - id: rnp
+        run: python ci_run.py
+        env:
+          OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
+          OZON_API_KEY: ${{ secrets.OZON_API_KEY }}
+          OZON_PERF_CLIENT_ID: ${{ secrets.OZON_PERF_CLIENT_ID }}
+          OZON_PERF_CLIENT_SECRET: ${{ secrets.OZON_PERF_CLIENT_SECRET }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SEB_CSV: ${{ secrets.SEB_CSV }}
+      - if: steps.rnp.outputs.ready == 'yes'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish
+      - if: steps.rnp.outputs.ready == 'yes'
+        uses: actions/deploy-pages@v4
+      - if: steps.rnp.outputs.ready == 'yes'
+        name: Сохранить зашифрованный журнал
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/journal.enc
+          git commit -m "Журнал" && git push

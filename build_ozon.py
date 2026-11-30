@@ -20,6 +20,8 @@ DI = {d: i for i, d in enumerate(days)}
 CACHE = H / 'cache'
 SET = json.loads((H / 'settings.json').read_text(encoding='utf-8'))
 NALOG, TAXB = SET.get('nalog_pct', 6.0), SET.get('tax_base', 'paid')
+PRICE_TAX = TAXB == 'price'   # налог с цены продавца со скидкой, до СПП (так в таблице ALLAMODA, лист «Юнит Юбаер»)
+if PRICE_TAX: TAXB = 'paid'
 t0 = time.time()
 def log(*a): print(f'[{time.time() - t0:5.0f} c]', *a, flush=True)
 def num(s):
@@ -328,6 +330,7 @@ for x in info:
     else: br, br_src = CAB_BR, 'факт кабинета'
     sv = RS.get(sku, {}); q30 = sum(a[0] for a in sv.values()); sel30 = sum(a[1] for a in sv.values()); cli30 = sum(a[2] for a in sv.values())
     ck = round(cli30 / sel30, 4) if sel30 and q30 >= 5 else round(CAB_CK, 4)
+    if PRICE_TAX: ck = 1.0
     seb = SEB.get(offer) or SEB.get(label)
     seb_src = ('таблица себеса' if seb else None)
     comm_pct = com.get('sales_percent_fbo') or 0

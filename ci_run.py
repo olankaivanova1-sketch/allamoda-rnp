@@ -15,9 +15,11 @@ for d in ('keys', 'cache', 'journal', 'state', 'site/ozon', 'publish', 'template
 for name, d in (('ozon_rnp.html', 'template'), ('login.html', 'template'), ('echarts.min.js', 'site')):
     if (H / name).exists(): (H / d / name).write_bytes((H / name).read_bytes())
 (H / 'keys' / 'ozon.txt').write_text(''.join(f'{k}={env[k]}\n' for k in NEED[:4]), encoding='utf-8')
-(H / 'login.txt').write_text('allamoda=' + env['SITE_PASSWORD'] + '\n', encoding='utf-8')
-dek = hashlib.pbkdf2_hmac('sha256', env['SITE_PASSWORD'].encode(), b'allamoda-rnp-site-key', 600_000)
-(H / 'keys' / 'site_key.bin').write_bytes(dek)
+access_password = os.environ.get('RNP_ACCESS_PASSWORD', '').strip()
+(H / 'login.txt').write_text('allamoda=' + (access_password or env['SITE_PASSWORD']) + '\n', encoding='utf-8')
+journal_key = hashlib.pbkdf2_hmac('sha256', env['SITE_PASSWORD'].encode(), b'allamoda-rnp-site-key', 600_000)
+site_key = hashlib.pbkdf2_hmac('sha256', access_password.encode(), b'allamoda-rnp-access-key', 600_000) if access_password else journal_key
+(H / 'keys' / 'site_key.bin').write_bytes(site_key)
 seb = os.environ.get('SEB_CSV', '').strip() or 'артикул;себес'
 (H / 'seb.csv').write_text(seb + '\n', encoding='utf-8-sig')
 
@@ -26,7 +28,7 @@ STATE = H / 'state' / 'journal.enc'
 if STATE.exists():
     b = STATE.read_bytes()
     try:
-        for name, text in json.loads(AESGCM(dek).decrypt(b[:12], b[12:], None)).items():
+        for name, text in json.loads(AESGCM(journal_key).decrypt(b[:12], b[12:], None)).items():
             (H / 'journal' / pathlib.Path(name).name).write_text(text, encoding='utf-8')
     except Exception:
         print('Прошлый журнал изменений не открылся (меняли пароль?), начинаю заново.')
@@ -56,6 +58,6 @@ if run('build_ozon.py') == 3:
 run('publish_github.py')
 files = {p.name: p.read_text(encoding='utf-8') for p in (H / 'journal').glob('*.json')}
 iv = os.urandom(12)
-STATE.write_bytes(iv + AESGCM(dek).encrypt(iv, json.dumps(files).encode(), None))
+STATE.write_bytes(iv + AESGCM(journal_key).encrypt(iv, json.dumps(files).encode(), None))
 output('ready', 'yes')
 print('Страница собрана и зашифрована.')

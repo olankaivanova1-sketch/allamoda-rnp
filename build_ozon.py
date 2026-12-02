@@ -3,6 +3,8 @@
 # Своё (чего у Ozon нет): себестоимость — seb.csv, налог — settings.json.
 # Запуск: python -I build_ozon.py [ДАТА последнего дня, по умолчанию вчера по Москве]
 import sys, json, csv, pathlib, collections, datetime as dt, time
+from io import StringIO
+from urllib.request import urlopen
 sys.stdout.reconfigure(encoding='utf-8')
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
@@ -457,6 +459,30 @@ try:
 except Exception as e:   # журнал не должен ронять сборку РНП
     log('журнал изменений не обновился:', e)
     D['journal'] = journal._load(journal.DIR / 'changes.json', [])
+
+# ---------- юнит-экономика из листа «ЮНИТ Ozon» ----------
+def unit_ozon():
+    url = 'https://docs.google.com/spreadsheets/d/12C9J9wrNg-nHQf_X64L0zaXzUgAN3GiOKWa8XysGyn8/export?format=csv&gid=1750368054'
+    with urlopen(url, timeout=20) as response:
+        content = response.read(1_048_577)
+    if len(content) > 1_048_576:
+        raise ValueError('Слишком большой CSV листа «ЮНИТ Ozon»')
+    rows = csv.reader(StringIO(content.decode('utf-8-sig')))
+    columns = [value.strip() for value in next(rows, [])]
+    if len(columns) < 2 or columns[0].casefold() != 'артикул':
+        raise ValueError('Не распознаны столбцы листа «ЮНИТ Ozon»')
+    items = [(row + [''] * len(columns))[:len(columns)] for row in rows if row and row[0].strip()]
+    return {'columns': columns, 'rows': items}
+
+for attempt in range(2):
+    try:
+        D['unit_ozon'] = unit_ozon()
+        break
+    except Exception as e:
+        if attempt == 0:
+            time.sleep(3)
+        else:
+            log('Лист «ЮНИТ Ozon» не загрузился:', type(e).__name__)
 
 # ---------- страница ----------
 tpl = (H / 'template' / 'ozon_rnp.html').read_text(encoding='utf-8')

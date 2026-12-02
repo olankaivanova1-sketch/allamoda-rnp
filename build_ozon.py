@@ -2,7 +2,7 @@
 # и кладёт их в шаблон template/ozon_rnp.html -> site/ozon/rnp.html. Формулы страницы — те же, что в РНП.
 # Своё (чего у Ozon нет): себестоимость — seb.csv, налог — settings.json.
 # Запуск: python -I build_ozon.py [ДАТА последнего дня, по умолчанию вчера по Москве]
-import sys, json, csv, pathlib, collections, datetime as dt, time
+import sys, json, csv, pathlib, collections, datetime as dt, time, math, re
 from io import StringIO
 from urllib.request import urlopen
 sys.stdout.reconfigure(encoding='utf-8')
@@ -483,6 +483,73 @@ for attempt in range(2):
             time.sleep(3)
         else:
             log('Лист «ЮНИТ Ozon» не загрузился:', type(e).__name__)
+
+# ---------- костюмы в действующих акциях ----------
+def promo_money(value):
+    if not isinstance(value, dict):
+        return None
+    amount = num(value.get('amount'))
+    if not math.isfinite(amount) or amount <= 0:
+        return None
+    return {'amount': amount, 'currency': value.get('currency') or 'RUB'}
+
+
+def promo_timestamp(value):
+    if not value:
+        return None
+    stamp = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=dt.timezone.utc)
+
+
+def collect_ozon_promos(catalog, as_of):
+    suits = {str(s['pid']): s for s in catalog if not s['archived'] and re.search(
+        r'\bкост(?:юм|[.\s_-]|$)', (s.get('name') or '') + ' ' + s['offer'], re.IGNORECASE)}
+    result = {'rows': [], 'asof': as_of.astimezone(dt.timezone(MSK)).strftime('%d.%m.%Y %H:%M'),
+              'status': 'ok'}
+    if not suits:
+        return result
+    try:
+        actions = A.seller('/v1/actions', None)['result']
+    except Exception:
+        result['status'] = 'unavailable'
+        return result
+    rows = result['rows']
+    for action in actions:
+        if action.get('participating_products_count') == 0 and not action.get('is_participating'):
+            continue
+        try:
+            start = promo_timestamp(action.get('date_start'))
+            end = promo_timestamp(action.get('date_end'))
+            if not start or not end or not start <= as_of < end:
+                continue
+            cursor, seen_cursors, seen_products = '', set(), set()
+            while True:
+                page = A.seller('/v2/actions/products', {'action_id': action['id'], 'limit': 100, 'last_id': cursor})
+                products = page['products']
+                for item in products:
+                    pid = str(item['id'])
+                    suit = suits.get(pid)
+                    if not suit or pid in seen_products or item.get('is_quarantined'):
+                        continue
+                    seen_products.add(pid)
+                    website = item.get('website_prices') or {}
+                    rows.append({'offer': suit['offer'], 'name': suit['name'], 'sku': suit['sku'],
+                                 'action': action.get('title') or 'Акция Ozon',
+                                 'ends': end.astimezone(dt.timezone(MSK)).strftime('%d.%m.%Y %H:%M'),
+                                 'action_price': promo_money(item.get('action_price')),
+                                 'buyer_price': promo_money(website.get('price'))})
+                cursor = page.get('last_id') or ''
+                if not cursor or not products:
+                    break
+                if cursor in seen_cursors:
+                    raise ValueError('Ozon повторил указатель страницы акции')
+                seen_cursors.add(cursor)
+        except Exception:
+            result['status'] = 'partial'
+    return result
+
+
+D['ozon_promos'] = collect_ozon_promos(skus, dt.datetime.now(dt.timezone.utc))
 
 # ---------- страница ----------
 tpl = (H / 'template' / 'ozon_rnp.html').read_text(encoding='utf-8')

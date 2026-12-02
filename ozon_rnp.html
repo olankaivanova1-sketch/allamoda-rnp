@@ -256,10 +256,20 @@ details.chk[open] summary::before{transform:rotate(90deg)}
 .modal .card{max-width:720px;width:100%;margin:0}
 @media(max-width:760px){body{padding:0 12px 24px}}
 .nav a.soon{opacity:.42;cursor:default}
-</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="rnp.html" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="rnp.html" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
+#glueList .glue{padding:12px 0;border-top:1px solid var(--line)}
+#glueList summary{cursor:pointer;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#glueList li{margin:7px 0}
+#glueList li button{white-space:normal;text-align:left;overflow-wrap:anywhere}
+</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="rnp.html" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="rnp.html" class="on" id="reportTab" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#skleyki" id="glueTab">Склейки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
 <div class="sub" id="cabsub">Кабинет ALLAMODA · валюта ₽</div>
-<div class="pick" style="margin-bottom:9px"><span class="plbl">Вид:</span><span class="horiz" id="vmode"></span><span class="plbl" style="margin-left:14px">Период:</span><span class="horiz" id="vperiod"></span>
-<span class="plbl" style="margin-left:10px">даты:</span><select id="perFrom" class="rng"></select><span class="rngdash">—</span><select id="perTo" class="rng"></select><button id="perAll" class="rngbtn" type="button">Весь период</button></div>
+<div class="pick" style="margin-bottom:9px"><span class="plbl">Период:</span><span class="horiz" id="vperiod"></span>
+<label class="plbl" for="perMonth">Месяц</label><select id="perMonth" class="rng"></select><span class="plbl">Даты</span><select id="perFrom" class="rng" aria-label="Начало периода"></select><span class="rngdash">—</span><select id="perTo" class="rng" aria-label="Конец периода"></select><button id="perAll" class="rngbtn" type="button">Весь период</button></div>
+<section class="card" id="gluePanel" hidden aria-labelledby="glueHeading">
+ <h3 id="glueHeading">Склейки Ozon</h3>
+ <div id="glueList"></div>
+</section>
+<div id="reportPanel">
+<div class="pick" style="margin-bottom:9px"><span class="plbl">Вид:</span><span class="horiz" id="vmode"></span></div>
 <div class="pick"><a id="thumbLink" target="_blank" rel="noopener"><img class="thumb" id="thumb"></a><label class="plbl" id="picklbl">Артикул:</label><select id="ent"></select><span class="mut" id="entsub" style="font-size:12px"></span><span class="mut" style="margin-left:auto;white-space:nowrap;opacity:.8;font-size:12px">комиссия FBO и логистика — из API Ozon, учтены в к-выплате</span></div>
 <div id="selPanel" class="selpanel" style="display:none"></div>
 <div class="anch"><img id="anchTh" alt="" style="display:none;width:27px;height:36px;object-fit:cover;border-radius:8px;border:1px solid rgba(129,140,248,.5);flex:none;cursor:pointer;align-self:center" onclick="this.dataset.sku?window.open('https://www.ozon.ru/product/'+this.dataset.sku+'/','_blank'):scrollTo({top:0,behavior:'smooth'})"><a href="#" onclick="return _go('secCharts')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Графики</a><a href="#" onclick="return _go('secTbl')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>Таблица</a><a href="#" onclick="return _go('wifCard')"><svg class="ic" viewBox="0 0 24 24"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>Что-если</a><a href="#" onclick="return _go('szCard')"><svg class="ic" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>Размеры</a><a href="#" onclick="return _go('sebCard')"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Себес</a></div>
@@ -292,6 +302,7 @@ details.chk[open] summary::before{transform:rotate(90deg)}
  <div id="supMsg" class="cap" style="margin-top:6px"></div>
 </div></div>
 <details class="how"><summary>как считается прогноз</summary><div class="hbody">Темп выкупов = выкупы за период ÷ дни. Прогноз до конца месяца: темп × оставшиеся дни (выручка — по средней цене выкупа, маржа — по юнитке при заданном себесе). «Дозаказ» = темп × 21 день − остаток FBO (грузить мелко и часто, 30–50 шт). Пока продаж нет — прогноз пуст и оживёт сам. Реклама и ДРР до SKU-кампаний считаются на весь кабинет; ДРР кабинета Ozon врёт — тут честный, из Performance API.</div></details>
+</div>
 <script>
 const D=__D__;
 const FX=(D.fx&&D.fx.rate)||1;   // курс сом→₽ кабинета: показываем в подписи, считаем в рублях
@@ -315,6 +326,24 @@ const CATS={}, MODELS={};
 // build_ozon_rnp, отрезая хвостовой размер от offer_id.
 D.sku.forEach(s=>{const mk=s.model_label||s.offer;(MODELS[mk]=MODELS[mk]||{items:[],label:mk}).items.push(s);
  const ck=s.category||'—';(CATS[ck]=CATS[ck]||{label:ck,items:[]}).items.push(s);});
+const glueGroups=new Map();
+for(const s of D.sku){
+ if(!s.model||String(s.model)==='0')continue;
+ const id=String(s.model);
+ if(!glueGroups.has(id))glueGroups.set(id,[]);
+ glueGroups.get(id).push(s);
+}
+for(const [id,items] of glueGroups){
+ if(items.length<2)glueGroups.delete(id);
+ else items.sort((a,b)=>abc(a.offer,b.offer));
+}
+const monthRanges=new Map();
+ALLD.forEach((date,index)=>{
+ const key=date.slice(0,7);
+ if(!monthRanges.has(key))monthRanges.set(key,[index,index]);
+ monthRanges.get(key)[1]=index;
+});
+const monthFormat=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});
 const WD=['вс','пн','вт','ср','чт','пт','сб'];
 const dayLab=d=>{const dt=new Date(d+'T12:00:00');return d.slice(8,10)+'.'+d.slice(5,7)+'·'+WD[dt.getDay()];};
 const isWE=d=>{const w=new Date(d+'T12:00:00').getDay();return w===0||w===6;};
@@ -1050,9 +1079,58 @@ ${(s.finFact&&s.finFact.qty)?`<div style="margin-top:7px;padding-top:7px;border-
  supRender(s.offer);
 }
 // ── рендер ──
+function renderGlue(){
+ const host=$('glueList');
+ const expanded=new Set([...host.querySelectorAll('details[open]')].map(el=>el.dataset.id));
+ host.replaceChildren();
+ if(!glueGroups.size){
+  host.textContent='Среди артикулов в отчёте нет карточек, объединённых в склейки Ozon.';
+  return;
+ }
+ const groups=[...glueGroups].sort((a,b)=>abc(a[1][0].offer,b[1][0].offer));
+ for(const [id,items] of groups){
+  const group=document.createElement('details');
+  group.className='glue';
+  group.dataset.id=id;
+  group.open=expanded.has(id);
+  const heading=document.createElement('summary');
+  const orders=items.reduce((total,s)=>total+sum(slice(s.grid.orders)),0);
+  heading.textContent=items[0].offer+' · № '+id+' · SKU: '+items.length+' · заказов: '+rub(orders);
+  const members=document.createElement('ul');
+  for(const s of items){
+   const row=document.createElement('li');
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='rngbtn';
+   button.textContent=s.offer+' · заказов: '+rub(sum(slice(s.grid.orders)));
+   button.onclick=()=>{showGlue(false);goSku(s.offer);};
+   row.append(button);
+   members.append(row);
+  }
+  group.append(heading,members);
+  host.append(group);
+ }
+}
+function showGlue(open){
+ $('gluePanel').hidden=!open;
+ $('reportPanel').hidden=open;
+ for(const [id,on] of [['glueTab',open],['reportTab',!open]]){
+  const link=$(id);
+  link.classList.toggle('on',on);
+  if(on)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ render();
+ if(!open&&HASE)[cOrd,cMarg,cAd].forEach(chart=>chart.resize());
+}
 function render(){
+ const [start,end]=rangeIdx();
+ $('perFrom').value=String(start);
+ $('perTo').value=String(end);
+ $('perMonth').value=RA===null?'':([...monthRanges].find(([,range])=>range[0]===start&&range[1]===end)?.[0]||'');
+ document.querySelectorAll('#vperiod button').forEach(b=>b.classList.toggle('on',RA===null&&b.dataset.p===String(PER)));
+ if(!$('gluePanel').hidden){renderGlue();return;}
  document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));
- document.querySelectorAll('#vperiod button').forEach(b=>b.classList.toggle('on',b.dataset.p===String(PER)));
  const c=cur(); const s=c.sku;
  if(MODE==='select'&&!SEL.length){
   $('verdict').innerHTML='<div class="card" style="padding:15px 18px;margin-bottom:14px;color:#8a94b0">Отметь артикулы выше — покажу их сводную таблицу и графики <b style="color:#e8ecf6">вместе</b>.</div>';
@@ -1085,15 +1163,23 @@ function render(){
 window.goSku=offer=>{MODE='article';ENT=offer;try{localStorage.setItem('oz_rnp_last',offer);history.replaceState(null,'','#art='+encodeURIComponent(offer));}catch(e){}fillSel();mBtns();render();scrollTo({top:0,behavior:'smooth'});};
 function mBtns(){$('vmode').innerHTML=MODES.map(([k,t])=>`<button data-m="${k}" class="${k===MODE?'on':''}" onclick="setMode('${k}')">${t}</button>`).join('');
  $('vperiod').innerHTML=PERS.map(([k,t])=>`<button data-p="${k}" class="${(RA===null&&String(k)===String(PER))?'on':''}" onclick="setPer('${k}')">${t}</button>`).join('');
- buildRange();}
+}
 function buildRange(){
  const fs=$('perFrom'), ts=$('perTo'); if(!fs||!ts)return;
- const [a,b]=rangeIdx();
- const opts=ALLD.map((d,i)=>`<option value="${i}">${dayLab(d)}</option>`).join('');
- fs.innerHTML=opts; ts.innerHTML=opts; fs.value=String(a); ts.value=String(b);
+ const opts=ALLD.map((d,i)=>`<option value="${i}">${dayLab(d)}.${d.slice(0,4)}</option>`).join('');
+ fs.innerHTML=opts; ts.innerHTML=opts;
+ const month=$('perMonth');
+ month.append(new Option('Выбрать месяц',''));
+ for(const key of [...monthRanges.keys()].reverse()){
+  month.append(new Option(monthFormat.format(new Date(key+'-01T00:00:00Z')),key));
+ }
+ month.onchange=()=>{
+  const range=monthRanges.get(month.value);
+  if(range){[RA,RB]=range;render();}
+ };
  fs.onchange=()=>{RA=+fs.value; RB=Math.max(+fs.value,+ts.value); render();};
  ts.onchange=()=>{RB=+ts.value; RA=Math.min(+fs.value,+ts.value); render();};
- const all=$('perAll'); if(all)all.onclick=()=>{RA=0; RB=ALLD.length-1; render();};}
+ const all=$('perAll'); if(all)all.onclick=()=>setPer('all');}
 // размер ↔ артикул: при смене вида остаёмся на ТОМ ЖЕ товаре (26.09.2026). Раньше «Размер» открывал
 // последний/самый заказываемый размер кабинета, а «Артикул» после размера — первую модель списка
 const modelOf=off=>{const x=D.sku.find(s=>s.offer===off);return x?(x.model_label||x.offer):null;};
@@ -1128,10 +1214,12 @@ try{const H=location.hash||'',q=k=>decodeURIComponent((H.match(new RegExp('[#&]'
  if(!ENT&&MODE==='sklejka'){const lm=localStorage.getItem('oz_rnp_model');if(lm&&MODELS[lm])ENT=lm;}}catch(e){}
 if(!ENT)ENT=defArt();
 if(MODE==='sklejka'&&!MODELS[ENT]&&modelOf(ENT))ENT=modelOf(ENT);
-fillSel();mBtns();render();
+$('glueTab').onclick=e=>{e.preventDefault();showGlue(true);};
+$('reportTab').onclick=e=>{e.preventDefault();showGlue(false);};
+fillSel();mBtns();buildRange();render();
 </script><script>document.querySelectorAll('a.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script><script>/* 26.11.2026: «Главная» открывает общие цифры кабинета (вид «Весь кабинет»), а не пустую ссылку */
 (()=>{const a=[...document.querySelectorAll('.nav a')].find(x=>x.textContent.trim()==='Главная');if(!a)return;
- a.addEventListener('click',e=>{e.preventDefault();const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Весь кабинет');if(b){b.click();scrollTo({top:0,behavior:'smooth'});}});})();
+ a.addEventListener('click',e=>{e.preventDefault();const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Весь кабинет');if(b){showGlue(false);b.click();scrollTo({top:0,behavior:'smooth'});}});})();
 </script><style>
 .phed{margin:0 0 12px}
 .phed>button,.phbar button,.phkeys button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink,#e8ecf6);background:#161c37;border:1px solid #2a3450;border-radius:10px;padding:7px 12px;cursor:pointer}

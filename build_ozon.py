@@ -11,11 +11,15 @@ from rnp_site_lib import label_size, postings_day, accruals_day, msk_day, MSK
 import margin_extra
 import journal
 
-NDAYS, BR_LAG, BR_WIN = 30, 12, 21          # окно таблицы; % выкупа и логистика — по закрытым заказам старше 12 дн за 21 день
+BR_LAG, BR_WIN = 12, 21  # % выкупа и логистика — по закрытым заказам старше 12 дн за 21 день
 now_msk = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + MSK
 DATE = sys.argv[1] if len(sys.argv) > 1 else (now_msk.date() - dt.timedelta(days=1)).isoformat()
 d1 = dt.date.fromisoformat(DATE)
-days = [(d1 - dt.timedelta(days=NDAYS - 1 - i)).isoformat() for i in range(NDAYS)]
+previous_month = (d1.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+window_start = min(previous_month, d1 - dt.timedelta(days=29))
+NDAYS = (d1 - window_start).days + 1
+days = [(window_start + dt.timedelta(days=i)).isoformat() for i in range(NDAYS)]
+last30 = set(days[-30:])
 DI = {d: i for i, d in enumerate(days)}
 CACHE = H / 'cache'
 SET = json.loads((H / 'settings.json').read_text(encoding='utf-8'))
@@ -67,12 +71,15 @@ log('товаров', len(info), '| цен', len(prices), '| остатков', 
 # ---------- воронка и заказы по дням (Аналитика Ozon) ----------
 MET = ['ordered_units', 'revenue', 'hits_view', 'session_view', 'hits_view_pdp', 'session_view_pdp', 'hits_tocart', 'hits_tocart_pdp', 'position_category']
 FK = ['orders', 'rub', 'fv', 'fs', 'fpv', 'fps', 'fc', 'fcp', 'fpos']
-AN = collections.defaultdict(dict); off = 0
-while True:
-    j = A.seller('/v1/analytics/data', {'date_from': days[0], 'date_to': days[-1], 'metrics': MET, 'dimension': ['sku', 'day'], 'limit': 1000, 'offset': off})['result']
-    for r in j['data']: AN[int(r['dimensions'][0]['id'])][r['dimensions'][1]['id']] = dict(zip(FK, r['metrics']))
-    if len(j['data']) < 1000: break
-    off += 1000
+AN = collections.defaultdict(dict)
+date_windows = [(batch[0], batch[-1]) for batch in chunks(days, 30)]
+for start, end in date_windows:
+    off = 0
+    while True:
+        j = A.seller('/v1/analytics/data', {'date_from': start, 'date_to': end, 'metrics': MET, 'dimension': ['sku', 'day'], 'limit': 1000, 'offset': off})['result']
+        for r in j['data']: AN[int(r['dimensions'][0]['id'])][r['dimensions'][1]['id']] = dict(zip(FK, r['metrics']))
+        if len(j['data']) < 1000: break
+        off += 1000
 log('аналитика: SKU', len(AN))
 
 # ---------- поиск: «Запросы моего товара» (/v1/analytics/product-queries) по дням ----------
@@ -180,7 +187,9 @@ L_dir = -sum(BAL[d].get('logistics', 0) for d in days)
 L_rev = -sum(BAL[d].get('reverse_logistics', 0) + BAL[d].get('partner_returns_cancellations_processing', 0) + BAL[d].get('decompensation_and_return_to_warehouse', 0) for d in days)
 
 # ---------- реклама (Performance API) ----------
-rows = A.perf('/api/client/statistics/daily/json', params={'dateFrom': days[0], 'dateTo': days[-1]})['rows']
+rows = []
+for start, end in date_windows:
+    rows.extend(A.perf('/api/client/statistics/daily/json', params={'dateFrom': start, 'dateTo': end})['rows'])
 CL = {c['id']: c for c in A.perf('/api/client/campaign')['list']}
 need = {r['id'] for r in rows if num(r['moneySpent']) or int(num(r['views'])) or int(num(r['orders']))}
 OBJ = {}
@@ -188,26 +197,30 @@ for cid in need:
     try: OBJ[cid] = [int(o['id']) for o in A.perf(f'/api/client/campaign/{cid}/objects')['list']]
     except Exception: OBJ[cid] = []
 BYSKU = {}
-def sku_report(ids):
-    u = A.perf('/api/client/statistics/json', {'campaigns': ids, 'dateFrom': days[0], 'dateTo': days[-1], 'groupBy': 'DATE'})['UUID']
+def sku_report(ids, start, end):
+    u = A.perf('/api/client/statistics/json', {'campaigns': ids, 'dateFrom': start, 'dateTo': end, 'groupBy': 'DATE'})['UUID']
     for _ in range(90):
         st = A.perf(f'/api/client/statistics/{u}').get('state')
         if st == 'OK': break
         if st == 'ERROR': raise RuntimeError('отчёт Ozon с ошибкой')
         time.sleep(5)
+    else:
+        raise RuntimeError('отчёт Ozon не готов')
     rep = json.loads(A.perf('/api/client/statistics/report', params={'UUID': u}, raw=True).decode('utf-8'))
     if 'report' in rep: rep = {ids[0]: rep}
     for cid, body in rep.items():
-        m = BYSKU.setdefault(cid, {})
+        m = BYSKU.setdefault(cid, {}).setdefault((start, end), {})
         for x in (body.get('report') or {}).get('rows', []):
             d = dt.datetime.strptime(x['date'], '%d.%m.%Y').date().isoformat()
             a = m.setdefault((d, int(x['sku'])), [0.0, 0, 0, 0, 0.0])
             a[0] += num(x.get('moneySpent')); a[1] += int(num(x.get('views'))); a[2] += int(num(x.get('clicks')))
             a[3] += int(num(x.get('orders'))); a[4] += num(x.get('ordersMoney'))
-multi = sorted({cid for cid in need if len(OBJ.get(cid) or []) > 1})
-for c in chunks(multi, 10):
-    try: sku_report(c)
-    except Exception as e: log('отчёт по товарам не получен:', str(e)[:200])
+window_by_day = {day: window for batch, window in zip(chunks(days, 30), date_windows) for day in batch}
+for start, end in date_windows:
+    multi = sorted({r['id'] for r in rows if start <= r['date'] <= end and len(OBJ.get(r['id'], [])) > 1})
+    for c in chunks(multi, 10):
+        try: sku_report(c, start, end)
+        except Exception as e: log('отчёт по товарам не получен:', str(e)[:200])
 ADS = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0, 0, 0, 0.0]))  # sku -> день -> [₽, показы, клики, заказы, выручка]
 ADD = {d: {'spent': 0.0, 'views': 0, 'clicks': 0, 'orders': 0, 'ordrub': 0.0} for d in days}
 nosku = collections.defaultdict(float)   # расход кампаний без товаров — раскладываем по заказам дня
@@ -218,8 +231,9 @@ for r in rows:
     a = ADD[d]; a['spent'] += sp; a['views'] += vw; a['clicks'] += ck; a['orders'] += od; a['ordrub'] += om
     sk = OBJ.get(cid) or []
     if not sk: nosku[d] += sp; continue
-    if len(sk) > 1 and cid in BYSKU:
-        for (dd, s), v in BYSKU[cid].items():
+    report = BYSKU.get(cid, {}).get(window_by_day[d])
+    if report is not None:
+        for (dd, s), v in report.items():
             if dd == d:
                 b = ADS[s][d]
                 for i in range(5): b[i] += v[i]
@@ -289,7 +303,8 @@ for d, rr in REAL.items():
     for r in rr or []:
         if r['q']:
             a = RS[r['sku']][d]; a[0] += r['q']; a[1] += r['sp'] * r['q']; a[2] += r['cli']; a[3] += r['fee']; a[4] += r['tot']
-cab_cli = sum(a[2] for v in RS.values() for a in v.values()); cab_sel = sum(a[1] for v in RS.values() for a in v.values())
+cab_cli = sum(a[2] for v in RS.values() for day, a in v.items() if day in last30)
+cab_sel = sum(a[1] for v in RS.values() for day, a in v.items() if day in last30)
 CAB_CK = cab_cli / cab_sel if cab_sel else 1.0
 
 # логистика по ФАКТУ начислений Ozon (/v1/finance/accrual/by-day): всё, что списано по отправлению (туда, последняя миля,
@@ -328,7 +343,9 @@ for x in info:
     bo, bv = BR.get(sku, [0, 0])
     if bo >= 10 and bv >= 3: br, br_src = round(bv / bo * 100, 1), 'факт SKU'
     else: br, br_src = CAB_BR, 'факт кабинета'
-    sv = RS.get(sku, {}); q30 = sum(a[0] for a in sv.values()); sel30 = sum(a[1] for a in sv.values()); cli30 = sum(a[2] for a in sv.values())
+    sv = RS.get(sku, {})
+    recent = [a for day, a in sv.items() if day in last30]
+    q30 = sum(a[0] for a in recent); sel30 = sum(a[1] for a in recent); cli30 = sum(a[2] for a in recent)
     ck = round(cli30 / sel30, 4) if sel30 and q30 >= 5 else round(CAB_CK, 4)
     if PRICE_TAX: ck = 1.0
     seb = SEB.get(offer) or SEB.get(label)
@@ -391,7 +408,7 @@ for x in info:
             g['marg'][i] = round(sum([mu_at(a[1] / a[0]) * a[0]]) if a and a[0] else 0)
     fin = None
     if q30:
-        fee30 = sum(a[3] for a in sv.values()); tot30 = sum(a[4] for a in sv.values())
+        fee30 = sum(a[3] for a in recent); tot30 = sum(a[4] for a in recent)
         fin = {'qty': q30, 'commPct': round(fee30 / sel30 * 100, 1) if sel30 else None, 'comm': round(fee30 / q30),
                'payout': round(tot30 / q30), 'soinvest': round((1 - cli30 / sel30) * 100, 1) if sel30 else None}
     o14 = sum(g['orders'][-14:])
@@ -401,7 +418,7 @@ for x in info:
                  'grid': g, 'rating': RATING.get(sku), 'unit': u, 'returns14': sum(g['returns'][-14:]),
                  'model': (x.get('model_info') or {}).get('model_id'), 'model_label': label, 'category': ((x.get('name') or '').split() or [''])[0], 'size': size,
                  'dims': DIMS.get(x['id'])})   # [длина, ширина, высота мм, вес г]
-# в РНП показываем то, что живёт: есть остаток, заказы за 30 дней или не архив
+# в РНП показываем то, что живёт: есть остаток, заказы за доступный период или не архив
 skus = [s for s in skus if not s['archived'] or s['fbo'] or sum(s['grid']['orders'])]
 
 other_rate, other_total = margin_extra.apply(skus, days, BAL)

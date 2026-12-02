@@ -535,6 +535,8 @@ def collect_ozon_promos(catalog, as_of):
                     website = item.get('website_prices') or {}
                     rows.append({'offer': suit['offer'], 'name': suit['name'], 'sku': suit['sku'],
                                  'action': action.get('title') or 'Акция Ozon',
+                                 'action_id': action['id'], 'pid': item['id'],
+                                 'voucher': bool(action.get('is_voucher_action')), 'ends_ms': int(end.timestamp()*1000),
                                  'ends': end.astimezone(dt.timezone(MSK)).strftime('%d.%m.%Y %H:%M'),
                                  'action_price': promo_money(item.get('action_price')),
                                  'buyer_price': promo_money(website.get('price'))})

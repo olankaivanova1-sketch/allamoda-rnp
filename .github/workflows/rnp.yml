@@ -35,6 +35,7 @@ jobs:
           OZON_PERF_CLIENT_ID: ${{ secrets.OZON_PERF_CLIENT_ID }}
           OZON_PERF_CLIENT_SECRET: ${{ secrets.OZON_PERF_CLIENT_SECRET }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          RNP_ACCESS_PASSWORD: ${{ secrets.RNP_ACCESS_PASSWORD }}
           SEB_CSV: ${{ secrets.SEB_CSV }}
       - if: steps.rnp.outputs.ready == 'yes'
         uses: actions/upload-pages-artifact@v3

@@ -437,6 +437,8 @@ vykprub = [round(sum(s['grid']['vykp'][i] * s['grid']['chek'][i] for s in skus))
 cab_ad = [round(ADD[d]['spent'], 2) for d in days]
 cab = {'orders': col('orders'), 'ordrub': col('rub'), 'vyk': col('vyk'), 'vykrub': col('vykrub'), 'cancel': col('cancel'), 'ad': cab_ad,
        'vykf': colnull('vykf'), 'vykfrub': colnull('vykfrub'), 'vykprub': vykprub,
+       'logistics': [round(-sum(BAL[d].get(k, 0) for k in ('logistics', 'reverse_logistics',
+                     'partner_returns_cancellations_processing', 'decompensation_and_return_to_warehouse')), 2) for d in days],
        'drr': [round(a / v * 100, 1) if v else None for a, v in zip(cab_ad, vykprub)]}
 totals = {'orders': sum(cab['orders']), 'ordrub': round(sum(cab['ordrub'])), 'vyk': sum(cab['vyk']), 'vykrub': round(sum(cab['vykrub'])),
           'vykf': sum(v or 0 for v in cab['vykf']), 'vykfrub': round(sum(v or 0 for v in cab['vykfrub'])), 'cancel': sum(cab['cancel']),

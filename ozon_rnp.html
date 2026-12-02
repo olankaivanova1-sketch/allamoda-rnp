@@ -260,13 +260,36 @@ details.chk[open] summary::before{transform:rotate(90deg)}
 #glueList summary{cursor:pointer;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 #glueList li{margin:7px 0}
 #glueList li button{white-space:normal;text-align:left;overflow-wrap:anywhere}
-</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="rnp.html" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="rnp.html" class="on" id="reportTab" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#cabinet" id="cabinetTab">Кабинет</a><a href="#skleyki" id="glueTab">Склейки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
+#unitControls[hidden],#unitWrap[hidden]{display:none}
+#unitSearch{min-width:min(240px,100%);font-size:14px}
+#unitWrap{max-height:68vh;overflow:auto}
+#unitTable th,#unitTable td{padding:8px 12px;min-width:110px}
+#unitTable thead th{position:sticky;top:0;z-index:2;white-space:normal}
+#unitTable th:first-child,#unitTable td:first-child{position:sticky;left:0;background:var(--card2);min-width:180px}
+#unitTable thead th:first-child{z-index:3}
+#unitTable td:first-child,#unitTable td:nth-child(2){text-align:left}
+#unitTable td:nth-child(2){min-width:220px;white-space:normal}
+#unitPanel .cap a{color:#a5b4fc}
+</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="rnp.html" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="rnp.html" class="on" id="reportTab" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#cabinet" id="cabinetTab">Кабинет</a><a href="#skleyki" id="glueTab">Склейки</a><a href="#unit" id="unitTab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
 <div class="sub" id="cabsub">Кабинет ALLAMODA · валюта ₽</div>
-<div class="pick" style="margin-bottom:9px"><span class="plbl">Период:</span><span class="horiz" id="vperiod"></span>
+<div class="pick" id="reportPeriod" style="margin-bottom:9px"><span class="plbl">Период:</span><span class="horiz" id="vperiod"></span>
 <label class="plbl" for="perMonth">Месяц</label><select id="perMonth" class="rng"></select><span class="plbl">Даты</span><select id="perFrom" class="rng" aria-label="Начало периода"></select><span class="rngdash">—</span><select id="perTo" class="rng" aria-label="Конец периода"></select><button id="perAll" class="rngbtn" type="button">Весь период</button></div>
 <section class="card" id="gluePanel" hidden aria-labelledby="glueHeading">
  <h3 id="glueHeading">Склейки Ozon</h3>
  <div id="glueList"></div>
+</section>
+<section class="card" id="unitPanel" hidden aria-labelledby="unitHeading">
+ <h2 id="unitHeading">Юнит-экономика Ozon</h2>
+ <div class="pick" id="unitControls" hidden>
+  <label class="plbl" for="unitSearch">Артикул или название</label>
+  <input type="search" id="unitSearch" class="rng" autocomplete="off">
+  <span id="unitCount" class="mut" role="status"></span>
+ </div>
+ <div id="unitEmpty" class="mut" role="status"></div>
+ <div class="gridwrap" id="unitWrap" hidden tabindex="0" role="region" aria-label="Таблица юнит-экономики Ozon">
+  <table class="gridtbl" id="unitTable"><thead></thead><tbody></tbody></table>
+ </div>
+ <p class="cap"><a href="https://docs.google.com/spreadsheets/d/12C9J9wrNg-nHQf_X64L0zaXzUgAN3GiOKWa8XysGyn8/edit?gid=1750368054#gid=1750368054" target="_blank" rel="noopener">Лист «ЮНИТ Ozon» в Google Таблицах</a></p>
 </section>
 <div id="reportPanel">
 <h2 id="cabinetHeading" hidden>Показатели кабинета</h2>
@@ -1117,6 +1140,39 @@ function renderGlue(){
   host.append(group);
  }
 }
+function renderUnit(){
+ const source=D.unit_ozon;
+ const table=$('unitTable');
+ const head=table.tHead;
+ const body=table.tBodies[0];
+ const status=$('unitEmpty');
+ const controls=$('unitControls');
+ const wrap=$('unitWrap');
+ if(!source){
+  status.textContent='Данные листа «ЮНИТ Ozon» недоступны в этой сборке.';
+  return;
+ }
+ const query=$('unitSearch').value.trim().toLocaleLowerCase('ru');
+ const rows=source.rows.filter(row=>row.slice(0,2).some(value=>value.toLocaleLowerCase('ru').includes(query)));
+ if(!head.rows.length){
+  const header=head.insertRow();
+  for(const name of source.columns){
+   const cell=document.createElement('th');
+   cell.scope='col';
+   cell.textContent=name;
+   header.append(cell);
+  }
+ }
+ body.replaceChildren();
+ for(const values of rows){
+  const row=body.insertRow();
+  for(const value of values)row.insertCell().textContent=value||'—';
+ }
+ controls.hidden=false;
+ wrap.hidden=!rows.length;
+ status.textContent=rows.length?'':'Строки не найдены.';
+ $('unitCount').textContent=rows.length+' из '+source.rows.length;
+}
 let tab='report', savedReport=null;
 function openTab(next){
  if(next===tab)return;
@@ -1129,22 +1185,25 @@ function openTab(next){
  }
  tab=next;
  $('gluePanel').hidden=tab!=='glue';
- $('reportPanel').hidden=tab==='glue';
+ $('unitPanel').hidden=tab!=='unit';
+ $('reportPeriod').style.display=tab==='unit'?'none':'';
+ $('reportPanel').hidden=tab==='glue'||tab==='unit';
  $('cabinetHeading').hidden=tab!=='cabinet';
  // Стили .pick задают display, поэтому видимость переключается явно.
  for(const id of ['reportView','reportProduct'])$(id).style.display=tab==='cabinet'?'none':'';
- for(const name of ['glue','report','cabinet']){
+ for(const name of ['glue','report','cabinet','unit']){
   const link=$(name+'Tab');
   link.classList.toggle('on',name===tab);
   if(name===tab)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  }
  if(next==='cabinet'||leavingCabinet){fillSel();mBtns();}
- if(next==='glue')$('hdrGhost').style.display='none';
+ if(next==='glue'||next==='unit')$('hdrGhost').style.display='none';
  render();
- if(next!=='glue'&&HASE)[cOrd,cMarg,cAd].forEach(chart=>chart.resize());
+ if(!$('reportPanel').hidden&&HASE)[cOrd,cMarg,cAd].forEach(chart=>chart.resize());
 }
 function render(){
+ if(tab==='unit'){renderUnit();return;}
  const [start,end]=rangeIdx();
  $('perFrom').value=String(start);
  $('perTo').value=String(end);
@@ -1235,12 +1294,14 @@ try{const H=location.hash||'',q=k=>decodeURIComponent((H.match(new RegExp('[#&]'
  if(!ENT&&MODE==='sklejka'){const lm=localStorage.getItem('oz_rnp_model');if(lm&&MODELS[lm])ENT=lm;}}catch(e){}
 if(!ENT)ENT=defArt();
 if(MODE==='sklejka'&&!MODELS[ENT]&&modelOf(ENT))ENT=modelOf(ENT);
-for(const name of ['glue','report','cabinet']){
+for(const name of ['glue','report','cabinet','unit']){
  $(name+'Tab').onclick=e=>{e.preventDefault();openTab(name);scrollTo({top:0});};
 }
+$('unitSearch').oninput=renderUnit;
 fillSel();mBtns();buildRange();
 if(location.hash==='#cabinet')openTab('cabinet');
 else if(location.hash==='#skleyki')openTab('glue');
+else if(location.hash==='#unit')openTab('unit');
 else render();
 </script><script>document.querySelectorAll('a.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script><script>/* 26.11.2026: «Главная» открывает общие цифры кабинета (вид «Весь кабинет»), а не пустую ссылку */
 (()=>{const a=[...document.querySelectorAll('.nav a')].find(x=>x.textContent.trim()==='Главная');if(!a)return;

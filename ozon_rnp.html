@@ -272,12 +272,21 @@ details.chk[open] summary::before{transform:rotate(90deg)}
 #unitPanel .cap a{color:#a5b4fc}
 #promoControls[hidden],#promoWrap[hidden]{display:none}
 #promoSearch{font-size:14px;min-width:min(250px,100%)}
-#promoTable th,#promoTable td{padding:10px 12px;vertical-align:top}
-#promoTable td:nth-child(n+3){white-space:nowrap}
-#promoTable td:nth-child(-n+2){text-align:left;white-space:normal;min-width:180px}
-#promoTable td:last-child{font-weight:700}
-#promoTable a{color:#a5b4fc}
-#promoTable small{display:block;color:var(--mut);margin-top:4px}
+#promoWrap[hidden],#promoCredentials[hidden]{display:none}
+.promo-group{margin:18px 0 24px}
+.promo-group h3{margin-bottom:4px}
+.promo-group>p{color:var(--mut);font-size:14px;margin-bottom:8px}
+.promo-table th,.promo-table td{padding:10px 12px;vertical-align:top}
+.promo-table td:nth-child(n+2){white-space:nowrap}
+.promo-table td:first-child{text-align:left;white-space:normal;min-width:180px}
+.promo-table a{color:#a5b4fc}
+.promo-table small{display:block;color:var(--mut);margin-top:4px}
+#promoPriceDialog{width:min(480px,calc(100% - 24px));max-height:90vh;overflow:auto;margin:auto;padding:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+#promoPriceDialog::backdrop{background:rgba(5,8,20,.68)}
+#promoPriceForm,#promoCredentials{display:grid;gap:10px}
+#promoPriceDialog input{width:100%;padding:8px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+#promoPriceDialog button:disabled{opacity:.5;cursor:default}
+#promoPriceMessage,#promoUpdateStatus{color:var(--warn);font-size:14px}
 #promoStatus{margin:6px 0 12px}
 .unit-edit{display:block;margin-top:6px}
 #unitTable tr.unit-scenario td:nth-child(4){color:var(--pos);font-weight:700}
@@ -333,12 +342,30 @@ details.chk[open] summary::before{transform:rotate(90deg)}
   <span id="promoCount" class="mut" role="status"></span>
  </div>
  <p id="promoStatus" class="mut" role="status"></p>
- <div class="gridwrap" id="promoWrap" hidden tabindex="0" role="region" aria-label="Цены костюмов в акциях Ozon">
-  <table class="gridtbl" id="promoTable">
-   <thead><tr><th scope="col">Костюм</th><th scope="col">Акция</th><th scope="col">Цена по акции</th><th scope="col">Цена для покупателя</th></tr></thead>
-   <tbody></tbody>
-  </table>
- </div>
+ <p id="promoUpdateStatus" role="status"></p>
+ <div id="promoWrap" hidden></div>
+ <dialog id="promoPriceDialog" aria-labelledby="promoPriceTitle">
+  <form id="promoPriceForm">
+   <h3 id="promoPriceTitle">Изменить цену в Ozon</h3>
+   <p id="promoPriceItem"></p>
+   <div id="promoCredentials" hidden>
+    <label for="promoClient">Client ID</label>
+    <input id="promoClient" inputmode="numeric" autocomplete="off">
+    <label for="promoKey">Ключ Seller API с правом изменять акции</label>
+    <input id="promoKey" type="password" autocomplete="off">
+    <button class="rngbtn" type="button" id="promoConnect">Подключить Ozon</button>
+   </div>
+   <label for="promoPriceInput">Новая цена по акции</label>
+   <input id="promoPriceInput" inputmode="decimal" autocomplete="off" required disabled>
+   <p id="promoPriceLimit" class="cap"></p>
+   <p class="cap">Для бустинга изменение может затронуть предельную цену карточки и другие акции товара.</p>
+   <p id="promoPriceMessage" role="status"></p>
+   <div class="pick">
+    <button class="rngbtn on" type="submit" id="promoPriceSave" disabled>Сохранить в Ozon</button>
+    <button class="rngbtn" type="button" id="promoPriceCancel">Закрыть</button>
+   </div>
+  </form>
+ </dialog>
 </section>
 <div id="reportPanel">
 <h2 id="cabinetHeading" hidden>Показатели кабинета</h2>
@@ -1318,6 +1345,12 @@ function promoPrice(money){
  if(!money)return '—';
  return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(money.amount)+' '+(money.currency==='RUB'?'₽':money.currency);
 }
+function promoEl(tag,text){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ return el;
+}
+const promoPriceState={item:null,trigger:null,live:null,key:null,busy:false};
 function renderPromos(){
  const data=D.ozon_promos;
  const status=$('promoStatus');
@@ -1326,37 +1359,226 @@ function renderPromos(){
   return;
  }
  const query=$('promoSearch').value.trim().toLocaleLowerCase('ru');
- const rows=data.rows.filter(row=>[row.offer,row.name,row.action].some(value=>String(value||'').toLocaleLowerCase('ru').includes(query)))
-  .sort((a,b)=>abc(a.offer,b.offer)||abc(a.action,b.action));
- const tbody=$('promoTable').tBodies[0];
- tbody.replaceChildren();
+ const groups=new Map();
+ const rows=data.rows.filter(row=>!row.removed&&[row.offer,row.name,row.action].some(value=>String(value||'').toLocaleLowerCase('ru').includes(query)));
+ const host=$('promoWrap');
+ host.replaceChildren();
  for(const item of rows){
-  const row=tbody.insertRow();
-  const product=row.insertCell();
-  if(/^\d+$/.test(String(item.sku))){
-   const link=document.createElement('a');
-   link.href='https://www.ozon.ru/product/'+item.sku+'/';
-   link.target='_blank';
-   link.rel='noopener';
-   link.textContent=item.offer;
-   product.append(link);
-  }else product.textContent=item.offer;
-  const name=document.createElement('small');
-  name.textContent=item.name||'';
-  product.append(name);
-  const action=row.insertCell();
-  action.textContent=item.action;
-  const ends=document.createElement('small');
-  ends.textContent='До '+item.ends+' МСК';
-  action.append(ends);
-  row.insertCell().textContent=promoPrice(item.action_price);
-  row.insertCell().textContent=promoPrice(item.buyer_price);
+  const id=item.action_id??item.action;
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push(item);
+ }
+ for(const items of groups.values()){
+  const group=promoEl('section');
+  group.className='promo-group';
+  const first=items[0];
+  group.append(promoEl('h3',first.action),promoEl('p','До '+first.ends+' МСК · товаров: '+items.length));
+  const wrap=promoEl('div');
+  wrap.className='gridwrap';
+  wrap.tabIndex=0;
+  wrap.setAttribute('role','region');
+  wrap.setAttribute('aria-label',first.action);
+  const table=promoEl('table');
+  table.className='gridtbl promo-table';
+  const header=table.createTHead().insertRow();
+  for(const label of ['Костюм','Цена по акции','Цена для покупателя','Действие']){
+   const cell=promoEl('th',label);
+   cell.scope='col';
+   header.append(cell);
+  }
+  const body=table.createTBody();
+  for(const item of items.sort((a,b)=>abc(a.offer,b.offer))){
+   const row=body.insertRow();
+   const product=row.insertCell();
+   if(/^\d+$/.test(String(item.sku))){
+    const link=promoEl('a',item.offer);
+    link.href='https://www.ozon.ru/product/'+item.sku+'/';
+    link.target='_blank';
+    link.rel='noopener';
+    product.append(link);
+   }else product.textContent=item.offer;
+   product.append(promoEl('small',item.name||''));
+   row.insertCell().textContent=promoPrice(item.action_price);
+   row.insertCell().textContent=promoPrice(item.buyer_price);
+   const edit=promoEl('button','Изменить цену');
+   edit.type='button';
+   edit.className='rngbtn';
+   edit.dataset.promoRow=item.action_id+'-'+item.pid;
+   edit.setAttribute('aria-label','Изменить цену · '+item.offer+' · '+item.action);
+   edit.disabled=!item.action_id||!item.pid;
+   edit.onclick=()=>openPromoPrice(item,edit);
+   row.insertCell().append(edit);
+  }
+  wrap.append(table);
+  group.append(wrap);
+  host.append(group);
  }
  $('promoControls').hidden=!data.rows.length;
- $('promoWrap').hidden=!rows.length;
- $('promoCount').textContent=rows.length+' из '+data.rows.length;
+ host.hidden=!rows.length;
+ $('promoCount').textContent=groups.size+' акций · '+rows.length+' позиций';
  const empty=rows.length?'':(query?'По запросу ничего не найдено. ':(data.status==='ok'?'Сейчас нет костюмов в активных акциях. ':''));
- status.textContent=empty+(data.status==='partial'?'Часть акций не загрузилась. ':'')+'Обновлено '+data.asof+' МСК.';
+ status.textContent=empty+(data.status==='partial'?'Часть акций не загрузилась. ':'')+'Данные отчёта на '+data.asof+' МСК.';
+}
+function promoExistingKey(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('allamoda_oz_photo_key')||'null');
+  return saved&&saved.cid&&saved.key?saved:null;
+ }catch(e){return null;}
+}
+async function promoRequest(credentials,path,body){
+ const response=await fetch('https://api-seller.ozon.ru'+path,{
+  method:'POST',credentials:'omit',signal:AbortSignal.timeout(20000),
+  headers:{'Client-Id':credentials.cid,'Api-Key':credentials.key,'Content-Type':'application/json'},
+  body:JSON.stringify(body)
+ });
+ const result=await response.json().catch(()=>({}));
+ if(response.status===401||response.status===403)throw new Error('Ozon не разрешил операцию. Проверьте Client ID и права API-ключа на акции.');
+ if(!response.ok)throw new Error('Ozon: '+(result.message||response.status));
+ return result;
+}
+function promoLiveMoney(money){
+ const amount=Number(money?.amount);
+ return Number.isFinite(amount)&&amount>0?{amount,currency:money.currency||'RUB'}:null;
+}
+async function promoFind(credentials,item){
+ let cursor='';
+ const seen=new Set();
+ do{
+  const result=await promoRequest(credentials,'/v2/actions/products',{action_id:item.action_id,limit:100,last_id:cursor});
+  if(!Array.isArray(result.products))throw new Error('Ozon не передал список товаров акции.');
+  const product=result.products.find(p=>String(p.id)===String(item.pid));
+  if(product)return product;
+  cursor=result.last_id||'';
+  if(!result.products.length)return null;
+  if(cursor&&seen.has(cursor))throw new Error('Ozon повторил страницу списка товаров.');
+  seen.add(cursor);
+ }while(cursor);
+ return null;
+}
+function promoFormBusy(on){
+ promoPriceState.busy=on;
+ $('promoPriceCancel').disabled=on;
+ $('promoConnect').disabled=on;
+ $('promoPriceSave').disabled=on||!promoPriceState.live;
+ $('promoPriceInput').disabled=on||!promoPriceState.live;
+}
+function openPromoPrice(item,trigger){
+ Object.assign(promoPriceState,{item,trigger,live:null});
+ $('promoPriceItem').textContent=item.offer+' · '+item.action;
+ $('promoPriceInput').value='';
+ $('promoPriceLimit').textContent='';
+ $('promoPriceMessage').textContent='';
+ $('promoKey').value='';
+ const key=promoPriceState.key||promoExistingKey();
+ $('promoClient').value=key?.cid||'';
+ $('promoCredentials').hidden=!!key;
+ promoFormBusy(false);
+ $('promoPriceDialog').showModal();
+ if(key)loadPromoPrice(key);
+}
+async function loadPromoPrice(key){
+ const state=promoPriceState;
+ state.live=null;
+ promoFormBusy(true);
+ $('promoPriceMessage').textContent='Проверяю текущую цену и лимит в Ozon…';
+ try{
+  if(Date.now()>=state.item.ends_ms)throw new Error('Эта акция уже закончилась.');
+  const current=await promoFind(key,state.item);
+  const limit=promoLiveMoney(current?.max_action_price);
+  const price=promoLiveMoney(current?.action_price);
+  if(!current||current.is_quarantined)throw new Error('Товар больше не участвует в этой акции.');
+  if(!price||!limit||limit.currency!==price.currency)throw new Error('Ozon не передал текущую цену или лимит акции.');
+  if(state.item.voucher&&(!/^\d+$/.test(String(current.stock))||!Number.isSafeInteger(Number(current.stock))))throw new Error('Ozon не передал количество товара в акции с промокодом.');
+  state.live={price,limit,stock:current.stock};
+  state.key=key;
+  $('promoCredentials').hidden=true;
+  $('promoPriceInput').value=String(price.amount).replace('.',',');
+  $('promoPriceLimit').textContent='Сейчас '+promoPrice(price)+' · максимум '+promoPrice(limit);
+  $('promoPriceMessage').textContent='';
+ }catch(e){
+  $('promoPriceMessage').textContent=e.message;
+  $('promoCredentials').hidden=false;
+ }finally{promoFormBusy(false);}
+}
+function promoChangeBody(item,live,value){
+ const raw=value.trim().replace(/\s/g,'').replace(',','.');
+ if(!/^\d+(?:\.\d{1,2})?$/.test(raw))throw new Error('Введите положительную цену с точностью до копеек.');
+ const amount=Number(raw);
+ if(!Number.isFinite(amount)||amount<=0||amount>live.limit.amount)throw new Error('Цена должна быть больше нуля и не выше '+promoPrice(live.limit)+'.');
+ const product={product_id:item.pid,action_price:{amount:raw,currency:live.price.currency}};
+ if(item.voucher)product.stock=Number(live.stock);
+ return {action_id:item.action_id,products:[product]};
+}
+function applyPromoRefresh(item,product){
+ if(!product||product.is_quarantined){item.removed=true;return;}
+ item.action_price=promoLiveMoney(product.action_price);
+ item.buyer_price=promoLiveMoney(product.website_prices?.price);
+}
+async function savePromoPrice(event){
+ event.preventDefault();
+ const state=promoPriceState;
+ if(state.busy||!state.live)return;
+ const item=state.item;
+ const msg=$('promoPriceMessage');
+ let body;
+ try{
+  if(Date.now()>=item.ends_ms)throw new Error('Эта акция уже закончилась.');
+  body=promoChangeBody(item,state.live,$('promoPriceInput').value);
+ }catch(e){msg.textContent=e.message;return;}
+ if(Number(body.products[0].action_price.amount)===state.live.price.amount){
+  msg.textContent='Новая цена совпадает с текущей.';
+  return;
+ }
+ promoFormBusy(true);
+ msg.textContent='Сохраняю цену в Ozon…';
+ let outcome='';
+ try{
+  const current=await promoFind(state.key,item);
+  const limit=promoLiveMoney(current?.max_action_price);
+  const price=promoLiveMoney(current?.action_price);
+  if(!current||current.is_quarantined||!limit||!price||price.amount!==state.live.price.amount||
+     price.currency!==state.live.price.currency||limit.currency!==price.currency||
+     Number(body.products[0].action_price.amount)>limit.amount||
+     (item.voucher&&String(current.stock)!==String(state.live.stock))||Date.now()>=item.ends_ms){
+   await loadPromoPrice(state.key);
+   if(state.live)msg.textContent='Данные акции изменились. Проверьте актуальную цену и введите новую ещё раз.';
+   return;
+  }
+  let response;
+  try{
+   response=await promoRequest(state.key,'/v1/actions/products/update',body);
+  }catch(e){
+   state.live=null;
+   $('promoCredentials').hidden=false;
+   throw new Error(e.name==='TimeoutError'||e instanceof TypeError
+    ?'Ответ Ozon не получен. Перед повтором перечитайте текущую цену.'
+    :e.message);
+  }
+  const includes=ids=>(ids||[]).some(id=>String(id)===String(item.pid));
+  if(includes(response.deactivated_product_ids)){
+   item.removed=true;
+   outcome='Ozon исключил товар из акции.';
+  }else if(!includes(response.active_product_ids)){
+   const reason=(response.rejected||[]).find(x=>String(x.product_id)===String(item.pid))?.reason;
+   throw new Error(reason?'Ozon отклонил изменение: '+reason:'Ozon не подтвердил изменение цены.');
+  }else{
+   item.action_price={amount:Number(body.products[0].action_price.amount),currency:body.products[0].action_price.currency};
+   item.buyer_price=null;
+   outcome='Ozon подтвердил сохранение цены.';
+  }
+  const related=D.ozon_promos.rows.filter(row=>String(row.pid)===String(item.pid)&&!row.removed);
+  const refreshed=await Promise.allSettled(related.map(async row=>applyPromoRefresh(row,await promoFind(state.key,row))));
+  refreshed.forEach((result,i)=>{if(result.status==='rejected')related[i].buyer_price=null;});
+  if(refreshed.some(x=>x.status==='rejected'))outcome+=' Часть цен на витрине пока не удалось обновить.';
+  if(!item.removed&&item.action_price?.amount!==Number(body.products[0].action_price.amount))
+   outcome+=' Ozon пока показывает в отчёте другое значение.';
+
+  $('promoPriceDialog').close();
+  renderPromos();
+  $('promoUpdateStatus').textContent=outcome;
+  $('promoWrap').querySelector('[data-promo-row="'+item.action_id+'-'+item.pid+'"]')?.focus();
+ }catch(e){msg.textContent=e.message;}
+ finally{promoFormBusy(false);}
 }
 let tab='report', savedReport=null;
 function openTab(next){
@@ -1486,6 +1708,17 @@ for(const name of ['glue','report','cabinet','unit','promo']){
 }
 $('unitSearch').oninput=renderUnit;
 $('promoSearch').oninput=renderPromos;
+$('promoConnect').onclick=()=>{
+ const cid=$('promoClient').value.trim();
+ const key=$('promoKey').value.trim();
+ if(!/^\d+$/.test(cid)||!key){$('promoPriceMessage').textContent='Введите Client ID и ключ Seller API.';return;}
+ $('promoKey').value='';
+ loadPromoPrice({cid,key});
+};
+$('promoPriceForm').onsubmit=savePromoPrice;
+$('promoPriceCancel').onclick=()=>$('promoPriceDialog').close();
+$('promoPriceDialog').oncancel=e=>{if(promoPriceState.busy)e.preventDefault();};
+$('promoPriceDialog').onclose=()=>{if(promoPriceState.trigger?.isConnected)promoPriceState.trigger.focus();};
 $('unitPriceInput').oninput=updateUnitPricePreview;
 $('unitPriceForm').onsubmit=e=>{
  e.preventDefault();

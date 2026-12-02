@@ -270,6 +270,15 @@ details.chk[open] summary::before{transform:rotate(90deg)}
 #unitTable td:first-child,#unitTable td:nth-child(2){text-align:left}
 #unitTable td:nth-child(2){min-width:220px;white-space:normal}
 #unitPanel .cap a{color:#a5b4fc}
+#promoControls[hidden],#promoWrap[hidden]{display:none}
+#promoSearch{font-size:14px;min-width:min(250px,100%)}
+#promoTable th,#promoTable td{padding:10px 12px;vertical-align:top}
+#promoTable td:nth-child(n+3){white-space:nowrap}
+#promoTable td:nth-child(-n+2){text-align:left;white-space:normal;min-width:180px}
+#promoTable td:last-child{font-weight:700}
+#promoTable a{color:#a5b4fc}
+#promoTable small{display:block;color:var(--mut);margin-top:4px}
+#promoStatus{margin:6px 0 12px}
 .unit-edit{display:block;margin-top:6px}
 #unitTable tr.unit-scenario td:nth-child(4){color:var(--pos);font-weight:700}
 #unitPriceDialog{box-sizing:border-box;width:min(460px,calc(100% - 24px));max-height:90vh;overflow:auto;margin:auto;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
@@ -279,7 +288,7 @@ details.chk[open] summary::before{transform:rotate(90deg)}
 #unitPriceInput{width:100%;padding:8px 10px;font:inherit;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:7px}
 #unitPricePreview{display:grid;gap:5px;font-size:14px;overflow-wrap:anywhere}
 #unitPriceDialog .unit-actions{display:flex;flex-wrap:wrap;gap:8px}
-</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="./" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="./" class="on" id="reportTab" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#cabinet" id="cabinetTab">Кабинет</a><a href="#skleyki" id="glueTab">Склейки</a><a href="#unit" id="unitTab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
+</style></head><body><div class="bg-glow"></div><script src="../echarts.min.js"></script><div class="nav"><span class="brand"><svg class="brandlogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#005bff"/><path d="M16 46V30M28 46V20M40 46V34M52 46V16" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>РНП<span class="cabchip">ALLAMODA</span></span><span class="mkt"><a href="#" class="soon" title="WB — подключим позже">WB</a><a href="./" class="on">OZON</a></span><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</a><a href="./" class="on" id="reportTab" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/></svg>РНП</a><a href="#cabinet" id="cabinetTab">Кабинет</a><a href="#skleyki" id="glueTab">Склейки</a><a href="#promos" id="promoTab">Акции Ozon</a><a href="#unit" id="unitTab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>Юнитка</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ПНЛ</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Запросы</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Отзывы</a><details class="more"><summary>Ещё<span class="chev">▼</span></summary><div class="mmenu"><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Остатки</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Реклама</a><a href="#" class="soon" title="Раздел скоро"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h4"/></svg>Карточки</a></div></details><span class="sp"></span><span class="live" title="__LIVE_TITLE__"><span class="dot"></span>__LIVE__</span></div><script>(()=>{const n=document.querySelector('.nav');if(!n)return;const set=()=>document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');set();if(window.ResizeObserver)new ResizeObserver(set).observe(n);else addEventListener('resize',set);})();</script>
 <div class="sub" id="cabsub">Кабинет ALLAMODA · валюта ₽</div>
 <div class="pick" id="reportPeriod" style="margin-bottom:9px"><span class="plbl">Период:</span><span class="horiz" id="vperiod"></span>
 <label class="plbl" for="perMonth">Месяц</label><select id="perMonth" class="rng"></select><span class="plbl">Даты</span><select id="perFrom" class="rng" aria-label="Начало периода"></select><span class="rngdash">—</span><select id="perTo" class="rng" aria-label="Конец периода"></select><button id="perAll" class="rngbtn" type="button">Весь период</button></div>
@@ -314,6 +323,22 @@ details.chk[open] summary::before{transform:rotate(90deg)}
   </form>
  </dialog>
  <p class="cap"><a href="https://docs.google.com/spreadsheets/d/12C9J9wrNg-nHQf_X64L0zaXzUgAN3GiOKWa8XysGyn8/edit?gid=1750368054#gid=1750368054" target="_blank" rel="noopener">Лист «ЮНИТ Ozon» в Google Таблицах</a></p>
+</section>
+<section class="card" id="promoPanel" hidden aria-labelledby="promoHeading">
+ <h2 id="promoHeading">Акции Ozon</h2>
+ <p class="cap">Костюмы в действующих акциях. Цена для покупателя — цена на витрине по данным Ozon на момент обновления.</p>
+ <div class="pick" id="promoControls" hidden>
+  <label for="promoSearch" class="plbl">Артикул, название или акция</label>
+  <input type="search" id="promoSearch" class="rng" autocomplete="off">
+  <span id="promoCount" class="mut" role="status"></span>
+ </div>
+ <p id="promoStatus" class="mut" role="status"></p>
+ <div class="gridwrap" id="promoWrap" hidden tabindex="0" role="region" aria-label="Цены костюмов в акциях Ozon">
+  <table class="gridtbl" id="promoTable">
+   <thead><tr><th scope="col">Костюм</th><th scope="col">Акция</th><th scope="col">Цена по акции</th><th scope="col">Цена для покупателя</th></tr></thead>
+   <tbody></tbody>
+  </table>
+ </div>
 </section>
 <div id="reportPanel">
 <h2 id="cabinetHeading" hidden>Показатели кабинета</h2>
@@ -1289,6 +1314,50 @@ function renderUnit(){
  status.textContent=rows.length?'':'Строки не найдены.';
  $('unitCount').textContent=rows.length+' из '+source.rows.length;
 }
+function promoPrice(money){
+ if(!money)return '—';
+ return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(money.amount)+' '+(money.currency==='RUB'?'₽':money.currency);
+}
+function renderPromos(){
+ const data=D.ozon_promos;
+ const status=$('promoStatus');
+ if(!data||data.status==='unavailable'){
+  status.textContent='Ozon не передал данные об акциях в этой сборке.';
+  return;
+ }
+ const query=$('promoSearch').value.trim().toLocaleLowerCase('ru');
+ const rows=data.rows.filter(row=>[row.offer,row.name,row.action].some(value=>String(value||'').toLocaleLowerCase('ru').includes(query)))
+  .sort((a,b)=>abc(a.offer,b.offer)||abc(a.action,b.action));
+ const tbody=$('promoTable').tBodies[0];
+ tbody.replaceChildren();
+ for(const item of rows){
+  const row=tbody.insertRow();
+  const product=row.insertCell();
+  if(/^\d+$/.test(String(item.sku))){
+   const link=document.createElement('a');
+   link.href='https://www.ozon.ru/product/'+item.sku+'/';
+   link.target='_blank';
+   link.rel='noopener';
+   link.textContent=item.offer;
+   product.append(link);
+  }else product.textContent=item.offer;
+  const name=document.createElement('small');
+  name.textContent=item.name||'';
+  product.append(name);
+  const action=row.insertCell();
+  action.textContent=item.action;
+  const ends=document.createElement('small');
+  ends.textContent='До '+item.ends+' МСК';
+  action.append(ends);
+  row.insertCell().textContent=promoPrice(item.action_price);
+  row.insertCell().textContent=promoPrice(item.buyer_price);
+ }
+ $('promoControls').hidden=!data.rows.length;
+ $('promoWrap').hidden=!rows.length;
+ $('promoCount').textContent=rows.length+' из '+data.rows.length;
+ const empty=rows.length?'':(query?'По запросу ничего не найдено. ':(data.status==='ok'?'Сейчас нет костюмов в активных акциях. ':''));
+ status.textContent=empty+(data.status==='partial'?'Часть акций не загрузилась. ':'')+'Обновлено '+data.asof+' МСК.';
+}
 let tab='report', savedReport=null;
 function openTab(next){
  if(next===tab)return;
@@ -1302,24 +1371,26 @@ function openTab(next){
  tab=next;
  $('gluePanel').hidden=tab!=='glue';
  $('unitPanel').hidden=tab!=='unit';
- $('reportPeriod').style.display=tab==='unit'?'none':'';
- $('reportPanel').hidden=tab==='glue'||tab==='unit';
+ $('promoPanel').hidden=tab!=='promo';
+ $('reportPeriod').style.display=tab==='unit'||tab==='promo'?'none':'';
+ $('reportPanel').hidden=tab==='glue'||tab==='unit'||tab==='promo';
  $('cabinetHeading').hidden=tab!=='cabinet';
  // Стили .pick задают display, поэтому видимость переключается явно.
  for(const id of ['reportView','reportProduct'])$(id).style.display=tab==='cabinet'?'none':'';
- for(const name of ['glue','report','cabinet','unit']){
+ for(const name of ['glue','report','cabinet','unit','promo']){
   const link=$(name+'Tab');
   link.classList.toggle('on',name===tab);
   if(name===tab)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  }
  if(next==='cabinet'||leavingCabinet){fillSel();mBtns();}
- if(next==='glue'||next==='unit')$('hdrGhost').style.display='none';
+ if($('reportPanel').hidden)$('hdrGhost').style.display='none';
  render();
  if(!$('reportPanel').hidden&&HASE)[cOrd,cMarg,cAd].forEach(chart=>chart.resize());
 }
 function render(){
  if(tab==='unit'){renderUnit();return;}
+ if(tab==='promo'){renderPromos();return;}
  const [start,end]=rangeIdx();
  $('perFrom').value=String(start);
  $('perTo').value=String(end);
@@ -1410,10 +1481,11 @@ try{const H=location.hash||'',q=k=>decodeURIComponent((H.match(new RegExp('[#&]'
  if(!ENT&&MODE==='sklejka'){const lm=localStorage.getItem('oz_rnp_model');if(lm&&MODELS[lm])ENT=lm;}}catch(e){}
 if(!ENT)ENT=defArt();
 if(MODE==='sklejka'&&!MODELS[ENT]&&modelOf(ENT))ENT=modelOf(ENT);
-for(const name of ['glue','report','cabinet','unit']){
+for(const name of ['glue','report','cabinet','unit','promo']){
  $(name+'Tab').onclick=e=>{e.preventDefault();openTab(name);scrollTo({top:0});};
 }
 $('unitSearch').oninput=renderUnit;
+$('promoSearch').oninput=renderPromos;
 $('unitPriceInput').oninput=updateUnitPricePreview;
 $('unitPriceForm').onsubmit=e=>{
  e.preventDefault();
@@ -1430,6 +1502,7 @@ fillSel();mBtns();buildRange();
 if(location.hash==='#cabinet')openTab('cabinet');
 else if(location.hash==='#skleyki')openTab('glue');
 else if(location.hash==='#unit')openTab('unit');
+else if(location.hash==='#promos')openTab('promo');
 else render();
 </script><script>document.querySelectorAll('a.soon').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script><script>/* 26.11.2026: «Главная» открывает общие цифры кабинета (вид «Весь кабинет»), а не пустую ссылку */
 (()=>{const a=[...document.querySelectorAll('.nav a')].find(x=>x.textContent.trim()==='Главная');if(!a)return;

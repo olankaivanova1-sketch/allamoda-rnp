@@ -150,12 +150,27 @@ client_ret_pn = {r['pn'] for v in RET.values() for r in v if r['type'] != 'Cance
 log('возвратов', sum(len(v) for v in RET.values()))
 
 # ---------- реализация по дням: выкупы факт, цена клиенту, соинвест ----------
+# Дневной отчёт Ozon доступен за 32 календарных дня, включая текущий день.
+REALIZATION_PATH = '/v1/finance/realization/by-day'
+REALIZATION_START = now_msk.date() - dt.timedelta(days=31)
+
 def real_day(day):
     f = CACHE / 'realization' / f'{day}.json'
-    old = (d1 - dt.date.fromisoformat(day)).days > 7
-    if f.exists() and old: return json.loads(f.read_text(encoding='utf-8'))
-    y, m, d = map(int, day.split('-'))
-    rows = A.seller('/v1/finance/realization/by-day', {'day': d, 'month': m, 'year': y}).get('rows') or []
+    date = dt.date.fromisoformat(day)
+    old = (d1 - date).days > 7
+    if date < REALIZATION_START or (old and f.exists()):
+        return json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
+    try:
+        rows = A.seller(REALIZATION_PATH, {
+            'day': date.day, 'month': date.month, 'year': date.year,
+        }).get('rows') or []
+    except RuntimeError as error:
+        # При отказе Ozon за отдельный день оставляем финансовый факт пустым
+        # или берём последнюю успешную выгрузку. Остальной отчёт можно собрать.
+        if not str(error).startswith(f'400 {A.SELLER}{REALIZATION_PATH}:'):
+            raise
+        log('реализация недоступна за', day, '(HTTP 400)')
+        return json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
     out = []
     for r in rows:
         dc, rc = r.get('delivery_commission'), r.get('return_commission')
